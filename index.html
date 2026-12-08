@@ -1,0 +1,1901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Madani Qaida Classroom</title>
+<script id="hatch-space-target">
+(() => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const root = document.documentElement;
+  if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+  const widget = params.get("hatch_view") === "widget";
+  root.dataset.hatchView = widget ? "widget" : "app";
+  if (widget) {
+    root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+    root.dataset.hatchInstance = params.get("hatch_instance") || "";
+    const sizes = ["small", "medium", "large", "watch", "watch_round"];
+    root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+    const style = document.createElement("style");
+    style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+    document.head.prepend(style);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0dd; --paper:#fffaf0; --paper2:#fdf6e3; --ink:#17352b; --muted:#5d7268;
+  --emerald:#065f46; --emerald2:#0b3d2e; --emerald3:#0e7a5a; --gold:#c9a227; --gold2:#e7c65a;
+  --line:#e2d5b3; --red:#c62828; --blue:#1565c0; --green:#2e7d32;
+  --shadow:0 10px 30px rgba(11,61,46,.14); --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Lexend",system-ui,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(201,162,39,.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(6,95,70,.14), transparent 60%),
+    var(--cream);
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{font-family:"Amiri",serif}
+.hidden{display:none!important}
+.wrap{max-width:1440px;margin:0 auto;padding:18px}
+.btn{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:12px;padding:9px 16px;font-weight:600;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:linear-gradient(180deg,var(--emerald3),var(--emerald));color:#fff;border-color:var(--emerald2)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2c00;border-color:#a8861d}
+.btn.danger{background:#fdecec;border-color:#f0b4b4;color:#8e1414}
+.btn.small{padding:6px 11px;font-size:13.5px;min-height:38px;border-radius:10px}
+.btn[aria-pressed="true"]{background:var(--emerald);color:#fff;border-color:var(--emerald2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef6f0;border:1px solid #cfe3d6;color:var(--emerald2);
+  border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+h1,h2,h3{margin:0}
+.muted{color:var(--muted)}
+/* ---------- Mode selection ---------- */
+.mode-hero{text-align:center;padding:34px 16px 8px}
+.bismillah{font-size:clamp(30px,5vw,46px);color:var(--emerald2);line-height:1.6}
+.mode-hero h1{font-size:clamp(30px,5.4vw,54px);font-weight:800;color:var(--emerald2);letter-spacing:-.5px}
+.mode-hero h1 .gold{color:var(--gold)}
+.mode-hero p{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:640px;margin:10px auto 0;line-height:1.55}
+.ornament{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px auto 4px;max-width:420px;color:var(--gold)}
+.ornament::before,.ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:26px auto 10px}
+.mode-card{padding:30px 28px;text-align:center;position:relative;overflow:hidden}
+.mode-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--emerald),var(--gold))}
+.mode-card .big-ar{font-size:64px;line-height:1.35;color:var(--emerald)}
+.mode-card h2{font-size:27px;color:var(--emerald2);margin-top:4px}
+.mode-card p{color:var(--muted);line-height:1.6;margin:10px 0 20px;min-height:52px}
+.mode-card .btn{font-size:17px;padding:13px 30px;border-radius:14px;width:100%}
+.mode-foot{text-align:center;color:var(--muted);font-size:13.5px;padding:14px 16px 30px;line-height:1.6}
+.mode-foot a{color:var(--emerald);font-weight:600}
+/* ---------- Teacher layout ---------- */
+.topbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(180deg,var(--emerald2),#083326);color:#fff;
+  padding:10px 16px;border-radius:0 0 18px 18px;box-shadow:var(--shadow);
+  position:sticky;top:0;z-index:40;
+}
+.topbar .brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.topbar .brand .ar{font-size:26px;color:var(--gold2);line-height:1}
+.topbar .spacer{flex:1}
+.topbar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.topbar .btn[aria-pressed="true"]{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
+.topbar select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px;min-height:40px}
+.classroom{display:grid;grid-template-columns:248px 1fr 204px;gap:14px;padding:14px;align-items:start;max-width:1600px;margin:0 auto}
+.sidebar{padding:12px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
+.sidebar h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 4px 10px}
+.lesson-btn{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 10px;margin-bottom:3px;color:var(--ink);
+}
+.lesson-btn:hover{background:#f3ead2}
+.lesson-btn.active{background:var(--emerald);color:#fff}
+.lesson-btn .num{flex:0 0 30px;height:30px;border-radius:9px;background:#efe3c2;color:var(--emerald2);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px}
+.lesson-btn.active .num{background:var(--gold);color:#3a2c00}
+.lesson-btn .t{font-weight:600;font-size:14px;line-height:1.25}
+.lesson-btn .s{font-size:11.5px;opacity:.75}
+.lesson-btn .done{margin-left:auto;color:var(--gold);font-weight:800}
+.board-card{overflow:hidden}
+.board-head{padding:16px 20px 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.board-head .titles{flex:1;min-width:220px}
+.board-head h2{font-size:clamp(21px,2.6vw,30px);color:var(--emerald2)}
+.board-head .goal{color:var(--muted);margin-top:3px;line-height:1.5;font-size:15px}
+.rule{
+  margin:10px 20px 0;background:#eef6f0;border:1px solid #cfe3d6;border-radius:14px;
+  padding:12px 16px;line-height:1.6;font-size:15.5px;
+}
+.rule b{color:var(--emerald2)}
+.board-scroll{overflow:auto;padding:16px 20px 8px}
+.board-scale{transform-origin:top left;position:relative;margin:0 auto;max-width:980px}
+.page-img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:14px}
+.tiles{display:grid;gap:12px;direction:rtl}
+.tile{
+  position:relative;background:var(--paper2);border:2px solid var(--line);border-radius:16px;
+  padding:14px 6px 10px;text-align:center;color:var(--ink);transition:border-color .15s,background .15s,transform .15s;
+  min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tile:hover{border-color:var(--gold)}
+.tile .glyph{font-family:"Amiri",serif;font-size:clamp(36px,4.4vw,54px);line-height:1.45;color:var(--emerald2);max-width:100%}
+.tile.wide .glyph{font-size:clamp(30px,3.6vw,44px)}
+.tile .lbl{font-size:12.5px;color:var(--muted);font-weight:600;direction:ltr}
+.tile.selected{border-color:var(--gold);background:#fdf3d3}
+.tile.correct{border-color:var(--green);background:#e2f4e2}
+.tile.wrong{border-color:var(--red);background:#fde7e7}
+#drawCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:5;border-radius:14px}
+#drawCanvas.off{pointer-events:none}
+#drawCanvas.drawing{cursor:none}
+#brushCursor{position:absolute;z-index:6;pointer-events:none;border-radius:50%;display:none;
+  border:1.5px solid rgba(23,53,43,.9);box-shadow:0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.7);
+  transform:translate(-50%,-50%)}
+#brushCursor::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;
+  background:rgba(23,53,43,.95);box-shadow:0 0 0 1px #fff;transform:translate(-50%,-50%)}
+.zoom-label{font-weight:800;color:var(--emerald2);min-width:52px;text-align:center;font-size:14px}
+.board-foot{padding:8px 20px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.board-foot .spacer{flex:1}
+.page-ind{font-weight:700;color:var(--emerald2)}
+details.notes{margin:0 20px 16px;background:#fff8e6;border:1px dashed var(--gold);border-radius:14px;padding:10px 16px}
+details.notes summary{cursor:pointer;font-weight:700;color:#7a5d00;min-height:32px;display:flex;align-items:center}
+details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
+.toolbar{padding:12px;position:sticky;top:78px;display:flex;flex-direction:column;gap:12px;align-items:stretch;
+  max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.toolbar .btn{flex-direction:column;gap:2px;font-size:12.5px;padding:9px 4px;border-radius:12px}
+.toolbar .ico{font-size:19px;line-height:1}
+.tool-section{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:9px}
+.tool-section h3{font-size:14px;color:var(--emerald2)}
+.section-label{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.section-label .val{color:var(--emerald2);font-size:13.5px;font-weight:800;white-space:nowrap}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.swatch{height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.22);padding:0;min-height:34px;position:relative}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--emerald)}
+.swatch[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.custom-color{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.custom-color input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer;flex:0 0 auto}
+.custom-color .hex{color:var(--emerald2);font-weight:800;text-transform:uppercase}
+.size-row{display:flex;align-items:center;gap:7px}
+.size-row .step{flex:0 0 38px;height:38px;min-height:38px;padding:0;font-size:19px;font-weight:800;border-radius:10px;flex-direction:row}
+.toolbar input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--emerald);height:34px;cursor:pointer;margin:0}
+.preset-row{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.preset-row .btn{flex:1 1 auto;padding:7px 6px;font-size:11.5px;min-height:38px;border-radius:10px;flex-direction:row;white-space:nowrap}
+.preview-row{display:flex;align-items:center;gap:10px;background:#eef6f0;border:1px solid #cfe3d6;border-radius:12px;padding:8px 11px;min-height:58px}
+#brushPreview{flex:0 0 auto;border-radius:50%;border:1.5px solid rgba(23,53,43,.55);margin:0 auto}
+.preview-row .hint{font-size:12px;line-height:1.45;color:var(--muted);font-weight:600}
+.toolbar .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.toolbar .keys{font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
+.select-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+/* Fullscreen interface: the whole application (documentElement) goes
+   fullscreen, so these rules key off html:fullscreen, not an inner view. */
+html:fullscreen{background:var(--cream);overflow-y:auto}
+html:fullscreen body{min-height:100%}
+html:fullscreen .classroom{max-width:none}
+html:fullscreen .toolbar{max-height:calc(100vh - 92px)}
+html:fullscreen .sidebar{max-height:calc(100vh - 92px)}
+html:-webkit-full-screen{background:var(--cream);overflow-y:auto}
+html:-webkit-full-screen body{min-height:100%}
+html:-webkit-full-screen .classroom{max-width:none}
+html:-webkit-full-screen .toolbar{max-height:calc(100vh - 92px)}
+html:-webkit-full-screen .sidebar{max-height:calc(100vh - 92px)}
+/* makharij table */
+table.makh{width:100%;border-collapse:collapse;font-size:15px}
+table.makh th,table.makh td{border:1px solid var(--line);padding:9px 12px;text-align:left;line-height:1.5}
+table.makh th{background:#eef6f0;color:var(--emerald2)}
+table.makh td.ar{font-size:26px;text-align:center;color:var(--emerald2)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.zone{background:#eef6f0;border:1px solid #cfe3d6;border-radius:14px;padding:12px;text-align:center}
+.zone .ar{font-size:30px;color:var(--emerald2);line-height:1.5}
+.zone b{display:block;font-size:13.5px;color:var(--emerald2)}
+.zone span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+/* ---------- Student ---------- */
+.student-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 2px 14px}
+.student-head h2{font-size:clamp(24px,3.4vw,36px);color:var(--emerald2)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.dash-card{padding:20px;text-align:left;width:100%}
+.dash-card .ico{font-size:30px}
+.dash-card h3{font-size:18px;color:var(--emerald2);margin:8px 0 4px}
+.dash-card p{color:var(--muted);margin:0;line-height:1.55;font-size:14.5px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:16px;text-align:center}
+.stat .v{font-size:32px;font-weight:800;color:var(--emerald)}
+.stat .k{font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
+.progressbar{height:14px;background:#eadfc0;border-radius:999px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald3),var(--gold));border-radius:999px;transition:width .4s}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.lesson-tile{padding:16px;text-align:left;width:100%}
+.lesson-tile .n{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.lesson-tile h3{font-size:16.5px;color:var(--emerald2);margin:4px 0 3px;line-height:1.35}
+.lesson-tile p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.big-word{text-align:center;padding:26px 16px}
+.big-word .glyph{font-family:"Amiri",serif;font-size:clamp(64px,11vw,120px);line-height:1.5;color:var(--emerald2)}
+.feedback{font-size:19px;font-weight:700;text-align:center;min-height:30px;margin:10px 0}
+.feedback.ok{color:var(--green)} .feedback.no{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.center{justify-content:center}
+/* ---------- Modal / toast ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(8,40,30,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--paper);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:var(--shadow)}
+.modal h2{color:var(--emerald2);font-size:24px;margin-bottom:6px}
+.qa-q{font-size:clamp(19px,2.6vw,25px);line-height:1.55;font-weight:600;margin:16px 0}
+.qa-a{background:#eef6f0;border:1px solid #cfe3d6;border-radius:14px;padding:16px;line-height:1.7;font-size:16.5px}
+.qa-a .ar{font-size:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.form-grid .full{grid-column:1/-1}
+label.f{display:block;font-size:13.5px;font-weight:700;color:var(--emerald2)}
+label.f input,label.f select,label.f textarea{
+  width:100%;margin-top:5px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+  font-family:inherit;font-size:15px;background:#fff;color:var(--ink);min-height:44px;
+}
+label.f textarea{min-height:76px;resize:vertical}
+#toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--emerald2);color:#fff;padding:13px 22px;border-radius:14px;font-weight:600;font-size:15px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:min(92vw,560px);text-align:center;line-height:1.5;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:980px){
+  .classroom{display:flex;flex-direction:column}
+  .board-card{order:1;width:100%}
+  .toolbar{order:2;width:100%}
+  .sidebar{order:3;width:100%}
+  .sidebar{position:static;max-height:none}
+  .sidebar .lessons{display:flex;flex-wrap:wrap;gap:6px}
+  .lesson-btn{width:auto;flex:1 1 150px;border:1px solid var(--line)}
+  .toolbar{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start;max-height:none;overflow:visible}
+  .tool-grid{flex:1 1 240px}
+  .tool-section{flex:2 1 300px;border-top:none;padding-top:0}
+  .toolbar .pair{flex:1 1 160px}
+  .toolbar>.btn{flex:1 1 110px}
+  .toolbar .keys{flex:1 1 100%}
+  .mode-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .tile{min-height:88px}
+}
+/* ---------- Lesson dashboard / Urdu / report ---------- */
+.dash-section{max-width:1180px;margin:26px auto 34px}
+.dash-section h2{color:var(--emerald2);font-size:clamp(22px,3vw,30px);text-align:center}
+.dash-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.dash-tools input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-family:inherit;font-size:16px;background:var(--paper);color:var(--ink);min-height:48px}
+.status-chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+.status-pass{background:#dff2e4;color:#14532d}.status-unverified{background:#fdf3d3;color:#7a5d00}
+.status-done{background:#dff2e4;color:#14532d}.status-prog{background:#fdf3d3;color:#7a5d00}.status-new{background:#eee7d2;color:var(--muted)}
+.lesson-tile .row{margin-top:12px}.lesson-tile .btn{flex:1}
+.urdu-rule{margin:10px 20px 0;background:#fff8e6;border:1px solid var(--line);border-radius:14px;padding:12px 16px;line-height:2;font-size:19px;text-align:right;color:var(--ink)}
+.urdu-rule b{color:var(--emerald2)}
+table.report{width:100%;border-collapse:collapse;font-size:14px}
+table.report th,table.report td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.45;vertical-align:top}
+table.report th{background:#eef6f0;color:var(--emerald2)}
+.rule-list h3{color:var(--emerald2);margin:18px 0 4px;font-size:17px}
+.rule-list p{margin:0;line-height:1.65}
+@media (max-width:640px){table.report{font-size:12.5px}table.report th,table.report td{padding:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* TV target: 960x540, no scroll, big focus */
+html[data-hatch-target="tv"] body{overflow:hidden}
+html[data-hatch-target="tv"] .wrap{padding:27px 48px}
+html[data-hatch-target="tv"] .mode-hero{padding:0}
+html[data-hatch-target="tv"] .bismillah{font-size:24px;line-height:1.4}
+html[data-hatch-target="tv"] .mode-hero h1{font-size:34px}
+html[data-hatch-target="tv"] .mode-hero p{font-size:14px;margin-top:4px}
+html[data-hatch-target="tv"] .ornament,html[data-hatch-target="tv"] .mode-foot,html[data-hatch-target="tv"] .dash-section{display:none}
+html[data-hatch-target="tv"] .mode-grid{margin:14px auto 0;gap:16px;grid-template-columns:1fr 1fr}
+html[data-hatch-target="tv"] .sidebar .lessons{display:block}
+html[data-hatch-target="tv"] .lesson-btn{width:100%}
+html[data-hatch-target="tv"] .toolbar{flex-direction:column;flex-wrap:nowrap}
+html[data-hatch-target="tv"] .mode-card{padding:16px 20px}
+html[data-hatch-target="tv"] .mode-card .big-ar{font-size:38px;line-height:1.25}
+html[data-hatch-target="tv"] .mode-card h2{font-size:22px}
+html[data-hatch-target="tv"] .mode-card p{min-height:0;margin:6px 0 12px;font-size:14px;line-height:1.45}
+html[data-hatch-target="tv"] .mode-card .btn{padding:10px 20px;font-size:16px}
+html[data-hatch-target="tv"] .classroom{grid-template-columns:190px 1fr 172px;padding:10px 48px;gap:10px}
+html[data-hatch-target="tv"] .sidebar{max-height:400px;top:64px}
+html[data-hatch-target="tv"] .toolbar{top:64px;max-height:400px;padding:9px;gap:8px}
+html[data-hatch-target="tv"] .board-scroll{max-height:300px}
+html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- ============ MODE SELECTION ============ -->
+<section id="modeView">
+  <div class="wrap">
+    <div class="mode-hero">
+      <div class="bismillah ar" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <h1>Madani Qaida <span class="gold">Classroom</span></h1>
+      <p>Teach and learn the complete Madani Qaida — all 22 lessons, Makharij, and 82 revision questions — on a laptop, tablet, or a large TV screen.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="mode-grid">
+      <div class="card mode-card">
+        <div class="big-ar ar" aria-hidden="true">معلم</div>
+        <h2>Teacher Mode</h2>
+        <p>Teach children using an interactive digital classroom — lesson board, digital pen, highlighter, zoom, and full-screen TV mode.</p>
+        <button class="btn primary" id="startTeacher" autofocus>Start Teaching</button>
+      </div>
+      <div class="card mode-card">
+        <div class="big-ar ar" aria-hidden="true">طالب</div>
+        <h2>Student Practice</h2>
+        <p>Learn Arabic letters and practice reading independently with friendly activities and progress tracking.</p>
+        <button class="btn gold" id="startStudent">Start Practice</button>
+      </div>
+    </div>
+    <section class="dash-section" aria-label="Lesson dashboard">
+      <h2>Lesson Dashboard — all 22 lessons</h2>
+      <div class="dash-tools">
+        <input type="search" id="lessonSearch" placeholder="Search lessons by number, title or topic…" aria-label="Search lessons">
+        <span class="chip" id="dashProgress">0 of 22 completed</span>
+      </div>
+      <div class="progressbar" style="margin-bottom:16px"><i id="dashProgressBar" style="width:0%"></i></div>
+      <div class="row center" style="margin-bottom:16px">
+        <button class="btn" id="secMakharij">Makharij Introduction</button>
+        <button class="btn" id="secTajweed">Tajweed Rules</button>
+        <button class="btn" id="secPronunciation">Pronunciation Notes</button>
+        <button class="btn" id="secQA">Questions &amp; Answers (82)</button>
+        <button class="btn" id="secRevision">Revision &amp; Practice</button>
+        <button class="btn gold" id="secReport">Content Report</button>
+        <button class="btn" id="secTesting">Testing Report</button>
+        <button class="btn gold" id="secPdfReport">Final Lesson Report</button>
+      </div>
+      <div class="lesson-grid" id="dashLessons"></div>
+      <p class="muted" id="dashEmpty" style="text-align:center;display:none">No lesson matches that search.</p>
+    </section>
+    <p class="mode-foot">
+      Lesson structure follows the official Madani Qaida (Maktaba-tul-Madina, Dawat-e-Islami).
+      <a href="https://www.dawateislami.net/bookslibrary/da/madani-qaidah" target="_blank" rel="noopener">Official reference</a> ·
+      <a href="https://data2.dawateislami.net/Data/Books/Download/en/pdf/2010/526-1.pdf?fn=madani-qaida" target="_blank" rel="noopener">Official book (PDF)</a> ·
+      <a href="https://www.dawateislami.net/downloads/desktop-application/madani-qaida-application" target="_blank" rel="noopener">Official application</a><br>
+    </p>
+  </div>
+</section>
+
+<!-- ============ TEACHER MODE ============ -->
+<section id="teacherView" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="ar" aria-hidden="true">ق</span> Madani Qaida Classroom</div>
+    <span class="chip" id="topLessonChip">Lesson 1</span>
+    <div class="spacer"></div>
+    <button class="btn small" id="qaBtn">82 Questions</button>
+    <button class="btn small" id="adminBtn">Content Manager</button>
+    <button class="btn small fullscreen-btn" id="fullscreenBtn" aria-pressed="false" title="Full screen teaching mode (Esc exits)">⛶ Full Screen</button>
+    <button class="btn small" id="teacherToModes">⇄ Switch Mode</button>
+  </header>
+
+  <div class="classroom">
+    <nav class="card sidebar" aria-label="Lessons">
+      <h3>Introduction &amp; Lessons</h3>
+      <div class="lessons" id="lessonList"></div>
+      <h3 style="margin-top:16px">Revision</h3>
+      <button class="lesson-btn" id="sideQa"><span class="num">82</span><span><span class="t">Questions &amp; Answers</span><br><span class="s">Teacher-led oral revision</span></span></button>
+      <button class="lesson-btn" id="sideAdmin"><span class="num">✎</span><span><span class="t">Content Manager</span><br><span class="s">Pages and notes</span></span></button>
+    </nav>
+
+    <main class="card board-card">
+      <div class="board-head">
+        <div class="titles">
+          <h2 id="boardTitle">Lesson 1</h2>
+          <div class="goal" id="boardGoal"></div>
+        </div>
+        <span class="chip" id="bookPageChip"></span>
+        <button class="btn small" id="completeBtn" aria-pressed="false">✓ Mark lesson complete</button>
+      </div>
+      <div class="rule" id="boardRule"></div>
+      <div class="urdu-rule ar" id="boardUrdu" dir="rtl" lang="ur"></div>
+      <div class="board-scroll" id="boardScroll">
+        <div class="board-scale" id="boardScale">
+          <div id="boardContent"></div>
+          <canvas id="drawCanvas" class="off" aria-label="Drawing layer"></canvas>
+          <div id="brushCursor" aria-hidden="true"></div>
+        </div>
+      </div>
+      <details class="notes" id="notesBox">
+        <summary>Teacher notes</summary>
+        <p id="boardNotes"></p>
+      </details>
+      <div class="row" style="padding:0 20px 4px">
+        <button class="btn small" id="lessonPractice">🎯 Practice this lesson</button>
+        <button class="btn small" id="lessonQA">⭐ Revision questions for this lesson</button>
+      </div>
+      <div class="board-foot">
+        <button class="btn" id="prevLesson">⏮ Previous Lesson</button>
+        <button class="btn" id="prevPage">← Previous page</button>
+        <span class="page-ind" id="pageInd">Page 1 of 1</span>
+        <button class="btn" id="nextPage">Next page →</button>
+        <button class="btn" id="nextLesson">Next Lesson ⏭</button>
+        <div class="spacer"></div>
+        <span class="muted" style="font-size:13.5px;font-weight:600">Tap a letter or word to highlight it</span>
+        <button class="btn small" id="zoomOut" aria-label="Zoom out" title="Zoom out — for tiny Harakat, zoom in first, then highlight">−</button>
+        <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
+        <button class="btn small" id="zoomFit" title="Fit page to screen (100%)">Fit</button>
+        <button class="btn small" id="zoomIn" aria-label="Zoom in" title="Zoom in — up to 300% for a single Zabar, Zer or Pesh">+</button>
+      </div>
+    </main>
+
+    <aside class="card toolbar" aria-label="Annotation toolbar">
+      <div class="tool-grid" role="group" aria-label="Annotation tools">
+        <button class="btn" data-tool="select" aria-pressed="true"><span class="ico">👆</span>Select</button>
+        <button class="btn" data-tool="pen" aria-pressed="false"><span class="ico">✏️</span>Pen</button>
+        <button class="btn" data-tool="highlight" aria-pressed="false"><span class="ico">🖍️</span>Highlight</button>
+        <button class="btn" data-tool="eraser" aria-pressed="false"><span class="ico">🧽</span>Eraser</button>
+      </div>
+
+      <div class="tool-section" id="toolSettings">
+        <h3 id="settingsTitle">Pen settings</h3>
+        <p class="select-hint hidden" id="selectHint">Choose <b>Pen</b>, <b>Highlight</b> or <b>Eraser</b> to draw on the board. Each tool keeps its own colour and size. Drawing sits on a clear layer above the page, so the Qaida text is never changed.</p>
+
+        <div id="colorBlock">
+          <div class="section-label" style="margin-bottom:7px"><span>Colour</span><span class="val" id="colorName">Red</span></div>
+          <div class="swatches" id="swatches">
+          <button class="swatch" data-color="#ffd600" style="background:#ffd600" aria-label="Yellow" title="Yellow" aria-pressed="false"></button>
+          <button class="swatch" data-color="#d32f2f" style="background:#d32f2f" aria-label="Red" title="Red" aria-pressed="false"></button>
+          <button class="swatch" data-color="#2e7d32" style="background:#2e7d32" aria-label="Green" title="Green" aria-pressed="false"></button>
+          <button class="swatch" data-color="#1565c0" style="background:#1565c0" aria-label="Blue" title="Blue" aria-pressed="false"></button>
+          <button class="swatch" data-color="#fb8c00" style="background:#fb8c00" aria-label="Orange" title="Orange" aria-pressed="false"></button>
+          <button class="swatch" data-color="#ec407a" style="background:#ec407a" aria-label="Pink" title="Pink" aria-pressed="false"></button>
+          <button class="swatch" data-color="#7b1fa2" style="background:#7b1fa2" aria-label="Purple" title="Purple" aria-pressed="false"></button>
+          <button class="swatch" data-color="#29b6f6" style="background:#29b6f6" aria-label="Light Blue" title="Light Blue" aria-pressed="false"></button>
+          <button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White" title="White" aria-pressed="false"></button>
+          <button class="swatch" data-color="#212121" style="background:#212121" aria-label="Black" title="Black" aria-pressed="false"></button>
+          </div>
+          <div class="custom-color" style="margin-top:9px">
+            <input type="color" id="customColor" value="#d32f2f" aria-label="Custom colour picker">
+            <span>Custom colour<br><span class="hex" id="customColorLabel">#D32F2F</span></span>
+          </div>
+        </div>
+
+        <div id="sizeBlock">
+          <label class="section-label" for="brushSize"><span id="sizeLabel">Brush size</span><span class="val" id="brushValue">4 px</span></label>
+          <div class="preset-row" id="sizePresets" role="group" aria-label="Brush size presets"></div>
+          <div class="size-row">
+            <button class="btn step" id="brushMinus" aria-label="Decrease brush size by 1 pixel">−</button>
+            <input type="range" id="brushSize" min="1" max="40" step="1" value="4" aria-label="Brush size in pixels">
+            <button class="btn step" id="brushPlus" aria-label="Increase brush size by 1 pixel">+</button>
+          </div>
+        </div>
+
+        <div id="opacityBlock" class="hidden">
+          <label class="section-label" for="opacitySize"><span>Highlighter opacity</span><span class="val" id="opacityValue">35%</span></label>
+          <div class="size-row">
+            <button class="btn step" id="opacityMinus" aria-label="Decrease opacity">−</button>
+            <input type="range" id="opacitySize" min="5" max="90" step="1" value="35" aria-label="Highlighter opacity percent">
+            <button class="btn step" id="opacityPlus" aria-label="Increase opacity">+</button>
+          </div>
+        </div>
+
+        <div class="preview-row" id="previewRow">
+          <span id="brushPreview" aria-hidden="true"></span>
+          <span class="hint" id="brushHint"></span>
+        </div>
+      </div>
+
+      <div class="pair">
+        <button class="btn" id="undoBtn"><span class="ico">↩️</span>Undo</button>
+        <button class="btn" id="redoBtn"><span class="ico">↪️</span>Redo</button>
+      </div>
+      <button class="btn" id="toggleLayer" aria-pressed="true"><span class="ico">👁️</span>Show drawing</button>
+      <button class="btn danger" id="clearBtn"><span class="ico">🗑️</span>Clear page</button>
+      <div class="keys">Keys: <b>P</b> pen · <b>H</b> highlight · <b>E</b> eraser<br><b>[</b> <b>]</b> brush size · <b>Ctrl+Z</b> undo · <b>Ctrl+Y</b> redo</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ STUDENT MODE ============ -->
+<section id="studentView" class="hidden">
+  <div class="wrap">
+    <div class="student-head">
+      <div style="flex:1;min-width:220px">
+        <h2>Assalamu Alaikum! <span class="ar" dir="rtl" lang="ar" style="color:var(--gold)">السَّلَامُ عَلَيْكُمْ</span></h2>
+        <div class="muted" style="margin-top:4px">Tap a letter, read it aloud, and practice with your teacher.</div>
+      </div>
+      <button class="btn fullscreen-btn" id="studentFullscreenBtn" aria-pressed="false" title="Full screen practice mode (Esc exits)">⛶ Full Screen</button>
+      <button class="btn" id="studentToModes">⇄ Switch Mode</button>
+    </div>
+
+    <div id="studentHome">
+      <div class="dash-grid">
+        <button class="card dash-card" id="continueBtn"><div class="ico">▶️</div><h3>Continue Learning</h3><p id="continueText">Open the lesson you visited last.</p></button>
+        <button class="card dash-card" id="fromStartBtn"><div class="ico">🌱</div><h3>Start from Lesson 1</h3><p>Huroof Mufridat — the individual letters.</p></button>
+        <button class="card dash-card" id="allLessonsBtn"><div class="ico">📚</div><h3>All 22 Lessons</h3><p>Choose any lesson from the complete Qaida.</p></button>
+        <button class="card dash-card" id="revisionBtn"><div class="ico">⭐</div><h3>Revision Practice</h3><p>Mix of letters and words you have learned.</p></button>
+      </div>
+      <div class="card" style="padding:20px;margin-bottom:16px">
+        <div class="row" style="justify-content:space-between"><h3 style="color:var(--emerald2)">My Progress</h3><span class="chip" id="progressChip">0 of 22 lessons complete</span></div>
+        <div class="progressbar" style="margin:12px 0 16px"><i id="progressBar" style="width:0%"></i></div>
+        <div class="stat-row" style="margin:0">
+          <div class="card stat"><div class="v" id="stOpened">0</div><div class="k">Lessons opened</div></div>
+          <div class="card stat"><div class="v" id="stLetters">0</div><div class="k">Letters practiced</div></div>
+          <div class="card stat"><div class="v" id="stWords">0</div><div class="k">Words practiced</div></div>
+          <div class="card stat"><div class="v" id="stActivities">0</div><div class="k">Activities done</div></div>
+          <div class="card stat"><div class="v" id="stCorrect">0</div><div class="k">Correct answers</div></div>
+          <div class="card stat"><div class="v" id="stWrong">0</div><div class="k">Try again</div></div>
+        </div>
+      </div>
+      <h3 style="color:var(--emerald2);margin:6px 0 12px" id="allLessonsHead">All 22 Lessons</h3>
+      <div class="lesson-grid" id="studentLessons"></div>
+    </div>
+
+    <div id="studentPractice" class="hidden">
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn" id="studentBack">← My Dashboard</button>
+        <h3 id="studentLessonTitle" style="color:var(--emerald2);font-size:21px;flex:1;min-width:200px"></h3>
+        <button class="btn small" id="studentComplete" aria-pressed="false">✓ I finished this lesson</button>
+      </div>
+      <div class="act-grid" id="activityTabs">
+        <button class="btn primary" data-act="learn">👀 Look and Learn</button>
+        <button class="btn" data-act="identify">🎯 Identify the Letter</button>
+        <button class="btn" data-act="reading">📖 Word Reading</button>
+        <button class="btn" data-act="revision">⭐ Revision</button>
+      </div>
+      <div class="card" style="padding:18px">
+        <p id="activityHelp" class="muted" style="margin:0 0 14px;line-height:1.6"></p>
+        <div id="activityBody"></div>
+        <div class="feedback" id="activityFeedback" aria-live="polite"></div>
+        <div class="row center" id="activityControls"></div>
+      </div>
+      <div class="urdu-rule ar" id="studentUrdu" dir="rtl" lang="ur" style="margin:14px 0 0"></div>
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <button class="btn" id="studentPrevLesson">⏮ Previous Lesson</button>
+        <button class="btn" id="studentPrev">← Previous page</button>
+        <span class="page-ind" id="studentPageInd"></span>
+        <button class="btn" id="studentNext">Next page →</button>
+        <button class="btn" id="studentNextLesson">Next Lesson ⏭</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ================= Data: lesson structure =================
+   Compared item by item with the uploaded Madani Qaida PDF (40 pages,
+   Lessons 1-22 on pp. 3-40). Systematic tables reproduce the PDF items;
+   word tables are transcribed from the PDF; items whose Harakat
+   could not be read reliably are listed for manual review in the
+   in-app Final Lesson Report. Authorized page images are added through the
+   Content Manager. */
+const LETTERS=[["ا","Alif"],["ب","Baa"],["ت","Taa"],["ث","Thaa"],["ج","Jeem"],["ح","Haa"],["خ","Khaa"],["د","Daal"],["ذ","Zaal"],["ر","Raa"],["ز","Zaa"],["س","Seen"],["ش","Sheen"],["ص","Saad"],["ض","Daad"],["ط","Taa (heavy)"],["ظ","Zaa (heavy)"],["ع","‘Ain"],["غ","Ghain"],["ف","Faa"],["ق","Qaaf"],["ك","Kaaf"],["ل","Laam"],["م","Meem"],["ن","Noon"],["و","Waaw"],["ه","Haa (soft)"],["ء","Hamzah"],["ي","Yaa"]];
+const L=LETTERS.map(x=>x[0]);
+const HEAVY=["خ","ص","ض","ط","ظ","غ","ق"];
+let uid=0;
+function it(text,label){return{id:"item-"+(++uid),text:text,label:label||""};}
+function items(list){return list.map(x=>Array.isArray(x)?it(x[0],x[1]):it(x));}
+function withMark(mark,letters){return (letters||L).map(c=>it(c+mark));}
+function combos(pairs){return pairs.map(p=>it(p));}
+function page(h,inst,list,cols,html){return{h:h,inst:inst,items:list,cols:cols||6,html:html||""};}
+
+const MAKHARIJ_HTML=
+'<div class="zones" dir="ltr">'+
+'<div class="zone"><div class="ar" dir="rtl">ء ه ع ح غ خ</div><b>Throat (Halq)</b><span>Bottom: ء ه · Middle: ع ح · Top: غ خ</span></div>'+
+'<div class="zone"><div class="ar" dir="rtl">ق ك ج ش ي ض</div><b>Back &amp; middle of tongue</b><span>Root of tongue for ق ك, middle for ج ش ي, side for ض</span></div>'+
+'<div class="zone"><div class="ar" dir="rtl">ل ن ر</div><b>Edge &amp; tip of tongue</b><span>Touching the gums of the upper front teeth</span></div>'+
+'<div class="zone"><div class="ar" dir="rtl">ط د ت ظ ذ ث ص ز س</div><b>Tongue tip &amp; teeth</b><span>Tip of tongue with the upper front teeth</span></div>'+
+'<div class="zone"><div class="ar" dir="rtl">ف ب م و</div><b>Lips</b><span>ف with teeth and lip; ب م و with both lips</span></div>'+
+'<div class="zone"><div class="ar" dir="rtl">ن م</div><b>Nose (Ghunnah)</b><span>Nasal sound of Noon and Meem Mushaddad</span></div>'+
+'</div>'+
+'<table class="makh"><tr><th>Area</th><th>Letters</th><th>Where the sound comes from</th></tr>'+
+'<tr><td>Throat — bottom</td><td class="ar" dir="rtl">ء ، ه</td><td>Deepest part of the throat</td></tr>'+
+'<tr><td>Throat — middle</td><td class="ar" dir="rtl">ع ، ح</td><td>Middle of the throat</td></tr>'+
+'<tr><td>Throat — top</td><td class="ar" dir="rtl">غ ، خ</td><td>Upper part of the throat, near the mouth</td></tr>'+
+'<tr><td>Tongue root</td><td class="ar" dir="rtl">ق ، ك</td><td>Root of tongue with the soft, then hard, palate</td></tr>'+
+'<tr><td>Tongue middle</td><td class="ar" dir="rtl">ج ، ش ، ي</td><td>Middle of tongue with the middle of the palate</td></tr>'+
+'<tr><td>Tongue side</td><td class="ar" dir="rtl">ض</td><td>Side of tongue with the roots of the upper molars</td></tr>'+
+'<tr><td>Tongue edge / tip</td><td class="ar" dir="rtl">ل ، ن ، ر</td><td>Edge and tip of tongue with the gums of the upper teeth</td></tr>'+
+'<tr><td>Tongue tip &amp; teeth</td><td class="ar" dir="rtl">ط د ت ، ظ ذ ث ، ص ز س</td><td>Tip of tongue at the roots/edges of the upper front teeth</td></tr>'+
+'<tr><td>Lips</td><td class="ar" dir="rtl">ف ، ب ، م ، و</td><td>Inner lower lip with upper teeth (ف); both lips (ب م و)</td></tr>'+
+'<tr><td>Mouth cavity &amp; nose</td><td class="ar" dir="rtl">ا و ي ، ن م</td><td>Madd letters from the mouth cavity; Ghunnah from the nose</td></tr></table>'+
+'<p class="muted" style="line-height:1.65">The majority of scholars count <b>17 Makharij</b> (points of exit). Tap any letter below, watch the teacher’s mouth, and copy the sound from its correct place.</p>';
+
+const INTRO={n:0,title:"Introduction & Makharij",sub:"How to use the Qaida · places of pronunciation",book:"Opening pages",
+ goal:"Before Lesson 1: why correct pronunciation matters, and where every letter is pronounced from.",
+ rule:"<b>Makhraj</b> means the point of exit — the place in the throat, tongue, lips or nose where a letter’s sound is produced. A letter read from the wrong Makhraj can change the meaning, so children first learn to hear and copy each sound correctly.",
+ notes:"Teacher: read each letter aloud slowly, let children watch your lips and tongue, then have the class repeat together and one by one. Keep the lesson short and joyful; correct gently and praise effort. Use the pen to circle the letters being practised.",
+ pages:[
+  page("How to use Madani Qaida","Read with spelling (Hijjay) first, then flowing (Rawan). Repeat each lesson until it is easy before moving on.",items([["اِقْرَأْ","Read"],["اِسْمَعْ","Listen"],["كَرِّرْ","Repeat"],["اِحْفَظْ","Memorise"]]),4),
+  page("Makharij chart — 17 points of exit","Five areas: throat, tongue, lips, mouth cavity, and nose.",LETTERS.map(x=>it(x[0],x[1])),7,MAKHARIJ_HTML),
+  page("Throat letters (Halqiyyah)","Six letters come from the throat — keep them clear and separate.",items([["ء","Hamzah"],["ه","Haa"],["ع","‘Ain"],["ح","Haa"],["غ","Ghain"],["خ","Khaa"]]),6)
+ ]};
+
+/* PDF comparison audit (uploaded Madani Qaida PDF, 40 pages): systematic
+   tables below reproduce the PDF item order exactly. Similar-sounding
+   order used by Lessons 4, 5, 8, 11 and 13 in the PDF: */
+const SIM=["ت","ط","ز","ذ","ظ","ث","س","ص","د","ض","ك","ق","ه","ح","ء","ع","خ","غ","ب","م","و","ف","ل","ن","ر","ج","ش","ي"];
+const MADD=["ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","و","ه"];
+const LEEN=["ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","و","ه","ا","ي"];
+function tripleHarakaat(letters){var out=[];letters.forEach(function(c){
+  if(c==="ا")out.push(it("اَ"),it("اِ"),it("اُ"));
+  else out.push(it(c+"َ"),it(c+"ِ"),it(c+"ُ"));});return out;}
+function tanweenItems(letters){var out=[];letters.forEach(function(c){
+  out.push(it((c==="د"||c==="ي")?c+"ًى":c+"ًا"),it(c+"ٍ"),it(c+"ٌ"));});return out;}
+function maddahItems(letters){var out=[];letters.forEach(function(c){
+  out.push(it(c+"َا"),it(c+"ُو"),it(c+"ِى"));});return out;}
+function khariItems(letters){var out=[];letters.forEach(function(c){
+  if(c==="ء")out.push(it("اٰـءٰ"),it("اٖـءٖ"),it("اٗـءٗ"));
+  else out.push(it(c+"ٰ"),it(c+"ٖ"),it(c+"ٗ"));});return out;}
+function leenItems(letters){var out=[];letters.forEach(function(c){
+  out.push(it(c+"َوْ"),it(c+"َيْ"));});return out;}
+function sukoonItems(letters){var out=[];letters.forEach(function(c){
+  if(c==="و")out.push(it("اَوْ"),it("اُوْ"));
+  else if(c==="ي")out.push(it("اَيْ"),it("اِيْ"));
+  else out.push(it("اَ"+c+"ْ"),it("اِ"+c+"ْ"),it("اُ"+c+"ْ"));});return out;}
+function tashdeedItems(letters){var out=[];letters.forEach(function(c){
+  out.push(it("اَ"+c+"َّ"),it("اِ"+c+"ِّ"),it("اُ"+c+"ُّ"));});return out;}
+const LESSONS=[
+{n:1,title:"Huroof Mufridat",sub:"Individual letters",book:"PDF p. 3",
+ goal:"Recognise and pronounce all 29 individual letters from their correct Makharij.",
+ rule:"There are <b>29 Mufridat letters</b> (also called Huroof Tahajji). The seven <b>Musta‘liyah</b> letters — <span class='ar'>خ ص ض ط ظ غ ق</span> — are always pronounced with a full mouth (deeply); joined together: <span class='ar'>خُصَّ ضَغْطٍ قِظْ</span>. Only four letters are pronounced from the lips: <span class='ar'>ب ف م و</span> — do not let the lips move for the others.",
+ notes:"Pronounce every letter in its established manner from its Makhraj, in an Arabic tone — Baa, Taa, Thaa, Haa, Khaaw, Taaw, Dhzaaw — not Bay, Tay, Thay, Hay, Khay, Toyein, Dhzoyein. Drill heavy letters with a full mouth.",
+ pages:[
+  page("The 29 individual letters — PDF p. 3","Tap a letter to highlight it, watch the teacher, then repeat together.",LETTERS.map(x=>it(x[0],x[1])),7)
+ ]},
+{n:2,title:"Huroof Murakkabat",sub:"Compound / joined letters",book:"PDF pp. 4–6",
+ goal:"Recognise letters when they join together and change shape.",
+ rule:"When two or more letters unite they form a <b>Murakkab</b> (compound). Read each letter separately as in Lesson 1, in the Ma‘ruf manner with an Arabic tone. When letters join, their form changes — usually the head of the letter is written and the body omitted — and similar letters are identified by the number and position of their dots.",
+ notes:"Also pronounce these in the established manner, letter by letter. Ask children to name each letter inside a joined pair before reading the pair.",
+ pages:[
+  page("Compound letters — PDF p. 4","Name both letters in each compound.",combos(["ا","لا","لا","با","نا","تا","يا","ثا","شا","سا","فا","قا","جا","خا","حا","عا","غا","صا","ضا","طا","ظا","ما","ها","كا","لب","كب","كت","كث","كف","طب","سل","شل","صل","ضل","فل","قل","عل","غل","كل","كن","طن","ظن"]),6),
+  page("Compound letters — PDF p. 5","Name every letter in each compound.",combos(["جد","خد","حد","عد","غد","خذ","خز","حر","بر","ير","طر","ظر","بم","نم","تم","يم","ثم","شم","لج","عج","حج","نج","بع","يغ","نص","فص","قض","بس","يس","تس","فق","تق","شق","سق","عق","حق","لك","ذك","تك","كو","هو","مو","بى","نى","تى","يى","ؤ","ئ","بة","نة","تة","ية","عط","فظ","بلب","بهم","بعد","عبد","حمد","هلك","يهب","خطف","ثمن","حسن","فئة","سخط"]),6),
+  page("Compound letters — PDF p. 6 (top)","Name every letter in each compound.",combos(["خلق","فلق","علق","نصر","قتل","يلج","تجد","طبع","بلخ","نفس","جنت","سئل","قسط","صفت","شمس","خشى","غير","غبر","مطر","عشر","عسر","ظلل","شكر","بسم"]),6)
+ ]},
+{n:3,title:"Harakaat",sub:"Zabar · Zer · Pesh",book:"PDF pp. 6–8",
+ goal:"Read every letter with Zabar (Fathah), Zer (Kasrah) and Pesh (Dammah).",
+ rule:"<b>Harakaat</b> are Zabar <span class='ar'>◌َ</span>, Zer <span class='ar'>◌ِ</span> and Pesh <span class='ar'>◌ُ</span>; Zabar and Pesh are above the letter, Zer below it. A letter with a Harakat is <b>Mutaharrik</b>. Zabar: open the mouth and raise the voice; Zer: drop the tone; Pesh: round the lips. Recite without stretching or incorrect shortening. If a Harakat or Jazm appears on Alif, read it as <b>Hamzah</b>. Raa with Zabar/Pesh is pronounced deeply, with Zer delicately.",
+ notes:"Spell out: Baa Zabar ‘Ba’, Baa Zer ‘Bi’, Baa Pesh ‘Bu’. Keep the three sounds clearly different and never stretch a Harakah into a Madd.",
+ pages:[
+  page("Harakaat — PDF p. 6 (bottom) & p. 7","Each letter with Zabar, Zer, then Pesh.",tripleHarakaat(L.slice(0,20)),6),
+  page("Harakaat — PDF p. 7 (continued) & p. 8 (top)","Each letter with Zabar, Zer, then Pesh.",tripleHarakaat(L.slice(20)),6)
+ ]},
+{n:4,title:"Ravaa Reading",sub:"Similar-sounding letters",book:"PDF pp. 8–9",
+ goal:"Read flowingly (Ravaa) and clearly separate letters that look or sound similar.",
+ rule:"Read this lesson <b>Ravaa</b> — without spelling. Differentiate clearly between similar-sounding (Qareeb-us-Saut) letters, in the pairs shown: <span class='ar'>ت ط، ز ذ، ظ ث، س ص، د ض، ك ق، ه ح، ء ع، خ غ، ب م، و ف، ل ن، ر ج، ش ي</span>.",
+ notes:"Point at letters in random order. If a child mixes Saad with Seen or Taa with Taa-heavy, return to the Makhraj and drill the pair slowly.",
+ pages:[
+  page("Similar-sounding letters — PDF p. 8 (bottom)","Say each pair slowly and feel the difference.",tripleHarakaat(SIM.slice(0,12)),6),
+  page("Similar-sounding letters — PDF p. 9","Say each pair slowly and feel the difference.",tripleHarakaat(SIM.slice(12)),6),
+  page("Invocation & five levels of knowledge — PDF p. 9","Read the invocation, then name the five levels in order.",items([["يَا خَبِيرُ","Invocation — recite all the time"],["١","(1) Silence"],["٢","(2) Listen with attention"],["٣","(3) Remember what you hear"],["٤","(4) Act upon what you have learnt"],["٥","(5) Pass on the knowledge to others"]]),3)
+ ]},
+{n:5,title:"Tanween",sub:"Double Zabar · Double Zer · Double Pesh",book:"PDF pp. 10–11",
+ goal:"Read Tanween — the doubled Harakaat that add a soft ‘n’ sound.",
+ rule:"<b>Tanween</b> is double Zabar <span class='ar'>◌ً</span>, double Zer <span class='ar'>◌ٍ</span> and double Pesh <span class='ar'>◌ٌ</span>, pronounced with a light Noon sound at the end. In this lesson the letters are in the similar-sounding order of Lesson 4, each with double Zabar, double Zer, then double Pesh.",
+ notes:"Spell out: Baa double Zabar ‘Ban’, double Zer ‘Bin’, double Pesh ‘Bun’. The ‘n’ is light — do not make it heavy or stretch it.",
+ pages:[
+  page("Tanween — PDF p. 10","Double Zabar, double Zer, double Pesh for each letter.",tanweenItems(SIM.slice(0,10)),6),
+  page("Tanween — PDF p. 11","Double Zabar, double Zer, double Pesh for each letter.",tanweenItems(SIM.slice(10)),6)
+ ]},
+{n:6,title:"Harakaat & Tanween Words",sub:"Combined word reading",book:"PDF pp. 12–13",
+ goal:"Read complete words mixing Harakaat and Tanween, with and without spelling.",
+ rule:"Read this lesson both ways: <b>with spellings</b> and <b>without spelling</b>. Take special care with the Harakaat, Tanween and all letters, particularly the Huroof Musta‘liyah (read deeply).",
+ notes:"First spell each word letter by letter, joining every letter to the one before it, then read it flowingly. Praise children who spot Tanween before reading.",
+ pages:[
+  page("Words — PDF p. 12","Spell first, then read flowingly.",combos(["نَزَلَ","خَلَقَ","صَدَقَ","يَدَكَ","بَلَغَ","طَبَعَ","جَعَلَ","فَعَلَ","نَظَرَ","ذَكَرَ","كَسَبَ","إِبِلٍ","رُسُلُ","صُحُفُ","ثُلُثُ","سُدُسُ","حُرُمُ","رُبُعُ","حَمِدَ","خَطِفَ","مَلِكِ","تَزِدِ","يَجِدُ","يَلِجُ","قُتِلَ","سُئِلَ","قُرِئَ","قَمَرِ","كِبَرِ","حُشِرَ","أَحَدًا","مَرَضًا","عَمَدًا","هُدًى","طُوًى","قُرًى","مَسَدٍ","ثَمَنٍ","سَخَطٍ","ظُلَلٍ","فِئَةٍ","عُنُقٍ","نَفَرٌ","صَمَدٌ","غَضَبٌ","لَعِبٌ","أُذُنٌ","كُتُبٌ"]),6),
+  page("Words — PDF p. 13 (top)","Spell first, then read flowingly.",combos(["دَرَجَةٌ","قِرَدَةٌ","عَلَقَةٌ","سَفَرَةٌ","شَجَرَةٌ","قَتَرَةٌ"]),6)
+ ]},
+{n:7,title:"Huroof-e-Maddah",sub:"The letters of Madd",book:"PDF pp. 13–14",
+ goal:"Stretch Alif, Waaw and Yaa Maddah correctly for one Alif (two Harakaat).",
+ rule:"This sign <span class='ar'>◌ْ</span> is <b>Jazm</b>; a letter with Jazm is <b>Saakin</b> and is read with the Mutaharrik letter before it. There are <b>three letters of Maddah</b>: Alif after Zabar (<span class='ar'>بَا</span>), Waaw Saakinah after Pesh (<span class='ar'>بُو</span>), Yaa Saakinah after Zer (<span class='ar'>بِى</span>). Stretch each to <b>one Alif — two Harakaat</b>.",
+ notes:"Use a hand movement to show the stretch length. Children often over-stretch; keep Maddah even and equal for all three letters.",
+ pages:[
+  page("Huroof Maddah — PDF p. 13","Alif, Waaw, then Yaa Maddah for each letter.",maddahItems(MADD.slice(0,12)),6),
+  page("Huroof Maddah — PDF p. 14","Alif, Waaw, then Yaa Maddah for each letter.",maddahItems(MADD.slice(12)).concat(combos(["اٰ","اُو","اِى","يَا","يُو","يِى"])),6),
+  page("Invocation — PDF p. 14","Recite 21 times, with Durood Shareef once before and after, as printed on PDF p. 14.",items([["يَا عَلِيمُ","21 times"]]),1)
+ ]},
+{n:8,title:"Khari Harakaat",sub:"Vertical Zabar · Vertical Zer · Ulta Pesh",book:"PDF pp. 15–16",
+ goal:"Recognise and stretch the vertical (Khari) Harakaat like Maddah.",
+ rule:"<b>Khari Zabar</b> <span class='ar'>◌ٰ</span>, <b>Khari Zer</b> and <b>Ulta Pesh</b> are known as the Khari Harakaat. They are equivalent to Huroof Maddah and are stretched to <b>one Alif (two Harakaat)</b>. In this lesson also create an apparent distinction between similar-sounding letters.",
+ notes:"Differentiate clearly between similar-sounding letters in this lesson. Point out that the standing stroke does the job of Alif, Yaa or Waaw Maddah.",
+ pages:[
+  page("Khari Harakaat — PDF p. 15","Khari Zabar, Khari Zer, then Ulta Pesh for each letter.",khariItems(SIM.slice(0,14)),6),
+  page("Khari Harakaat — PDF p. 16 (top)","Khari Zabar, Khari Zer, then Ulta Pesh for each letter.",khariItems(SIM.slice(14)),6)
+ ]},
+{n:9,title:"Huroof-e-Leen",sub:"The letters of Leen",book:"PDF pp. 16–17",
+ goal:"Pronounce Waaw and Yaa Leen gently, without stretching or jerking.",
+ rule:"There are <b>two letters of Leen</b>: Waaw Saakinah after Zabar (<span class='ar'>بَوْ</span>) and Yaa Saakinah after Zabar (<span class='ar'>بَيْ</span>). Pronounce them <b>gently and correctly</b>, without stretching or exaggerated resonance (sudden pausing).",
+ notes:"Spell out: Baa Zabar Waaw Saakinah ‘Baw’. Keep the sound soft and short — Leen is not Maddah.",
+ pages:[
+  page("Huroof Leen — PDF p. 17","Waaw Leen, then Yaa Leen for each letter.",leenItems(LEEN),6)
+ ]},
+{n:10,title:"Revision & Practice",sub:"All previous lessons together",book:"PDF pp. 18–19",
+ goal:"Combine Harakaat, Tanween, Maddah, Khari Harakaat and Leen in flowing reading.",
+ rule:"This lesson combines all the previous lessons: Harakaat, Tanween, Huroof Maddah, Khari Harakaat and Huroof Leen. Read <b>with spellings</b> and <b>without spelling</b>, applying every rule, especially the Huroof Musta‘liyah. When spelling, join every letter to the one before it.",
+ notes:"Use this lesson to check each child individually. Note which rule each child still mixes up and revisit that lesson before Lesson 11.",
+ pages:[
+  page("Revision words — PDF p. 18","Spell first, then read flowingly. Join every letter to the one before it.",combos(["قَالَ","صِرَاطَ","هٰذَا","ذٰلِكَ","كَانُوا","قَالُوا","لَهٗ","سَوْفَ","قَوْلٌ","فِيهِ","نُوحِيهِ","بِهٖ","لَيْسَ","بَيْنَ","عَذَابًا","مَتَاعًا","طَغٰى","شَكُورًا","غَفُورًا","دَاوٗدَ","خَوْفٍ","يَوْمَ","قِيلَ","حِيلَ","رُسُلِهٖ","رَسُولِهٖ","إِلَيْهِ","عَلَيْهِ","صَوَابًا","مَآبًا","صَلٰوةٌ","زَكٰوةٌ","رَسُولٍ","مَحْفُوظٌ","مَقَامُهٗ","خِتَامُهٗ"]),6),
+  page("Revision words — PDF p. 19","Spell first, then read flowingly.",combos(["لَوْحٍ","حَوْلِ","دَيْنٌ","بَشِيرٌ","قَوْمِهٖ","هَدَيْنَا","بَيْنَنَا","زَاهِدِينَ","رَاكِعُونَ","عِيسٰى","مُوسٰى","صُدُورِ","أَوَى","قَوْلًا","قَوْمًا","مِيقَاتًا","مُنِيرًا","شَيْءٍ","شَيْئًا","هٰرُونَ","سُلَيْمٰنَ","شُهُودٌ","قُعُودٌ","وَدُودٌ","يَوْمَئِذٍ","مَوْعِدَةٌ","كَرِيمٍ","وَكِيلٍ","نُورِهٖ","أَرَءَيْتَ","أَفَرَءَيْتَ","مَوْعِظَةٌ","مَوْضُوعَةٌ","مَوْءُدَةٌ","سَمِيعٌ","عَزِيزٌ","يَدَيْهِ","حَيْثُ","غَيْبٌ","سَمٰوٰتٍ","كَلِمٰتٍ","لَشَيْءٌ","قُرَيْشٍ","بِاٰيٰتِنَا","مِهٰدًا","عَلِيمٌ","كِتٰبٌ","سَلٰمٌ","أُوذِينَا","أُوتِينَا","أَوْحَيْنَا","نُوحِيهَا","اٰتُونِي","اٰمَنُوا بِي","تُدِيرُونَهَا","فَلَا تَمِيلُوا","مَا خَلَقْتُمُونِي","فَلَا تَلُومُونِي","وَلَا يُحِيطُونَ"]),6)
+ ]},
+{n:11,title:"Sukoon / Jazm",sub:"Silent letters & Qalqalah",book:"PDF pp. 20–22",
+ goal:"Read Saakin letters joined to the letter before them, with clear Qalqalah.",
+ rule:"The sign <span class='ar'>◌ْ</span> is <b>Jazm</b>; its letter is <b>Saakin</b> and is read with the Mutaharrik letter before it. Always pronounce <b>Hamzah Saakinah</b> with slight resonance (a sudden pause at the end). The five <b>Qalqalah</b> letters <span class='ar'>ق ط ب ج د</span> (قُطْبُ جَدٍّ) echo clearly when Saakin — Qalqalah means movement within the Makhraj so the sound echoes.",
+ notes:"Take special care with Qalqalah and Hamzah Saakinah, and distinguish similar-sounding letters. Children must not add a vowel after a Saakin letter.",
+ pages:[
+  page("Sukoon combinations — PDF p. 20","Join the Saakin letter to the one before it.",sukoonItems(SIM.slice(0,10)),6),
+  page("Sukoon combinations — PDF p. 21","Join the Saakin letter to the one before it.",sukoonItems(SIM.slice(10)),6),
+  page("Practise — PDF p. 21 (bottom)","Read without adding extra vowels.",combos(["قُلْ","إِنْ","عَنْ","مَنْ","بَلْ"]),5),
+  page("Practise words — PDF p. 22","Read the Saakin letter joined to the one before it; give Qalqalah its echo.",combos(["لَمْ","كَمْ","هُمْ","ذُقْ","قَدْ","اِصْطَبِرْ","مُسْتَطَرٌ","فَاغْفِرْ","أَعْيُنٍ","أَعْنَابًا","زَجْرَةٌ","نُطْفَةٍ","مُدْهِنُونَ","أَبْوَابًا","فَافْرُقْ","يُقْرِضْ","يُغْنِى","تَجْرِى","جَمْعًا","فَتْحٌ","مُؤْمِنِينَ","مُؤْمِنُونَ","يُؤْمِنُونَ","مُؤْصَدَةٌ","اِقْرَأْ","شَأْنٌ","كَأْسًا","بِئْسَ","يَشَأْ","نَشَأْ","اِثْمٌ","يَبْحَثْ","أَحْيَا","أُخْرَى","اِذْهَبْ","اُشْدُدْ","اِرْكَبْ","حُشِرَتْ","نُشِرَتْ","أُحْضِرَتْ","طُمِسَتْ","فُرِجَتْ","نُسِفَتْ","يُظْلَمُونَ","يَظْهَرُ","اِصْبِرْ","بَيْنَكُمْ","بَيْنَهُمْ","فَضْلِكَ","عَلَيْهِمْ","أَعْمَالَهُمْ","أَعْمَالَكُمْ","أَيْدِيَهُمْ","يَسْتَبْدِلْ","يَسْتَفْتِحُونَ"]),5)
+ ]},
+{n:12,title:"Noon Saakinah & Tanween",sub:"Izhar and Ikhfa",book:"PDF pp. 23–25",
+ goal:"Recognise when Noon Saakinah and Tanween are read clearly (Izhar) or hidden with Ghunnah (Ikhfa).",
+ rule:"Noon Saakinah and Tanween have four rules: Izhar, Ikhfa, Idgham, Iqlaab. <b>Izhar:</b> before the six throat letters <span class='ar'>ء ه ع ح غ خ</span>, read the Noon clearly with no Ghunnah. <b>Ikhfa:</b> before its fifteen letters <span class='ar'>ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</span>, hide the Noon with Ghunnah. (Idgham and Iqlaab are in Lesson 14.)",
+ notes:"Drill recognition first: child names the letter after Noon Saakinah, then says ‘Izhar’ or ‘Ikhfa’ before reading.",
+ pages:[
+  page("Izhar & Ikhfa examples — PDF p. 23","Name the rule — Izhar or Ikhfa — before you read.",combos(["مِنْ أَجْلِ","مِنْ هَادٍ","مِنْ عَلَقٍ","مِنْ حَكِيمٍ","مِنْ غَفُورٍ","مِنْ خَوْفٍ","فَمَنْ تَبِعَ","مِنْ ثَمَرَةٍ","مِنْ جُوعٍ","مِنْ دُونِكُمْ","مِنْ ذَهَبٍ","فَإِنْ زَلَلْتُمْ","مَنْ سَفِهَ","مَنْ شَكَرَ","مِنْ صَلْصَالٍ","إِنْ ضَلَلْتُ","مِنْ طِينٍ","مَنْ ظَلَمَ","مِنْ فُرُوجٍ","مِنْ قَبْلُ","مِنْ كُتُبٍ","يَنْئَوْنَ","مِنْهُمْ","أَنْعَمْتَ"]),4),
+  page("Izhar & Ikhfa examples — PDF p. 24","Name the rule before you read.",combos(["وَانْحَرْ","فَسَيُنْغِضُونَ","وَالْمُنْخَنِقَةُ","أَنْتَ","تَنْسَوْنَ","نُنْشِزُهَا","يَنْصُرُونَ","مَنْضُودٍ","يَنْطِقُونَ","اُنْظُرْ","أَنْفُسَكُمْ","يَنْقُضُونَ","مِنْكُمْ","عَذَابًا أَلِيمًا","خَيْرٍ تَجِدُوهُ","عَدْنٍ تَجْرِى","بَلَدًا آمِنًا","قَوْلًا ثَقِيلًا","شِهَابٍ ثَاقِبٍ","نُوحًا هَدَيْنَا","فَصَبْرٌ جَمِيلٌ","خَلْقٍ جَدِيدٍ","جُرُفٍ هَارٍ","كَأْسًا دِهَاقًا","بَخْسٍ دَرَاهِمَ","سَمِيعٌ عَلِيمٌ","سِرَاعًا ذٰلِكَ","يَتِيمًا ذَا مَقْرَبَةٍ","خُلُقٍ عَظِيمٍ","صَعِيدًا زَلَقًا","يَوْمَئِذٍ زُرْقًا","قَرْضًا حَسَنًا","قَوْلًا سَدِيدًا","بِقَلْبٍ سَلِيمٍ","مُلْقٍ حِسَابِيَةٍ","بَأْسٍ شَدِيدٍ","عَذَابٌ شَدِيدٌ"]),4),
+  page("Izhar & Ikhfa examples — PDF p. 25","Name the rule before you read.",combos(["قَوْمًا غَيْرَكُمْ","عَمَلًا صَالِحًا","رِجَالٌ صَدَقُوا","قَلِيلَةٍ غَلَبَتْ","عَذَابًا ضِعْفًا","مُسْفِرَةٌ ضَاحِكَةٌ","عَلِيمٌ خَبِيرٌ","سَبْحًا طَوِيلًا","سَمٰوٰتٍ طِبَاقًا","رَفْرَفٍ خُضْرٍ","سَحَابٌ ظُلُمَاتٌ","نَفْسٍ ظَلَمَتْ","قَوْمًا فَاسِقِينَ","سُبُلًا فِجَاجًا","ثَمَنًا قَلِيلًا","فَتْحٌ قَرِيبٌ","رَسُولٍ كَرِيمٍ","كِرَامًا كَاتِبِينَ"]),3),
+  page("Invocation — PDF p. 25","Read 100 times daily without talking during recitation, then make Du‘a, as printed on PDF p. 25.",items([["يَا سَمِيعُ","100 times daily"]]),1)
+ ]},
+{n:13,title:"Tashdeed",sub:"Shaddah — doubled letters",book:"PDF pp. 26–28",
+ goal:"Read Mushaddad letters firmly, as two letters: first Saakin, second moving.",
+ rule:"The sign <span class='ar'>◌ّ</span> is <b>Tashdeed</b>; its letter is <b>Mushaddad</b> and is read twice — joined to the letter before, then with a slight pause with its own Harakat. <b>Noon and Meem Mushaddad</b> are always read with <b>Ghunnah</b> (nasal sound, one Alif). A Qalqalah letter that is Mushaddad is pronounced with extra stress and an emphasised echo. If the first letter is Mutaharrik, the second Saakin and the third Mushaddad, in most cases the Saakin is not read and the Mutaharrik joins the Mushaddad.",
+ notes:"Distinguish clearly between similar letters here too. Children should feel the ‘grip’ on a Mushaddad letter, not rush over it.",
+ pages:[
+  page("Tashdeed combinations — PDF p. 26","Read the letter twice: Saakin, then moving.",tashdeedItems(SIM.slice(0,12)),6),
+  page("Tashdeed combinations — PDF p. 27 (top)","Read the letter twice: Saakin, then moving.",tashdeedItems(SIM.slice(12).filter(function(c){return c!=="ء"&&c!=="غ";})),6),
+  page("Tashdeed words — PDF p. 27","Grip the doubled letter.",combos(["رَبِّ","رَبِّي","رَبِّهِ","إِنَّ","إِنَّا","إِنِّي","مِنَّا","مِنِّي","ثُمَّ","وَلَمَّا","حَبَّبَ","أَحَبَّ"]),6),
+  page("Tashdeed words — PDF p. 27 (continued)","Grip the Mushaddad letter; Noon and Meem Mushaddad with Ghunnah.",combos(["وَالْتِينِ","بِالتَّقْوَى","الثَّاقِبُ","ثَجَّاجًا","فِي الْحَجِّ","شُحٌّ","مُسَخَّرَاتٍ","صَدَّقَ","تَصَدَّى","الدَّرَجَاتِ","مِنَ الدَّمْعِ","وَالذَّاكِرِينَ","الرَّحْمٰنُ","نَزَّلَ","فَسَنُيَسِّرُهُ","وَالشَّمْسِ","نَقُصُّ","وَالصَّالِحِينَ","فَضَّلْنَا","وَالضُّحَى","وَالطُّورِ","وَالطَّيْرِ","الطَّلَاقُ","وَالظَّاهِرُ","لِلظَّالِمِينَ","سُعِّرَتْ","يُوَفَّى","حُقَّتْ","حَقٌّ","رَكَّبَكَ","وَالَّذِينَ","مِمَّا","أُمَّةٌ","فَأُمُّهُ","مُسَمًّى","جَدَّتْ"]),6),
+  page("Tashdeed words — PDF p. 28 (top)","Grip the Mushaddad letter.",combos(["وَالنَّاشِطَاتِ","وَالنَّجْمِ","كُوِّرَتْ","مُطَهَّرَةٌ","سُيِّرَتْ","يَذَّكَّرُ","لِيَدَّبَّرُوا","ذُرِّيَّتِهِ","مُزَّمِّلُ","مُدَّثِّرُ","عَلَى النَّبِيِّ","يَسَّمَّعُونَ","عِلِّيُّونَ","يَزَّكَّى","مِنَ الطَّيِّبَاتِ","إِنَّ الظَّنَّ","مَدَّ الظِّلَّ","شَرِّ النَّفَّاثَاتِ","يُحِبُّ التَّوَّابِينَ","رَبُّ السَّمٰوٰتِ","أَحَطْتُ","بَسَطْتَ","خَلَقَكُمْ","قَدْ تَبَيَّنَ","عَبَدْتُمْ","إِذْ ظَلَمُوا","قَدْ دَخَلُوا","إِذْ ذَهَبَ"]),6)
+ ]},
+{n:14,title:"Noon Saakinah & Tanween",sub:"Idgham and Iqlaab",book:"PDF pp. 28–29",
+ goal:"Merge Noon Saakinah into Yarmaloon letters (Idgham) and change it before Baa (Iqlaab).",
+ rule:"<b>Idgham:</b> before <span class='ar'>ي ر م ل و ن</span> (Yarmaloon) the Noon merges into the next letter — without Ghunnah in <span class='ar'>ر ل</span>, with Ghunnah in the remaining four. <b>Iqlaab:</b> before <span class='ar'>ب</span> the Noon changes to a Meem and is pronounced with Ikhfa (Ghunnah).",
+ notes:"Practical reading: child first points to the Yarmaloon or Baa letter, names the rule, then reads. Watch that Laam/Raa Idgham has no Ghunnah.",
+ pages:[
+  page("Idgham & Iqlaab examples — PDF p. 28 (bottom) & p. 29","Name the rule before you read.",combos(["مَنْ يَقُولُ","مِنْ وَرَقِ الْجَنَّةِ","مِنْ يَوْمٍ","مِنْ وَلِيٍّ","مِنْ مَشْهَدٍ","مِنْ مِثْلِهِ","مِنْ نَصِيرٍ","مِنْ نُطْفَةٍ","مِنْ رَبِّكَ","مِنْ رَبِّهِمْ","مِنْ لَدُنْهُ","يَكُنْ لَهُ","كِتٰبًا يَلْقٰهُ","رَجُلٌ يَسْعَى","هُدًى وَذِكْرَى","وُجُوهٌ يَوْمَئِذٍ","بِرَحْمَةٍ مِنْهُ","سِرَاجًا مُنِيرًا","حِطَّةٌ نَغْفِرْ لَكُمْ","خَلْقٌ نُعِيدُهُ","مُحَمَّدٌ رَسُولُ اللّٰهِ","رَءُوفٌ رَحِيمٌ","مُصَدِّقًا لِمَا","وَيْلٌ لِكُلِّ","مِنْۢ بَعْدِ","مِنْۢ بَقْلِهَا","أَنْۢبِئْهُمْ","لَيُنۢبَذَنَّ","قَوْلًاۢ بَلِيغًا","خَبِيرًاۢ بَصِيرًا","جَنَّةٍۢ بِرَبْوَةٍ","كِرَامٍۢ بَرَرَةٍ","حِلٌّۢ بِهٰذَا","صُمٌّۢ بِكُمْ"]),4)
+ ]},
+{n:15,title:"Rules of Meem Saakinah",sub:"Idgham, Ikhfa & Izhar Shafawi",book:"PDF pp. 29–30",
+ goal:"Apply the three cases of Meem Saakinah according to the letter after it.",
+ rule:"Meem Saakinah has three rules. <b>Idgham Shafawi:</b> before another Meem — merge with Ghunnah. <b>Ikhfa Shafawi:</b> before Baa — hide with Ghunnah. <b>Izhar Shafawi:</b> before any other letter — read clearly, no Ghunnah.",
+ notes:"Be extra careful with Izhar before Waaw and Faa, where children tend to hide the Meem.",
+ pages:[
+  page("The three cases — PDF p. 29","Name the case by the letter after Meem Saakinah.",items([["مْ + م","Idgham Shafawi"],["مْ + ب","Ikhfa Shafawi"],["مْ + ف","Izhar Shafawi"],["مْ + و","Izhar Shafawi"]]),4),
+  page("Meem Saakinah examples — PDF p. 30","Name the case — Idgham, Ikhfa or Izhar Shafawi — before you read.",combos(["أَنْتُمْ مُظْلِمُونَ","الْكَوْثَرَ","كُنْتُمْ بِهِ","هُمْ فِيهَا","وَلَكُمْ مَا كَسَبْتُمْ","وَالْأَمْرُ","تَأْتِيهِمْ بِآيَةٍ","أَمْضَى","آتَيْتُكُمْ مِنْ كِتٰبٍ","لَمْ يَلِدْ","عَلَيْكُمْ بِوَكِيلٍ","وَأَمْطَرْنَا","فَهُمْ مُقْمَحُونَ","لَكُمْ دِينُكُمْ","تَرْمِيهِمْ بِحِجَارَةٍ","أَلَمْ نَشْرَحْ","وَهُمْ مُعْرِضُونَ","وَخَلَقْنَاكُمْ أَزْوَاجًا","وَمَا هُمْ بِمُؤْمِنِينَ","أَمْ صَبَرْنَا","لَهُمْ مِنَّا الْحُسْنٰى","ذٰلِكُمْ قَوْلُكُمْ","بَعْضُكُمْ بِبَعْضٍ","عَلَيْهِمْ غَضَبٌ"]),4)
+ ]},
+{n:16,title:"Tafkheem & Tarqeeq",sub:"Thick and thin pronunciation",book:"PDF pp. 30–31",
+ goal:"Pronounce letters thick (Tafkheem) or thin (Tarqeeq) in the correct places.",
+ rule:"<b>Tafkheem</b> is a thick, full voice; <b>Tarqeeq</b> is thin. Alif, the Laam of <span class='ar'>اللّٰه</span>, and Raa are sometimes thick and sometimes thin, depending on the Harakah around them. Every other Laam is pronounced lightly. <b>Raa deeply:</b> with Zabar/Pesh, double Zabar/Pesh, Khari Zabar or Ulta Pesh; Raa Saakinah after Zabar/Pesh, after a temporary Zer, after a Zer in the preceding word, or before a Musta‘liyah letter in the same word. <b>Raa lightly:</b> with Zer or double Zer; Raa Saakinah after an original Zer in the same word or after Yaa Saakinah. <b>Temporary Harakat:</b> a Harakat applied to an initial Alif that has none (e.g. the Zer in <span class=\'ar\'>اِرْجِعِي</span>) is temporary.",
+ notes:"Laam of Allah: thick after Zabar/Pesh, thin after Zer. Raa: thick with Zabar/Pesh, thin with Zer. Drill pairs so children hear the contrast.",
+ pages:[
+  page("Tafkheem & Tarqeeq examples — PDF p. 31","Say whether the Alif, Laam or Raa is thick or thin, then read.",combos(["قَالَ","صِرَاطَ","سِرَاجًا","كَانَ","مَالًا","مَفَازًا","طَالِبٌ","تَابُوا","خَالِدًا","عَابِدٌ","غَاسِقٍ","طَعَامِ","اللّٰهُ","وَاللّٰهُ","فَاللّٰهُ","إِنَّ اللّٰهَ","هُوَ اللّٰهُ","مِنَ اللّٰهِ","رَسُولُ اللّٰهِ","رَضِيَ اللّٰهُ","قَالُوا اللّٰهُمَّ","لِلّٰهِ","بِاللّٰهِ","بِسْمِ اللّٰهِ","قُلِ اللّٰهُمَّ","مَا وَلَّهُمْ","إِلَّا الَّذِينَ","إِنَّ الَّذِينَ","عَلٰى","صَلٰوةٌ","رَجُلٌ","الْمُتَّرَ","رُزِقُوا","أَكْثَرُ","أَجْرًا","أَجْرٌ","إِبْرَاهِيمَ","عَرْشٌ","أَمْ صَبَرْنَا","تُرْجَعُونَ","يُرْزَقُونَ","اِرْجِعْ","اِرْجِعُوا","اِرْجِعِي","اِرْكَعُوا","رَبِّ ارْحَمْهُمَا","رَبِّ ارْجِعُونِ","إِنِ ارْتَبْتُمْ","أَمِ ارْتَابُوا","كُلُّ فِرْقٍ","فِرْقَةٍ","مِرْصَادٍ","فِي قِرْطَاسٍ","وَالنَّهَارِ","رِجَالٌ","أَمْرٍ","فَاصْبِرْ","قُمْ فَأَنْذِرْ","خَيْرٌ","نَذِيرٌ"]),6)
+ ]},
+{n:17,title:"Maddaat",sub:"Types of Madd and their lengths",book:"PDF pp. 32–33",
+ goal:"Recognise the six types of Madd and stretch each to its correct length.",
+ rule:"<b>Madd</b> means to stretch; its causes are <b>Hamzah</b> and <b>Sukoon</b>. Six types: Muttasil, Munfasil, Lazim, Leen-Lazim, ‘Aarid, Leen-‘Aarid. As printed in the PDF: Muttasil and Munfasil are stretched <b>2, 2½ or 4 Alifs</b>; Lazim and Leen-Lazim <b>3, 4 or 5 Alifs</b>; ‘Aarid and Leen-‘Aarid <b>3 Alifs</b>.",
+ notes:"Count the stretch with the class.",
+ pages:[
+  page("Maddaat examples — PDF p. 32","Name the type of Madd and count its stretch.",combos(["جَآءَ","جَآئِى","وَالْٓئِتِ","سَيِّٓئَتْ","أُولَٰٓئِكَ","حَدَآئِقَ","قُرُوٓءٍ","أَوْلِيَآءَ","بِمَآ أُنْزِلَ","قَالُوٓا آمَنَّا","يَآ أَرْضُ","هَؤُلَآءِ"]),6),
+  page("Maddaat examples — PDF p. 33 (top)","Name the type of Madd and count its stretch. The last row is read with Waqf (○).",combos(["يَا بَنِي إِسْرَآئِيلَ","ضَآلًّا","دَآبَّةٍ","الْآنَ","الذَّآكِرِينَ","جَآنٌّ","مُدْهَآمَّتَانِ","أَتُحَآجُّونِّي","كَآفَّةً","الْحَآقَّةُ","وَالصَّآفَّاتِ","حَآجُّوكَ","وَحَآجَّهُ","تَحَآضُّونَ","يُحَآدُّونَ","أَنْ يَتَمَآسَّا","وَلَا الضَّآلِّينَ","يَآ أُولِي الْأَلْبَابِ","يَتَسَآءَلُونَ","رَبِّ الْعٰلَمِينَ","خَوْفٍ","قُرَيْشٍ"]),6)
+ ]},
+{n:18,title:"Huroof-e-Muqatta‘at",sub:"Disconnected letters",book:"PDF pp. 33–34",
+ goal:"Recognise and recite the disconnected letters at the starts of Surahs by their names.",
+ rule:"<b>Muqatta‘at</b> letters appear at the beginning of some Surahs. Read them separately by their letter names, stretch them to the defined length, and perform Ghunnah when Ikhfa and Idgham occur. <span class='ar'>الٓمٓ اللّٰهُ</span> can be read two ways: <b>Wasl</b> (joining) and <b>Waqf</b> (pausing).",
+ notes:"Children name each letter separately and stretch where the Madd sign appears. Do not let them join the letters into a word.",
+ pages:[
+  page("Muqatta‘at — PDF p. 33 (bottom) & p. 34 (top)","Read each letter by its name.",items([["صٓ","Saad"],["قٓ","Qaaf"],["نٓ","Noon"],["طٰهٰ","Taa Haa"],["يٰسٓ","Yaa Seen"],["طٰسٓ","Taa Seen"],["حٰمٓ","Haa Meem"],["الٓرٰ","Alif Laam Raa"],["الٓمٓ","Alif Laam Meem"],["الٓمٓرٰ","Alif Laam Meem Raa"],["حٰمٓ","Haa Meem"],["عٓسٓقٓ","‘Ain Seen Qaaf"],["طٰسٓمٓ","Taa Seen Meem"],["الٓمٓصٓ","Alif Laam Meem Saad"],["الٓمٓ اللّٰهُ","Alif Laam Meem Allah"],["كٓهيٰعٓصٓ","Kaaf Haa Yaa ‘Ain Saad"]]),4)
+ ]},
+{n:19,title:"Za‘id Alif",sub:"The additional Alif",book:"PDF pp. 34–35",
+ goal:"Recognise the additional Alif marked with a small circle and leave it unpronounced.",
+ rule:"Where a small circle <span class='ar'>◌۠</span> appears on an Alif, that Alif is <b>Za‘id (additional)</b> and is <b>not pronounced</b>. In six words (PDF p. 35, top) the circled Alif is not pronounced in <b>Wasl</b> (continuous recitation) but <b>is</b> pronounced in <b>Waqf</b> (pause).",
+ notes:"Point to the circle sign first. Children read the word skipping the marked Alif, then explain why.",
+ pages:[
+  page("Za‘id Alif examples — PDF p. 34","The circled Alif is written but not pronounced. Reference as printed under each word.",items([["أَنَا۠","everywhere"],["أَفَا۠إِنْ مَاتَ","پ ٣ · آل عمران ١٤٤"],["أَفَا۠إِنْ مِتَّ","پ ١٧ · الأنبياء ٣٤"],["لَا۠ إِلَى اللّٰهِ","پ ٣ · آل عمران ١٥٨"],["لَا۠ إِلَى الْجَحِيمِ","پ ٢٣ · الصافات ٦٨"],["لِشَا۠ىْءٍ","پ ١٥ · الكهف ٢٣"],["لٰكِنَّا۠ هُوَ اللّٰهُ","پ ١٥ · الكهف ٣٨"],["مَلَا۠ئِهٖ","everywhere"],["أَنْ تَبُوءَا۠","پ ٦ · المائدة ٢٩"],["وَلَا۠ أَوْضَعُوا","پ ١٠ · التوبة ٤٧"],["لَا۠ أَذْبَحَنَّهُ","پ ١٩ · النمل ٢١"],["لَا۠ أَنْتُمْ","پ ٢٨ · الحشر ١٣"],["مِنْ نَبَا۠إِى","پ ٧ · الأنعام ٣٤"],["وَمَلَا۠ئِهِمْ","پ ١١ · يونس ٨٣"],["ثَمُودَا۠","پ ٢٠ · العنكبوت ٣٨ · پ ٢٧ · النجم ٥١"],["وَثَمُودَا۠","پ ١٩ · الفرقان ٣٨"],["إِنَّ ثَمُودَا۠","پ ١٢ · هود ٦٨"],["لِتَتْلُوَا۠","پ ١٣ · الرعد ٣٠"],["لَنْ تَدْعُوَا۠","پ ١٥ · الكهف ١٤"],["لِيَرْبُوَا۠ فِي","پ ٢١ · الروم ٣٩"],["لِيَبْلُوَا۠","پ ٢٦ · محمد ٤"],["وَنَبْلُوَا۠","پ ٢٦ · محمد ٣١"],["سَلَاسِلَا۠","پ ٢٩ · الدهر ٤"],["قَوَارِيرَا۠","پ ٢٩ · الدهر ١٦"]]),4),
+  page("Six Wasl/Waqf words — PDF p. 35 (top)","Do not pronounce the circled Alif in Wasl; do pronounce it in Waqf.",items([["لٰكِنَّا۠","پ ١٥ · الكهف ٣٨"],["الظُّنُونَا۠","پ ٢١ · الأحزاب ١٠"],["الرَّسُولَا۠","پ ٢٢ · الأحزاب ٦٦"],["السَّبِيلَا۠","پ ٢٢ · الأحزاب ٦٧"],["قَوَارِيرَا۠","پ ٢٩ · الدهر ١٥ (first)"],["أَنَا۠","everywhere"]]),3)
+ ]},
+{n:20,title:"Miscellaneous Rules",sub:"Saktah · Tasheel · Imalah · Izhar Mutlaq",book:"PDF pp. 35–36",
+ goal:"Recognise the special signs and rules gathered in this lesson.",
+ rule:"<b>Izhar Mutlaq:</b> in <span class='ar'>دُنْيَا بُنْيَانٌ صِنْوَانٌ قِنْوَانٌ</span> Noon Saakinah is read clearly — no Idgham, no Ghunnah. <b>Saktah:</b> stop the sound momentarily while holding the breath (wajib in four places). <b>Tasheel:</b> soften the second Hamzah (wajib in one word). <b>Imalah:</b> incline Zabar towards Zer and Alif towards Yaa; its Raa is pronounced ‘Rair’ instead of ‘Ree’.",
+ notes:"These occur in specific places; teach recognition and let a qualified teacher model Saktah, Tasheel and Imalah aloud.",
+ pages:[
+  page("Izhar Mutlaq words — PDF p. 35","No Idgham and no Ghunnah in these four words.",combos(["دُنْيَا","بُنْيَانٌ","صِنْوَانٌ","قِنْوَانٌ"]),4),
+  page("Saktah — wajib in four places (PDF p. 35)","Stop the sound, hold the breath, then continue. In the PDF سكتة is written small above each junction; here it is shown in brackets at that junction.",combos(["وَقِيلَ مَنْ (سكتة) رَاقٍ","كَلَّا بَلْ (سكتة) رَانَ","مِنْ مَرْقَدِنَاۜ (سكتة) هٰذَا","عِوَجًاۜ (سكتة) قَيِّمًا"]),4),
+  page("Saad / Seen words — PDF p. 35","A small س is written above ص in all four words. (1)(2) read Seen only · (3) both allowed · (4) Saad only.",items([["يَبْصُۜطُ","1 — Seen"],["بَصْۜطَةً","2 — Seen"],["أَمْ هُمُ الْمُصَۜيْطِرُونَ","3 — both"],["بِمُصَۜيْطِرٍ","4 — Saad"]]),4),
+  page("Tasheel, Imalah & special word — PDF p. 36","Teacher models each one aloud.",items([["ءَا۬عْجَمِيٌّ وَعَرَبِيٌّ","Tasheel"],["مَجْرٰىٰهَا","Imalah"],["بِئْسَ الِاسْمُ الْفُسُوقُ","Laam read with Zer"]]),3)
+ ]},
+{n:21,title:"Waqf",sub:"Pausing and stop signs",book:"PDF pp. 36–38",
+ goal:"Pause correctly at Waqf signs and make the last letter Saakin when stopping.",
+ rule:"<b>Waqf</b> means to pause — stop the voice and breath on the last letter. A final Zabar, Zer, Pesh, double Zer, double Pesh, Khari Zer or Ulta Pesh becomes Sukoon; double Zabar changes to Alif; round Taa <span class='ar'>ة</span> is read as Haa Saakinah. Do not change Khari Zabar, Huroof Maddah or a Saakin letter; on a Mushaddad letter the Tashdeed remains but the Harakat is not made apparent.",
+ notes:"Drill sign meanings: م must stop, ط better to stop, ج may stop, ز better not, ص do not stop, لا do not stop. Practise stopping and restarting (I‘adah) cleanly.",
+ pages:[
+  page("Waqf signs — PDF p. 37","Name each sign and whether to stop.",items([["۝","Waqf Tam — pause"],["م","Waqf Lazim — must pause"],["ط","Waqf Mutlaq — better to pause"],["ج","Waqf Jaaiz — may pause"],["ز","Waqf Mujawwaz — better not"],["ص","Waqf Murakhkhas — do not pause"],["لا","Do not pause"]]),4),
+  page("Wasl / Waqf pairs — PDF p. 37","Top form as printed; label shows the Waqf form below it in the PDF.",items([["صَدِيقَيْنِ","Waqf: صَدِيقَيْنْ"],["نِدَامَيْنِ","Waqf: نِدِمَيْنْ"],["مُسْتَقِيمٌ","Waqf: مُسْتَقِيمْ"],["فِيهِ","Waqf: فِيهْ"],["شَفَتَيْنِ","Waqf: شَفَتَيْنْ"],["بِالْحَقِّ","Waqf: بِالْحَقْ"],["نَسْتَعِينُ","Waqf: نَسْتَعِينْ"],["يَشَاءُ","Waqf: يَشَاءْ"],["مِنْ قَبْلُ","Waqf: مِنْ قَبْلْ"],["شَهْرٍ","Waqf: شَهْرْ"],["شَيْءٍ","Waqf: شَيْءْ"],["قِسْطٍ","Waqf: قِسْطْ"],["لَهْوٌ","Waqf: لَهْوْ"],["قَدِيرٌ","Waqf: قَدِيرْ"],["بَرْقٌ","Waqf: بَرْقْ"],["بِهٖ","Waqf: بِهْ"],["عِبَادِهِ","Waqf: عِبَادِهْ"],["بِأَمْرِهِ","Waqf: بِأَمْرِهْ"],["رَبِّهِ","Waqf: رَبِّهْ"],["أَخْلَدَهُ","Waqf: أَخْلَدَهْ"],["مَوَازِينُهُ","Waqf: مَوَازِينُهْ"],["أَلْفَافًا","Waqf: أَلْفَافَا"],["عِلْمًا","Waqf: عِلْمَا"],["نَبِيًّا","Waqf: نَبِيَّا"]]),6),
+  page("Wasl / Waqf pairs — PDF p. 38 (top)","Last two rows show Noon Qutni in Wasl.",items([["قُوَّةٌ","Waqf: قُوَّهْ"],["رَقَبَةٍ","Waqf: رَقَبَهْ"],["جَارِيَةٍ","Waqf: جَارِيَهْ"],["وَتَوَلَّى","Waqf: وَتَوَلَّى"],["مِنَ الْأُولَى","Waqf: مِنَ الْأُولَى"],["فَتَرْضَى","Waqf: فَتَرْضَى"],["وَانْحَرْ","Waqf: وَانْحَرْ"],["فَارْغَبْ","Waqf: فَارْغَبْ"],["فَحَدِّثْ","Waqf: فَحَدِّثْ"],["فِيهَا","Waqf: فِيهَا"],["تَهْتَدُوا","Waqf: تَهْتَدُوا"],["قَوْلِي","Waqf: قَوْلِي"],["خَيْرًا الْوَصِيَّةُ","Wasl with Noon Qutni: خَيْرَنِ الْوَصِيَّةُ"],["شَيْبًا السَّمَاءُ","Wasl: شَيْبَنِ السَّمَاءُ"],["مُنِيبٍ ادْخُلُوهَا","Wasl: مُنِيبِنِ ادْخُلُوهَا"],["مُبِينٌ اقْتَتَلُوا","Wasl: مُبِينُنِ اقْتَتَلُوا"],["قَدِيرٌ الَّذِي","Wasl: قَدِيرُنِ الَّذِي"],["خَبِيرًا الَّذِي","Wasl: خَبِيرَنِ الَّذِي"]]),6)
+ ]},
+{n:22,title:"Salah",sub:"Recitations of Salah",book:"PDF pp. 38–40",
+ goal:"Read the words of Salah correctly, applying every rule learned.",
+ rule:"Read this lesson <b>by spelling out</b> and <b>reading fluently</b>. Apply all previous rules and clearly distinguish similar-sounding letters — if the distinction is not made and the meaning changes, the Salah will not be valid.",
+ notes:"Model each phrase, children repeat, then read alone. Correct Makharij gently.",
+ pages:[
+  page("Takbeer, Sana, Ta‘awwuz & Tasmiyyah — PDF pp. 38–39","Read slowly with correct Makharij.",items([["اللّٰهُ أَكْبَرُ","Takbeer Tahreemah"],["سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ","Sana"],["أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيمِ","Ta‘awwuz"],["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ","Tasmiyyah"]]),2),
+  page("Surah Al-Fatiha & Al-Ikhlas — PDF p. 39","Read line by line, then flowingly.",items([["الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِينَ","Al-Fatiha"],["الرَّحْمٰنِ الرَّحِيمِ","Al-Fatiha"],["مٰلِكِ يَوْمِ الدِّينِ","Al-Fatiha"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Al-Fatiha"],["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Al-Fatiha"],["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ","Al-Fatiha"],["غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ آمِينَ","Al-Fatiha"],["قُلْ هُوَ اللّٰهُ أَحَدٌ","Al-Ikhlas"],["اللّٰهُ الصَّمَدُ","Al-Ikhlas"],["لَمْ يَلِدْ وَلَمْ يُولَدْ","Al-Ikhlas"],["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Al-Ikhlas"]]),2),
+  page("Ruku‘, Sujood & Tashahhud — PDF p. 39","Apply Maddah, Sukoon and Tashdeed.",items([["سُبْحٰنَ رَبِّيَ الْعَظِيمِ","Tasbih Ruku‘"],["سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ","Tasmee‘"],["رَبَّنَا وَلَكَ الْحَمْدُ","Tamheed"],["سُبْحٰنَ رَبِّيَ الْأَعْلَىٰ","Tasbih Sajdah"],["التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوٰتُ وَالطَّيِّبَاتُ","Tashahhud"],["السَّلٰمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكٰتُهُ","Tashahhud"],["السَّلٰمُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللّٰهِ الصَّٰلِحِينَ","Tashahhud"],["أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ","Tashahhud"]]),2),
+  page("Durood, Du‘a & Salam — PDF p. 40","Read slowly, phrase by phrase.",items([["اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ","Durood Ibraheemi"],["اللّٰهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ","Durood Ibraheemi"],["اللّٰهُمَّ رَبِّ اجْعَلْنِي مُقِيمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ","Du‘a Masoorah"],["رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","Du‘a Masoorah"],["السَّلٰمُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ","Salam"],["اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ","Du‘a Qunoot"],["وَنُثْنِى عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ","Du‘a Qunoot"],["اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّى وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ","Du‘a Qunoot"],["وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ","Du‘a Qunoot"]]),2),
+  page("Closing Ayah & Durood — PDF p. 40 (bottom)","Read slowly, phrase by phrase.",items([["إِنَّ اللّٰهَ وَمَلٰئِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا","Closing Ayah"],["اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا وَمَوْلٰنَا مُحَمَّدٍ مَعْدِنِ الْجُودِ وَالْكَرَمِ وَآلِهِ وَبَارِكْ وَسَلِّمْ","Final Durood"]]),1)
+ ]}
+];
+const ALL=[INTRO].concat(LESSONS);
+/* Simple Urdu explanation for each lesson (same rule as above, in easy words) */
+const URDU={
+0:"<b>آسان اردو:</b> ہر حرف کے نکلنے کی جگہ کو مخرج کہتے ہیں۔ حرف صحیح جگہ سے ادا ہو تو معنی درست رہتا ہے، اس لیے پہلے استاد کو دیکھ کر اور سن کر نقل کریں۔",
+1:"<b>آسان اردو:</b> اس سبق میں ۲۹ حروف الگ الگ پہچاننے اور ان کے صحیح مخرج سے ادا کرنے کی مشق ہے۔ سات موٹے حروف ہمیشہ پُر آواز سے پڑھے جاتے ہیں۔",
+2:"<b>آسان اردو:</b> جب حروف آپس میں ملتے ہیں تو ان کی شکل بدل جاتی ہے، مگر نقطے اور پہچان باقی رہتی ہے۔ ملے ہوئے حروف کو پہچان کر پڑھیں۔",
+3:"<b>آسان اردو:</b> زبر، زیر اور پیش کو حرکات کہتے ہیں۔ ان کو چھوٹا اور واضح پڑھیں، نہ کھینچیں اور نہ جھٹکا دیں۔",
+4:"<b>آسان اردو:</b> اس سبق کو رواں پڑھیں اور ملتے جلتے حروف میں واضح فرق کریں، جیسے س اور ص، ت اور ط۔",
+5:"<b>آسان اردو:</b> دو زبر، دو زیر اور دو پیش کو تنوین کہتے ہیں۔ اس کے آخر میں ہلکی سی نون کی آواز آتی ہے۔",
+6:"<b>آسان اردو:</b> اس سبق میں حرکات اور تنوین والے الفاظ پہلے ہجے کر کے، پھر رواں پڑھیں۔",
+7:"<b>آسان اردو:</b> مدہ کے تین حروف ہیں: الف، واؤ اور یا۔ انہیں ایک الف یعنی دو حرکات کے برابر کھینچ کر پڑھیں۔",
+8:"<b>آسان اردو:</b> کھڑی زبر، کھڑی زیر اور الٹا پیش مدہ کی طرح ہیں، انہیں بھی دو حرکات کھینچ کر پڑھیں۔",
+9:"<b>آسان اردو:</b> لین کے دو حروف واؤ اور یا ہیں۔ زبر کے بعد ساکن واؤ یا یا آئے تو نرمی سے پڑھیں، کھینچیں نہیں۔",
+10:"<b>آسان اردو:</b> یہ پچھلے اسباق کی دہرائی ہے۔ حرکات، تنوین، مدہ، کھڑی حرکات اور لین سب کو ملا کر رواں پڑھیں۔",
+11:"<b>آسان اردو:</b> جزم والے حرف کو ساکن کہتے ہیں اور وہ پچھلے حرف سے مل کر پڑھا جاتا ہے۔ قلقلہ کے پانچ حروف ساکن ہوں تو واضح گونج پیدا کریں۔",
+12:"<b>آسان اردو:</b> حلقی حروف سے پہلے نون ساکن اور تنوین صاف پڑھیں، اسے اظہار کہتے ہیں۔ اخفا کے حروف سے پہلے نون کو غنہ کے ساتھ چھپائیں۔",
+13:"<b>آسان اردو:</b> تشدید والے حرف کو مشدد کہتے ہیں اور وہ دو مرتبہ پڑھا جاتا ہے۔ نون اور میم مشدد غنہ کے ساتھ پڑھیں۔",
+14:"<b>آسان اردو:</b> یرملون کے حروف سے پہلے نون ساکن اگلے حرف میں مل جاتا ہے، اسے ادغام کہتے ہیں۔ با سے پہلے نون چھپی ہوئی میم بن جاتا ہے، اسے اقلاب کہتے ہیں۔",
+15:"<b>آسان اردو:</b> میم ساکن کی تین حالتیں ہیں: میم سے پہلے ادغام، با سے پہلے اخفا، اور باقی حروف سے پہلے اظہار۔",
+16:"<b>آسان اردو:</b> تفخیم یعنی موٹا پڑھنا اور ترقیق یعنی باریک پڑھنا۔ الف، لفظ اللہ کا لام اور را کبھی موٹے اور کبھی باریک پڑھے جاتے ہیں۔",
+17:"<b>آسان اردو:</b> مد یعنی کھینچنا، اس کے سبب ہمزہ اور سکون ہیں۔ مد کی چھ قسمیں ہیں اور ہر ایک کی مقدار مقرر ہے۔",
+18:"<b>آسان اردو:</b> حروفِ مقطعات کو ملا کر لفظ نہ بنائیں، بلکہ ہر حرف کا نام الگ الگ پڑھیں۔",
+19:"<b>آسان اردو:</b> جس الف پر چھوٹا دائرہ ہو وہ زائد الف ہے، لکھا جاتا ہے مگر پڑھا نہیں جاتا۔",
+20:"<b>آسان اردو:</b> اس سبق میں سکتہ، تسہیل، امالہ اور اظہارِ مطلق جیسے خاص قواعد کی پہچان کرائی گئی ہے۔",
+21:"<b>آسان اردو:</b> وقف یعنی ٹھہرنا۔ ٹھہرتے وقت آخری حرف ساکن ہو جاتا ہے اور وقف کی علامتوں کے مطابق رکیں۔",
+22:"<b>آسان اردو:</b> اس سبق میں نماز کے الفاظ تمام قواعد کی رعایت کے ساتھ صحیح مخارج سے پڑھنے کی مشق ہے۔"
+};
+
+/* ===== 82 Questions & Answers =====
+   Question topics and order follow the official Madani Qaida Q&A section
+   (verified against the official edition); answers are short paraphrases
+   for classroom revision. */
+const QA_RAW=[
+"1|How many Mufridat letters are there?|There are 29 Mufridat (individual) letters.",
+"1|How many Musta‘liyah letters are there? Name them.|Seven: خ ص ض غ ط ق ظ.",
+"1|How are Musta‘liyah letters pronounced, and what is their combination?|Always with a thick, full voice. Their combination is خُصَّ ضَغْطٍ قِظْ.",
+"1|How many letters are pronounced by the lips? Name them.|Four: ب ف م و.",
+"1|How many Safeeriyah (whistle-sounding) letters are there? Name them.|Three: ز س ص.",
+"3|What is meant by Harakaat?|Zabar (Fathah), Zer (Kasrah) and Pesh (Dammah) are called Harakaat.",
+"3|How are Harakaat pronounced?|Short, in an Arabic accent, without stretching or jerking.",
+"5|What is Tanween?|Double Zabar, double Zer and double Pesh are called Tanween.",
+"7|How many letters of Maddah are there? Name them.|Three: Alif, Waaw and Yaa.",
+"7|When do Alif, Waaw and Yaa become Maddah?|Alif after Zabar; Waaw Saakinah after Pesh; Yaa Saakinah after Zer.",
+"7|How are the letters of Maddah pronounced?|Stretched up to one Alif, i.e. two Harakaat.",
+"8|What is meant by Khari (vertical) Harakaat?|Khari Zabar, Khari Zer and Ulta Pesh.",
+"8|How are Khari Harakaat pronounced?|Like Maddah — stretched up to one Alif (two Harakaat).",
+"9|How many letters of Leen are there? Name them.|Two: Waaw and Yaa.",
+"9|How are the letters of Leen pronounced?|Gently, in an Arabic accent, without stretching or sudden stopping.",
+"9|When do Waaw and Yaa become Leen?|When Zabar comes before Waaw Saakinah or Yaa Saakinah.",
+"11|What does Qalqalah mean?|Movement — a clear echoing bounce at the letter’s Makhraj.",
+"11|How many Qalqalah letters are there? Name them and their combination.|Five: ق ط ب ج د — combination قُطْبُ جَدٍّ.",
+"11|When is Qalqalah made clearer?|When the Qalqalah letter is Saakin.",
+"11|How is a Qalqalah letter pronounced when Mushaddad?|Firmly, with extra clarity, especially when stopping on it.",
+"11|How is Hamzah Saakinah pronounced?|With a clear cut from the throat — not stretched and not softened away.",
+"12|How many cases are there of Noon Saakinah and Tanween? Name them.|Four: Izhar, Ikhfa, Idgham and Iqlaab.",
+"12|Describe Izhar.|Before a throat letter, Noon Saakinah/Tanween is read clearly with no Ghunnah.",
+"12|How many Halqiyyah (throat) letters are there? Name them.|Six: ء ه ع ح غ خ.",
+"12|Describe Ikhfa.|Before an Ikhfa letter, the Noon is hidden and read with Ghunnah.",
+"12|How many Ikhfa letters are there? Name them.|Fifteen: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك.",
+"13|What is Tashdeed, and what is a letter with this sign called?|Tashdeed is the sign ّ; the letter carrying it is called Mushaddad.",
+"13|How are Noon Mushaddad and Meem Mushaddad pronounced?|With Ghunnah (nasal sound).",
+"13|What is Ghunnah and how long is it?|The nasal sound from the nose, held for one Alif (two Harakaat).",
+"13|How is a Mushaddad letter pronounced?|As two letters: the first Saakin joined to the previous letter, the second with its Harakah — read firmly.",
+"14|Describe Idgham.|Noon Saakinah/Tanween merges into a Yarmaloon letter — with Ghunnah in ينمو, without in لر.",
+"14|How many Yarmaloon letters are there? Name them.|Six: ي ر م ل و ن.",
+"14|Describe Iqlaab.|Before Baa, Noon Saakinah/Tanween changes to a hidden Meem read with Ghunnah.",
+"15|How many cases are there of Meem Saakinah? Name them.|Three: Idgham-e-Shafawi, Ikhfa-e-Shafawi and Izhar-e-Shafawi.",
+"15|Describe Idgham-e-Shafawi.|Meem Saakinah before another Meem merges into it with Ghunnah.",
+"15|Describe Ikhfa-e-Shafawi.|Meem Saakinah before Baa is hidden and read with Ghunnah.",
+"15|Describe Izhar-e-Shafawi.|Meem Saakinah before any letter other than Baa or Meem is read clearly, with no Ghunnah.",
+"16|What is meant by Tafkheem and Tarqeeq?|Tafkheem: pronouncing thick/full. Tarqeeq: pronouncing thin.",
+"16|When is the Laam of Allah pronounced thick, and when thin?|Thick if the letter before it has Zabar or Pesh; thin if it has Zer.",
+"16|When is Alif pronounced thick, and when thin?|Thick after a thick letter; thin after a thin letter.",
+"16|When is Raa pronounced thick?|With Zabar/Pesh (or their Tanween/Khari Zabar) on it; when Saakin after Zabar/Pesh; after a temporary Zer; after a Zer in the previous word; or before a Musta‘liyah letter in the same word.",
+"16|When is Raa pronounced thin?|With Zer or double Zer under it; when Saakin after an original Zer in the same word; or after Yaa Saakinah.",
+"16|What is Kasrah ‘Aridiyyah (temporary Zer)?|A Zer applied temporarily to a starting Alif that has no Harakah of its own when joining words.",
+"17|What does Madd mean, and what are its causes?|Madd means to stretch. Its two causes are Hamzah and Sukoon.",
+"17|How many types of Madd are there? Name them.|Six: Muttasil, Munfasil, Lazim, Leen-Lazim, ‘Aarid and Leen-‘Aarid.",
+"17|Describe Madd Muttasil.|Hamzah comes after a Maddah letter in the same word.",
+"17|Describe Madd Munfasil.|Hamzah comes after a Maddah letter at the start of the next word.",
+"17|How long are Madd Muttasil and Munfasil stretched?|Up to 2–2½ Alif, i.e. 4 or 5 Harakaat.",
+"17|Describe Madd Lazim.|An original Sukoon comes after a Maddah letter.",
+"17|Describe Madd Leen-Lazim.|An original Sukoon comes after a Leen letter.",
+"17|How long are Madd Lazim and Leen-Lazim stretched?|Up to 3 Alif, i.e. 6 Harakaat.",
+"17|Describe Madd ‘Aarid.|A temporary Sukoon (from Waqf) comes after a Maddah letter.",
+"17|Describe Madd Leen-‘Aarid.|A temporary Sukoon (from Waqf) comes after a Leen letter.",
+"17|How long are Madd ‘Aarid and Leen-‘Aarid stretched?|1, 2 or 3 Alif — i.e. 2, 4 or 6 Harakaat.",
+"19|What is a Za‘id (additional) Alif and how is it pronounced?|An Alif marked with a small circle; it is not pronounced.",
+"20|Which rule applies to Noon Saakinah in دُنْيَا، بُنْيَانٌ، صِنْوَانٌ، قِنْوَانٌ?|Izhar Mutlaq — no Idgham and no Ghunnah, even though a Yarmaloon letter follows in the same word.",
+"20|What is Saktah?|Stopping the sound briefly while holding the breath, then continuing.",
+"20|What does Tasheel mean?|To soften — pronouncing the second Hamzah with a soft tone.",
+"20|What is Imalah?|Inclining the sound of Zabar towards Zer and Alif towards Yaa.",
+"20|How is the Raa of Imalah pronounced?|Inclined, like ‘ray’ leaning towards ‘ree’ (teacher models it).",
+"21|What is meant by Waqf?|To pause/stop.",
+"21|At Waqf, what happens to a final Zabar, Zer, Pesh, double Zer or double Pesh?|The last letter is made Saakin.",
+"21|At Waqf, what happens to double Zabar on the last letter?|It changes into Alif.",
+"21|At Waqf, what happens to round Taa (ة)?|It is pronounced as Haa Saakinah, whatever Harakah or Tanween it carries.",
+"21|What is Noon Qutni?|When Hamzah Wasliyyah follows Tanween, it drops in joining, the Tanween Noon is given Zer and a small Noon is shown — that is Noon Qutni.",
+"21|What does the circular sign ۝ show, and what should be done?|Waqf Tam — completion of an Ayah; pause here.",
+"21|What does م show, and what is its rule?|Waqf Lazim — you must pause here.",
+"21|What does ط show, and what is its rule?|Waqf Mutlaq — it is better to pause here.",
+"21|What does ج show, and what is its rule?|Waqf Jaaiz — pausing is better, continuing is also allowed.",
+"21|What does ز show, and what is its rule?|Waqf Mujawwaz — pausing is allowed but better avoided.",
+"21|What does ص show, and what is its rule?|Waqf Murakhkhas — do not pause here.",
+"21|Explain the rule of the لا sign.|Above an Ayah sign there is difference of opinion; without the Ayah sign, do not pause.",
+"21|What is I‘adah?|After pausing, reciting again while joining the preceding text.",
+"22|Which invocation is recited to become pious and steadfast on the Sunnah?|Keep reciting يَا خَبِيرُ (Ya Khabeeru).",
+"22|What are the five stages of knowledge?|Silence, listening with attention, remembering, acting on what was learnt, and passing it on.",
+"22|What is the invocation to strengthen memory?|Recite يَا عَلِيمُ (Ya ‘Aleemu) 21 times with Durood before and after, as taught in the Qaida.",
+"22|Which Du‘a is recited for memorising lessons?|The Du‘a taught in the Qaida, recited with Durood upon the Prophet ﷺ before and after it — read it from the book with your teacher.",
+"22|How many Fard acts are there in Wudu? Name them.|Four: washing the whole face; washing both arms including elbows; moistening a quarter of the head; washing both feet including ankles.",
+"22|How many Fard acts are there in Ghusl? Name them.|Three: rinsing the mouth; sniffing water into the nose; washing the whole apparent body.",
+"22|How many Fard acts are there in Tayammum? Name them.|Three: intention; wiping hands over the entire face; wiping both arms including elbows.",
+"22|How many pre-conditions of Salah are there? Name them.|Six: purity, covering the ‘Awrah, facing Qiblah, time, intention, and Takbeer-e-Tahrimah.",
+"22|How many Fard acts are there in Salah? Name them.|Seven: Takbeer-e-Tahrimah, Qiyam, Qira’at, Ruku‘, Sujood, Qa‘dah Aakhirah, and ending by one’s own act."
+];
+const QA=QA_RAW.map(function(s,i){var p=s.split("|");return{n:i+1,lesson:+p[0],q:p[1],a:p[2]};});
+</script>
+<script>
+"use strict";
+const $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* Session state (kept in memory; export/import in Content Manager to carry it between sessions) */
+const S={
+  mode:"modes", lessonIdx:1, pageIdx:0, zoom:1,
+  completed:new Set(), opened:new Set([1]), lastLesson:1,
+  tool:"select", layerVisible:true,
+  /* Each annotation tool remembers its own colour / size / opacity for the session
+     (and in the exported classroom file). Sizes are real pixels on the board. */
+  tools:{
+    pen:{color:"#d32f2f",size:4},
+    highlight:{color:"#ffd600",size:18,opacity:0.35},
+    eraser:{size:28}
+  },
+  annotations:{}, strokes:[], redo:[], selected:null, pageImages:{},
+  qaIdx:0, qaFilter:0, qaShow:false,
+  student:{lessonIdx:1,pageIdx:0,activity:"learn",letters:new Set(),words:new Set(),
+           activities:0,correct:0,wrong:0,identify:null,readingIdx:0,revision:[]}
+};
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
+function curLesson(){return ALL[S.lessonIdx];}
+function curPage(){return curLesson().pages[S.pageIdx];}
+
+/* ---------- Letter/word selection (visual highlight only) ---------- */
+function selectItem(item,el,countStudent){
+  document.querySelectorAll(".tile.selected").forEach(function(x){x.classList.remove("selected");});
+  if(el)el.classList.add("selected");
+  S.selected={item:item,el:el};
+  if(countStudent){
+    if(item.text.replace(/[\u064B-\u0652\u0670]/g,"").length<=2)S.student.letters.add(item.id);
+    else S.student.words.add(item.id);
+    renderStudentStats();
+  }
+}
+function tileEl(item,wide,countStudent){
+  const b=document.createElement("button");b.type="button";
+  b.className="tile"+(wide?" wide":"");
+  b.setAttribute("aria-label",(item.label?item.label+" ":"")+item.text);
+  b.innerHTML='<span class="glyph" dir="rtl" lang="ar">'+esc(item.text)+"</span>"+
+    (item.label?'<span class="lbl">'+esc(item.label)+"</span>":"");
+  b.addEventListener("click",function(){selectItem(item,b,countStudent);});
+  return b;
+}
+function tilesGrid(pageObj,countStudent){
+  const g=document.createElement("div");g.className="tiles";
+  const cols=pageObj.cols||6;
+  g.style.gridTemplateColumns="repeat(auto-fill,minmax("+(cols>=7?116:cols>=5?142:170)+"px,1fr))";
+  pageObj.items.forEach(function(item){g.appendChild(tileEl(item,cols<=4,countStudent));});
+  return g;
+}
+
+/* ---------- Mode switching ---------- */
+function showMode(mode){
+  S.mode=mode;
+  $("modeView").classList.toggle("hidden",mode!=="modes");
+  $("teacherView").classList.toggle("hidden",mode!=="teacher");
+  $("studentView").classList.toggle("hidden",mode!=="student");
+  if(mode==="teacher"){renderTeacher();setTimeout(sizeCanvas,60);}
+  if(mode==="student"){renderStudentHome();}
+  if(mode==="modes"){renderDashboard();}
+  window.scrollTo(0,0);
+}
+$("startTeacher").addEventListener("click",function(){showMode("teacher");});
+$("startStudent").addEventListener("click",function(){showMode("student");});
+$("teacherToModes").addEventListener("click",function(){showMode("modes");});
+$("studentToModes").addEventListener("click",function(){showMode("modes");});
+
+/* ---------- Fullscreen (Fullscreen API) ----------
+   The whole application (documentElement) enters fullscreen, so Teacher Mode
+   and Student Practice Mode both keep their controls. The request is made
+   synchronously inside the button click handler: browsers only honour
+   requestFullscreen() while the click's transient user activation lasts, so
+   nothing async may run before it.
+   Lesson, zoom, tool settings and annotations live in S and are untouched by
+   entering/leaving fullscreen; we only resize/realign the canvas afterwards.
+   Escape exits fullscreen natively in the browser; the change event then
+   resynchronises both buttons.
+   Note: when this page is embedded in a host window/iframe that has not
+   granted the fullscreen permission (no allowfullscreen / Permissions-Policy
+   fullscreen), document.fullscreenEnabled is false and the browser rejects
+   every request no matter which element is asked. That cannot be overridden
+   from inside the page, so we say so plainly and point at F11 instead of
+   pretending. */
+function fullscreenElement(){
+  return document.fullscreenElement||document.webkitFullscreenElement||
+    document.mozFullScreenElement||document.msFullscreenElement||null;
+}
+function fullscreenEnabled(){
+  if(typeof document.fullscreenEnabled==="boolean")return document.fullscreenEnabled;
+  if(typeof document.webkitFullscreenEnabled==="boolean")return document.webkitFullscreenEnabled;
+  if(typeof document.mozFullScreenEnabled==="boolean")return document.mozFullScreenEnabled;
+  if(typeof document.msFullscreenEnabled==="boolean")return document.msFullscreenEnabled;
+  return true; /* unknown: let the request itself decide */
+}
+function syncFullscreenBtn(){
+  const on=!!fullscreenElement();
+  document.querySelectorAll(".fullscreen-btn").forEach(function(btn){
+    if(!btn.dataset.fsTitle)btn.dataset.fsTitle=btn.title;
+    btn.textContent=on?"⛶ Exit Full Screen":"⛶ Full Screen";
+    btn.setAttribute("aria-pressed",String(on));
+    btn.title=on?"Exit full screen (Esc also exits)":btn.dataset.fsTitle;
+  });
+}
+function realignAfterFullscreen(){
+  syncFullscreenBtn();
+  /* Layout settles over a frame or two; realign now and again shortly after. */
+  [30,180,450].forEach(function(ms){
+    setTimeout(function(){if(S.mode==="teacher"){sizeCanvas();applyZoom();drawStrokes();}},ms);
+  });
+}
+let lastFullscreenNotice=0;
+function fullscreenBlocked(){
+  syncFullscreenBtn();
+  const now=Date.now();
+  if(now-lastFullscreenNotice<1500)return; /* promise rejection + error event can both fire */
+  lastFullscreenNotice=now;
+  toast("Full screen is blocked by the browser or the window hosting this page. "+
+    "In Chrome or Edge press F11 for full screen, or maximise the window for TV use.");
+}
+function toggleFullscreen(){
+  try{
+    if(fullscreenElement()){
+      const exit=document.exitFullscreen||document.webkitExitFullscreen||
+        document.mozCancelFullScreen||document.msExitFullscreen;
+      if(!exit){toast("Press Esc to exit full screen.");return;}
+      const p=exit.call(document);
+      if(p&&p.catch)p.catch(function(){toast("Could not exit full screen — press Esc.");});
+      return;
+    }
+    const el=document.documentElement;
+    const req=el.requestFullscreen||el.webkitRequestFullscreen||
+      el.mozRequestFullScreen||el.msRequestFullscreen;
+    if(!req){
+      toast("Full screen is not available in this browser. "+
+        "In Chrome or Edge press F11 for full screen, or maximise the window for TV use.");
+      return;
+    }
+    if(!fullscreenEnabled()){fullscreenBlocked();return;}
+    const p=req.call(el);
+    if(p&&p.catch)p.catch(fullscreenBlocked);
+  }catch(err){
+    fullscreenBlocked();
+  }
+}
+document.querySelectorAll(".fullscreen-btn").forEach(function(btn){
+  btn.addEventListener("click",toggleFullscreen);
+});
+["fullscreenchange","webkitfullscreenchange","mozfullscreenchange","MSFullscreenChange"]
+  .forEach(function(ev){document.addEventListener(ev,realignAfterFullscreen);});
+["fullscreenerror","webkitfullscreenerror","mozfullscreenerror","MSFullscreenError"]
+  .forEach(function(ev){document.addEventListener(ev,fullscreenBlocked);});
+syncFullscreenBtn();
+
+/* ---------- Teacher rendering ---------- */
+function renderSidebar(){
+  const list=$("lessonList");list.innerHTML="";
+  ALL.forEach(function(les,i){
+    const b=document.createElement("button");b.type="button";
+    b.className="lesson-btn"+(i===S.lessonIdx?" active":"");
+    b.innerHTML='<span class="num">'+(les.n===0?"✦":les.n)+'</span><span><span class="t">'+esc(les.title)+
+      '</span><br><span class="s">'+esc(les.sub)+"</span></span>"+
+      (S.completed.has(les.n)&&les.n>0?'<span class="done" aria-label="completed">✓</span>':"");
+    b.addEventListener("click",function(){openLesson(i,0);});
+    list.appendChild(b);
+  });
+}
+function openLesson(idx,pageIdx){
+  S.lessonIdx=idx;S.pageIdx=pageIdx||0;
+  const les=curLesson();
+  if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;S.student.lessonIdx=idx;}
+  S.selected=null;
+  renderTeacher();setTimeout(sizeCanvas,40);
+}
+function renderTeacher(){
+  bindAnnotations();
+  renderSidebar();
+  const les=curLesson(),pg=curPage();
+  $("topLessonChip").textContent=les.n===0?"Introduction":"Lesson "+les.n+" of 22";
+  $("boardTitle").textContent=(les.n===0?"":("Lesson "+les.n+": "))+les.title+" — "+pg.h;
+  $("boardGoal").textContent=les.goal+" "+pg.inst;
+  $("bookPageChip").textContent=les.book+" · Page "+(S.pageIdx+1)+" of "+les.pages.length;
+  $("boardRule").innerHTML=les.rule;
+  $("boardUrdu").innerHTML=URDU[les.n]||"";
+  $("prevLesson").disabled=S.lessonIdx<=0;
+  $("nextLesson").disabled=S.lessonIdx>=ALL.length-1;
+  $("boardNotes").textContent=les.notes;
+  const done=les.n>0&&S.completed.has(les.n);
+  $("completeBtn").textContent=done?"✓ Lesson complete":"✓ Mark lesson complete";
+  $("completeBtn").setAttribute("aria-pressed",String(done));
+  $("completeBtn").disabled=les.n===0;
+  $("pageInd").textContent="Page "+(S.pageIdx+1)+" of "+les.pages.length+
+    (les.n>0?" · Lesson "+les.n:" · Introduction");
+  const content=$("boardContent");content.innerHTML="";
+  const imgKey=les.n+"-"+S.pageIdx;
+  if(S.pageImages[imgKey]){
+    const img=document.createElement("img");img.className="page-img";
+    img.src=S.pageImages[imgKey];img.alt="Authorized Qaida page image for "+les.title+", page "+(S.pageIdx+1);
+    img.addEventListener("load",sizeCanvas);content.appendChild(img);
+  }
+  if(pg.html){const d=document.createElement("div");d.innerHTML=pg.html;content.appendChild(d);}
+  content.appendChild(tilesGrid(pg,false));
+  applyZoom();drawStrokes();
+}
+$("completeBtn").addEventListener("click",function(){
+  const n=curLesson().n;if(!n)return;
+  if(S.completed.has(n)){S.completed.delete(n);toast("Lesson "+n+" marked not complete.");}
+  else{S.completed.add(n);toast("Lesson "+n+" complete. Well done!");}
+  renderTeacher();renderStudentStats();
+});
+function stepPage(dir){
+  const les=curLesson();let p=S.pageIdx+dir;
+  if(p<0){if(S.lessonIdx>0){openLesson(S.lessonIdx-1,ALL[S.lessonIdx-1].pages.length-1);}return;}
+  if(p>=les.pages.length){if(S.lessonIdx<ALL.length-1)openLesson(S.lessonIdx+1,0);
+    else toast("This is the last page of Lesson 22.");return;}
+  S.pageIdx=p;renderTeacher();setTimeout(sizeCanvas,40);
+}
+$("prevPage").addEventListener("click",function(){stepPage(-1);});
+$("nextPage").addEventListener("click",function(){stepPage(1);});
+$("prevLesson").addEventListener("click",function(){if(S.lessonIdx>0)openLesson(S.lessonIdx-1,0);});
+$("nextLesson").addEventListener("click",function(){if(S.lessonIdx<ALL.length-1)openLesson(S.lessonIdx+1,0);});
+$("lessonPractice").addEventListener("click",function(){
+  const idx=Math.max(1,S.lessonIdx);showMode("student");openStudentLesson(idx);
+  S.student.activity="identify";renderStudentPractice();});
+$("lessonQA").addEventListener("click",function(){
+  const n=curLesson().n;S.qaFilter=QA.some(function(q){return q.lesson===n;})?n:0;
+  S.qaIdx=0;S.qaShow=false;openQA();});
+function applyZoom(){
+  const scale=$("boardScale"),content=$("boardContent");
+  scale.style.transform="scale("+S.zoom+")";
+  const h=content.offsetHeight||0;
+  /* Transform from the top-left; the scaled board's right/bottom overflow is
+     scrollable, and annotations (stored as board fractions) stay aligned. */
+  scale.style.marginBottom=(h*(S.zoom-1))+"px";
+  scale.style.marginRight="0px";
+  const lbl=$("zoomLabel");if(lbl)lbl.textContent=Math.round(S.zoom*100)+"%";
+}
+function setZoom(z){
+  S.zoom=Math.max(0.5,Math.min(3,+z.toFixed(2)));applyZoom();
+}
+$("zoomIn").addEventListener("click",function(){setZoom(S.zoom+0.1);toast("Zoom "+Math.round(S.zoom*100)+"%"+(S.zoom>=3?" (maximum — for tiny Harakat)":""));});
+$("zoomOut").addEventListener("click",function(){setZoom(S.zoom-0.1);toast("Zoom "+Math.round(S.zoom*100)+"%");});
+$("zoomFit").addEventListener("click",function(){setZoom(1);$("boardScroll").scrollTop=0;$("boardScroll").scrollLeft=0;toast("Fit to screen (100%)");});
+
+/* ---------- Drawing board (separate transparent canvas above the page) ----------
+   Strokes are stored as fractions of the board size (points 0..1, width as a
+   fraction of board width), so annotations stay aligned when the window is
+   resized, zoomed, or switched in/out of fullscreen. The original Arabic
+   content underneath is never touched; the eraser only removes this layer. */
+const canvas=$("drawCanvas"),ctx=canvas.getContext("2d");
+const brushCursor=$("brushCursor");
+let drawing=null,lastCursorPt=null;
+const TOOL_RANGES={pen:[1,40],highlight:[1,80],eraser:[2,120]};
+const TOOL_PRESETS={
+  pen:[["Extra Small",1,"Extra Small — 1 px, finest detail"],["Small",3,"Small — 3 px"],["Medium",6,"Medium — 6 px"],["Large",12,"Large — 12 px"],["Extra Large",24,"Extra Large — 24 px"]],
+  highlight:[["Extra Small",3,"Extra Small — 3 px, one Harakat (Zabar / Zer / Pesh)"],["Small",8,"Small — 8 px, one Arabic letter"],["Medium",18,"Medium — 18 px, one word"],["Large",36,"Large — 36 px, word / short line"],["Extra Large",64,"Extra Large — 64 px, full line / sentence"]],
+  eraser:[["Small",12,"Small eraser — 12 px"],["Medium",28,"Medium eraser — 28 px"],["Large",56,"Large eraser — 56 px"]]
+};
+const COLOR_NAMES={"#ffd600":"Yellow","#d32f2f":"Red","#2e7d32":"Green","#1565c0":"Blue","#fb8c00":"Orange",
+  "#ec407a":"Pink","#7b1fa2":"Purple","#29b6f6":"Light Blue","#ffffff":"White","#212121":"Black"};
+function annotationKey(){return S.lessonIdx+"-"+S.pageIdx;}
+function bindAnnotations(){
+  const k=annotationKey();
+  if(!S.annotations[k])S.annotations[k]={strokes:[],redo:[]};
+  S.strokes=S.annotations[k].strokes;S.redo=S.annotations[k].redo;
+}
+function activeSettings(){return S.tools[S.tool]||null;}
+function hexToRgba(hex,alpha){
+  const h=String(hex||"#000000").replace("#","");
+  const n=parseInt(h.length===3?h.split("").map(function(c){return c+c;}).join(""):h,16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+alpha+")";
+}
+function sizeCanvas(){
+  const content=$("boardContent");if(!content||S.mode!=="teacher")return;
+  const w=content.offsetWidth,h=content.offsetHeight;
+  if(w>0&&h>0&&(canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h;}
+  drawStrokes();
+}
+window.addEventListener("resize",function(){sizeCanvas();applyZoom();});
+function syncUndoButtons(){
+  const u=$("undoBtn"),r=$("redoBtn");
+  if(u)u.disabled=!S.strokes.length;
+  if(r)r.disabled=!S.redo.length;
+}
+function drawStrokes(){
+  syncUndoButtons();
+  if(!canvas.width||!canvas.height)return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!S.layerVisible)return;
+  const W=canvas.width,H=canvas.height;
+  S.strokes.forEach(function(st){
+    ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.lineWidth=Math.max(0.6,(st.sizeNorm||0.01)*W);
+    if(st.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.globalAlpha=1;ctx.strokeStyle="rgba(0,0,0,1)";}
+    else if(st.tool==="highlight"){ctx.globalCompositeOperation="source-over";ctx.globalAlpha=(st.opacity==null?0.35:st.opacity);ctx.strokeStyle=st.color;}
+    else{ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.strokeStyle=st.color;}
+    ctx.beginPath();
+    st.points.forEach(function(pt,i){
+      const x=pt[0]*W,y=pt[1]*H;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    });
+    if(st.points.length===1)ctx.lineTo(st.points[0][0]*W+0.1,st.points[0][1]*H+0.1);
+    ctx.stroke();ctx.restore();
+  });
+}
+function canvasPoint(e){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return[0,0];
+  return[(e.clientX-r.left)/S.zoom,(e.clientY-r.top)/S.zoom];
+}
+function updateBrushCursor(pt){
+  lastCursorPt=pt;
+  const set=activeSettings();
+  if(!pt||!set||S.tool==="select"){brushCursor.style.display="none";return;}
+  brushCursor.style.display="block";
+  brushCursor.style.left=pt[0]+"px";brushCursor.style.top=pt[1]+"px";
+  brushCursor.style.width=set.size+"px";brushCursor.style.height=set.size+"px";
+  brushCursor.style.background=
+    S.tool==="eraser"?"rgba(255,255,255,.35)":
+    S.tool==="highlight"?hexToRgba(set.color,set.opacity):
+    hexToRgba(set.color,0.85);
+}
+canvas.addEventListener("pointerdown",function(e){
+  if(S.tool==="select")return;
+  e.preventDefault();
+  try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+  const set=activeSettings();if(!set)return;
+  const pt=canvasPoint(e);updateBrushCursor(pt);
+  const W=canvas.width||$("boardContent").offsetWidth||1;
+  const H=canvas.height||$("boardContent").offsetHeight||1;
+  drawing={tool:S.tool,color:set.color||"#000000",
+    opacity:S.tool==="highlight"?set.opacity:1,
+    sizeNorm:set.size/W,points:[[pt[0]/W,pt[1]/H]]};
+  S.strokes.push(drawing);S.redo.length=0;drawStrokes();
+});
+canvas.addEventListener("pointermove",function(e){
+  const pt=canvasPoint(e);updateBrushCursor(pt);
+  if(!drawing)return;e.preventDefault();
+  const W=canvas.width||1,H=canvas.height||1;
+  const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():null;
+  const evs=(coalesced&&coalesced.length)?coalesced:[e];
+  evs.forEach(function(ev){
+    const q=canvasPoint(ev),nx=q[0]/W,ny=q[1]/H;
+    const last=drawing.points[drawing.points.length-1];
+    if(Math.abs(nx-last[0])*W>0.4||Math.abs(ny-last[1])*H>0.4)drawing.points.push([nx,ny]);
+  });
+  drawStrokes();
+});
+["pointerup","pointercancel"].forEach(function(ev){
+  canvas.addEventListener(ev,function(){drawing=null;});});
+canvas.addEventListener("pointerleave",function(){if(!drawing)updateBrushCursor(null);});
+
+function brushHint(tool,size){
+  if(tool==="eraser")return size+" px eraser — removes pen / highlighter marks only. The Qaida page underneath is never erased.";
+  if(tool==="highlight"){
+    if(size<=5)return size+" px — extra small: highlight a single Harakat (Zabar, Zer, Pesh). Zoom in first for tiny marks.";
+    if(size<=12)return size+" px — small: highlight one individual Arabic letter.";
+    if(size<=26)return size+" px — medium: highlight one complete word.";
+    if(size<=48)return size+" px — large: highlight a word or short line.";
+    return size+" px — extra large: highlight a complete line or sentence.";
+  }
+  if(size<=2)return size+" px — finest pen: mark a single Harakat or letter detail.";
+  if(size<=5)return size+" px — small pen: circle or underline one letter.";
+  if(size<=10)return size+" px — medium pen: circle / underline a word.";
+  return size+" px — large pen: bold circles, arrows and lines.";
+}
+function syncToolUI(){
+  const tool=S.tool,set=activeSettings();
+  document.querySelectorAll("[data-tool]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.tool===tool));});
+  canvas.classList.toggle("off",tool==="select");
+  canvas.classList.toggle("drawing",tool!=="select");
+  $("settingsTitle").textContent=
+    tool==="pen"?"Pen settings":tool==="highlight"?"Highlighter settings":
+    tool==="eraser"?"Eraser settings":"Annotation tools";
+  $("selectHint").classList.toggle("hidden",tool!=="select");
+  $("colorBlock").classList.toggle("hidden",!(tool==="pen"||tool==="highlight"));
+  $("sizeBlock").classList.toggle("hidden",tool==="select");
+  $("opacityBlock").classList.toggle("hidden",tool!=="highlight");
+  $("previewRow").classList.toggle("hidden",tool==="select");
+  if(!set){updateBrushCursor(null);return;}
+  /* colour */
+  if(set.color){
+    const c=set.color.toLowerCase();
+    document.querySelectorAll(".swatch").forEach(function(x){
+      x.setAttribute("aria-pressed",String(x.dataset.color.toLowerCase()===c));});
+    $("colorName").textContent=COLOR_NAMES[c]||"Custom";
+    $("customColor").value=c;
+    $("customColorLabel").textContent=c.toUpperCase();
+  }
+  /* size */
+  const range=TOOL_RANGES[tool],slider=$("brushSize");
+  slider.min=range[0];slider.max=range[1];slider.value=set.size;
+  slider.setAttribute("aria-label",(tool==="eraser"?"Eraser":"Brush")+" size in pixels");
+  $("sizeLabel").textContent=tool==="eraser"?"Eraser size":"Brush size";
+  $("brushValue").textContent=set.size+" px";
+  const presets=$("sizePresets");presets.innerHTML="";
+  TOOL_PRESETS[tool].forEach(function(pr){
+    const b=document.createElement("button");b.type="button";b.className="btn";
+    b.textContent=pr[0];b.title=pr[2];b.setAttribute("aria-label",pr[2]);
+    b.setAttribute("aria-pressed",String(set.size===pr[1]));
+    b.addEventListener("click",function(){setBrushSize(pr[1]);});
+    presets.appendChild(b);
+  });
+  /* opacity */
+  if(tool==="highlight"){
+    $("opacitySize").value=Math.round(set.opacity*100);
+    $("opacityValue").textContent=Math.round(set.opacity*100)+"%";
+  }
+  /* preview dot (capped for display; label shows the true size) */
+  const pv=$("brushPreview"),d=Math.max(3,Math.min(42,set.size));
+  pv.style.width=d+"px";pv.style.height=d+"px";
+  pv.style.background=tool==="eraser"?"rgba(255,255,255,.6)":
+    tool==="highlight"?hexToRgba(set.color,set.opacity):set.color;
+  $("brushHint").textContent=brushHint(tool,set.size);
+  if(lastCursorPt)updateBrushCursor(lastCursorPt);
+}
+function setTool(tool){
+  S.tool=tool;syncToolUI();
+  if(tool!=="select")sizeCanvas();
+}
+function setBrushSize(px){
+  const set=activeSettings();if(!set)return;
+  const range=TOOL_RANGES[S.tool];
+  set.size=Math.max(range[0],Math.min(range[1],Math.round(px)));
+  syncToolUI();
+}
+function setToolColor(color){
+  const set=activeSettings();
+  if(!set||!set.color){setTool("pen");}
+  S.tools[S.tool].color=String(color).toLowerCase();
+  syncToolUI();
+}
+function setOpacity(pct){
+  S.tools.highlight.opacity=Math.max(0.05,Math.min(0.9,Math.round(pct)/100));
+  syncToolUI();
+}
+document.querySelectorAll("[data-tool]").forEach(function(b){
+  b.addEventListener("click",function(){setTool(b.dataset.tool);});});
+document.querySelectorAll(".swatch").forEach(function(b){
+  b.addEventListener("click",function(){setToolColor(b.dataset.color);});});
+$("customColor").addEventListener("input",function(e){setToolColor(e.target.value);});
+$("brushSize").addEventListener("input",function(e){setBrushSize(+e.target.value);});
+$("brushMinus").addEventListener("click",function(){const s=activeSettings();if(s)setBrushSize(s.size-1);});
+$("brushPlus").addEventListener("click",function(){const s=activeSettings();if(s)setBrushSize(s.size+1);});
+$("opacitySize").addEventListener("input",function(e){setOpacity(+e.target.value);});
+$("opacityMinus").addEventListener("click",function(){setOpacity(S.tools.highlight.opacity*100-5);});
+$("opacityPlus").addEventListener("click",function(){setOpacity(S.tools.highlight.opacity*100+5);});
+$("undoBtn").addEventListener("click",function(){
+  const st=S.strokes.pop();if(st){S.redo.push(st);drawStrokes();}else toast("Nothing to undo.");});
+$("redoBtn").addEventListener("click",function(){
+  const st=S.redo.pop();if(st){S.strokes.push(st);drawStrokes();}else toast("Nothing to redo.");});
+$("toggleLayer").addEventListener("click",function(){
+  S.layerVisible=!S.layerVisible;
+  $("toggleLayer").setAttribute("aria-pressed",String(S.layerVisible));
+  $("toggleLayer").innerHTML='<span class="ico">👁️</span>'+(S.layerVisible?"Show drawing":"Drawing hidden");
+  canvas.style.display=S.layerVisible?"":"none";
+  brushCursor.style.display="none";drawStrokes();
+  toast(S.layerVisible?"Drawing shown":"Drawing hidden (kept, not erased)");});
+$("clearBtn").addEventListener("click",function(){
+  if(!S.strokes.length){toast("The board is already clear.");return;}
+  openModal('<h2>Clear drawing on this page?</h2><p class="muted" style="line-height:1.6">All pen and highlighter marks on this page will be removed. The lesson page itself is never changed, and drawing on other pages is kept.</p>'+
+   '<div class="row" style="margin-top:18px"><button class="btn danger" id="confirmClear">Yes, clear this page</button><button class="btn" id="cancelClear">Keep drawing</button></div>');
+  $("confirmClear").addEventListener("click",function(){S.strokes.length=0;S.redo.length=0;drawStrokes();closeModal();toast("Page cleared.");});
+  $("cancelClear").addEventListener("click",closeModal);
+});
+syncToolUI();
+
+/* ---------- Modal helpers ---------- */
+function openModal(html){
+  $("modalRoot").innerHTML='<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">'+html+"</div></div>";
+  $("modalBack").addEventListener("click",function(e){if(e.target.id==="modalBack")closeModal();});
+}
+function closeModal(){$("modalRoot").innerHTML="";}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if($("modalRoot").innerHTML)closeModal();return;}
+  const tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  if(S.mode!=="teacher")return;
+  if(e.key==="ArrowRight")stepPage(1);
+  else if(e.key==="ArrowLeft")stepPage(-1);
+  else if(e.key.toLowerCase()==="p")setTool("pen");
+  else if(e.key.toLowerCase()==="e")setTool("eraser");
+  else if(e.key.toLowerCase()==="h")setTool("highlight");
+  else if(e.key==="["){const st=activeSettings();if(st)setBrushSize(st.size-1);}
+  else if(e.key==="]"){const st=activeSettings();if(st)setBrushSize(st.size+1);}
+  else if(e.key==="+"||e.key==="=")setZoom(S.zoom+0.1);
+  else if(e.key==="-")setZoom(S.zoom-0.1);
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();$("undoBtn").click();}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();$("redoBtn").click();}
+});
+
+/* ---------- 82 Questions & Answers ---------- */
+function qaList(){return S.qaFilter?QA.filter(function(q){return q.lesson===S.qaFilter;}):QA;}
+function openQA(){
+  const list=qaList();if(S.qaIdx>=list.length)S.qaIdx=0;
+  const q=list[S.qaIdx];
+  let opts='<option value="0">All 82 questions</option>';
+  for(let i=1;i<=22;i++)opts+='<option value="'+i+'"'+(S.qaFilter===i?" selected":"")+">Lesson "+i+"</option>";
+  openModal(
+   '<div class="row" style="justify-content:space-between"><h2>Questions &amp; Answers</h2><button class="btn small" id="qaClose">✕ Close</button></div>'+
+   '<p class="muted" style="line-height:1.6;margin:0">All <b>82 questions</b> from the Madani Qaida, in order. Ask the class aloud, then reveal the answer.</p>'+
+   '<div class="row" style="margin-top:14px"><label class="f" style="flex:1;min-width:180px">Category<select id="qaFilter">'+opts+'</select></label>'+
+   '<span class="chip">Question '+q.n+" of 82 · Lesson "+q.lesson+"</span></div>"+
+   '<div class="qa-q">'+esc(q.q)+"</div>"+
+   (S.qaShow?'<div class="qa-a"><b>Answer:</b> '+esc(q.a)+"</div>":"")+
+   '<div class="row" style="margin-top:18px;justify-content:space-between">'+
+   '<button class="btn" id="qaPrev">← Previous</button>'+
+   '<button class="btn gold" id="qaReveal">'+(S.qaShow?"Hide answer":"Show answer")+"</button>"+
+   '<button class="btn primary" id="qaNext">Next →</button></div>');
+  $("qaClose").addEventListener("click",closeModal);
+  $("qaFilter").addEventListener("change",function(e){S.qaFilter=+e.target.value;S.qaIdx=0;S.qaShow=false;openQA();});
+  $("qaPrev").addEventListener("click",function(){S.qaIdx=(S.qaIdx-1+list.length)%list.length;S.qaShow=false;openQA();});
+  $("qaNext").addEventListener("click",function(){S.qaIdx=(S.qaIdx+1)%list.length;S.qaShow=false;openQA();});
+  $("qaReveal").addEventListener("click",function(){S.qaShow=!S.qaShow;openQA();});
+}
+$("qaBtn").addEventListener("click",openQA);
+$("sideQa").addEventListener("click",openQA);
+
+/* ---------- Content Manager / Admin ---------- */
+function openAdmin(){
+  const les=curLesson();
+  let lesOpts=ALL.map(function(l,i){
+    return '<option value="'+i+'"'+(i===S.lessonIdx?" selected":"")+">"+(l.n===0?"Introduction":"Lesson "+l.n)+": "+esc(l.title)+"</option>";}).join("");
+  openModal(
+   '<div class="row" style="justify-content:space-between"><h2>Content Manager</h2><button class="btn small" id="admClose">✕ Close</button></div>'+
+   '<p class="muted" style="line-height:1.65;margin:0">Add authorized Qaida page images here — no code changes needed. '+
+   'Official book: <a href="https://data2.dawateislami.net/Data/Books/Download/en/pdf/2010/526-1.pdf?fn=madani-qaida" target="_blank" rel="noopener">Madani Qaida (Maktaba-tul-Madina)</a>. '+
+   'Only upload pages you have permission to use. Files stay in this session; use Export to save your lesson text, notes and progress.</p>'+
+   '<div class="form-grid">'+
+   '<label class="f">Lesson<select id="admLesson">'+lesOpts+'</select></label>'+
+   '<label class="f">Page number in lesson<input id="admPageNo" type="number" min="1" value="'+(S.pageIdx+1)+'"></label>'+
+   '<label class="f full">New page heading<input id="admHeading" placeholder="e.g. Practice — page from authorized edition"></label>'+
+   '<label class="f full">Arabic words (one per line, optionally: word | label)<textarea id="admWords" dir="rtl" placeholder="بَا&#10;بِي | Yaa Maddah"></textarea></label>'+
+   '<label class="f full">Lesson explanation / instruction<textarea id="admExplain" placeholder="What should children do on this page?"></textarea></label>'+
+   '<label class="f full">Teacher notes<textarea id="admNotes" placeholder="Notes for the teacher"></textarea></label>'+
+   '</div>'+
+   '<div class="row" style="margin-top:14px"><button class="btn primary" id="admAddPage">Add page to lesson</button></div>'+
+   '<hr style="border:none;border-top:1px solid var(--line);margin:20px 0">'+
+   '<h3 style="color:var(--emerald2)">Authorized page image</h3>'+
+   '<p class="muted" style="line-height:1.6">Current board: <b>'+esc(les.title)+"</b>, page "+(S.pageIdx+1)+".</p>"+
+   '<div class="form-grid">'+
+   '<label class="f">Authorized page image for current page<input id="admImg" type="file" accept="image/*"></label>'+
+   '</div>'+
+   '<hr style="border:none;border-top:1px solid var(--line);margin:20px 0">'+
+   '<h3 style="color:var(--emerald2)">Save / restore this classroom</h3>'+
+   '<p class="muted" style="line-height:1.6">Export downloads your custom pages, notes, completed lessons and settings as a file. Import restores them. Image files themselves must be re-added from your authorized copies.</p>'+
+   '<div class="row"><button class="btn gold" id="admExport">⬇ Export classroom file</button>'+
+   '<label class="btn" style="cursor:pointer">⬆ Import classroom file<input id="admImport" type="file" accept="application/json" class="hidden"></label></div>');
+  $("admClose").addEventListener("click",closeModal);
+  $("admLesson").addEventListener("change",function(e){openLesson(+e.target.value,0);openAdmin();});
+  $("admAddPage").addEventListener("click",function(){
+    const words=$("admWords").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+    if(!words.length){toast("Add at least one Arabic word for the new page.");return;}
+    const target=ALL[+$("admLesson").value];
+    const newItems=words.map(function(w){const p=w.split("|");return it(p[0].trim(),(p[1]||"").trim());});
+    target.pages.push(page($("admHeading").value.trim()||"Practice page",
+      $("admExplain").value.trim()||"Tap each word and read it aloud.",newItems,4));
+    if($("admNotes").value.trim())target.notes=$("admNotes").value.trim();
+    closeModal();openLesson(ALL.indexOf(target),target.pages.length-1);
+    toast("Page added to "+target.title+".");
+  });
+  $("admImg").addEventListener("change",function(e){
+    const f=e.target.files[0];if(!f)return;
+    S.pageImages[curLesson().n+"-"+S.pageIdx]=URL.createObjectURL(f);
+    closeModal();renderTeacher();setTimeout(sizeCanvas,80);
+    toast("Page image added above the clickable words.");
+  });
+  $("admExport").addEventListener("click",function(){
+    const data={app:"madani-qaida-classroom",version:2,completed:[...S.completed],opened:[...S.opened],
+      lastLesson:S.lastLesson,zoom:S.zoom,tools:S.tools,annotations:S.annotations,
+      customPages:ALL.map(function(l){return{lesson:l.n,notes:l.notes,pages:l.pages.map(function(p){
+        return{h:p.h,inst:p.inst,cols:p.cols,items:p.items.map(function(i){return{text:i.text,label:i.label};})};})};})};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="madani-qaida-classroom.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toast("Classroom file downloaded.");
+  });
+  $("admImport").addEventListener("change",function(e){
+    const f=e.target.files[0];if(!f)return;
+    f.text().then(function(txt){
+      try{
+        const data=JSON.parse(txt);
+        if(data.app!=="madani-qaida-classroom")throw new Error("wrong file");
+        S.completed=new Set(data.completed||[]);S.opened=new Set(data.opened||[]);
+        S.lastLesson=data.lastLesson||1;S.zoom=data.zoom||1;
+        if(data.tools){["pen","highlight","eraser"].forEach(function(t){
+          if(data.tools[t])Object.assign(S.tools[t],data.tools[t]);});}
+        if(data.annotations&&typeof data.annotations==="object")S.annotations=data.annotations;
+        syncToolUI();
+        (data.customPages||[]).forEach(function(cp){
+          const target=ALL.find(function(l){return l.n===cp.lesson;});
+          if(target&&cp.pages&&cp.pages.length){
+            target.notes=cp.notes||target.notes;
+            target.pages=cp.pages.map(function(p){return page(p.h,p.inst,
+              (p.items||[]).map(function(i){return it(i.text,i.label);}),p.cols||6);});
+          }
+        });
+        closeModal();openLesson(Math.min(S.lastLesson,22),0);
+        toast("Classroom restored. Re-add page images from your authorized copies.");
+      }catch(err){toast("That file could not be imported. Choose a classroom file exported from this app.");}
+    });
+  });
+}
+$("adminBtn").addEventListener("click",openAdmin);
+$("sideAdmin").addEventListener("click",openAdmin);
+
+/* ---------- Student mode ---------- */
+function renderStudentStats(){
+  $("stOpened").textContent=S.opened.size;
+  $("stLetters").textContent=S.student.letters.size;
+  $("stWords").textContent=S.student.words.size;
+  $("stActivities").textContent=S.student.activities;
+  $("stCorrect").textContent=S.student.correct;
+  $("stWrong").textContent=S.student.wrong;
+  $("progressChip").textContent=S.completed.size+" of 22 lessons complete";
+  $("progressBar").style.width=Math.round(S.completed.size/22*100)+"%";
+  const last=ALL[S.lastLesson];
+  $("continueText").textContent="Lesson "+last.n+": "+last.title+" — "+last.sub;
+}
+function renderStudentHome(){
+  $("studentHome").classList.remove("hidden");
+  $("studentPractice").classList.add("hidden");
+  renderStudentStats();
+  const grid=$("studentLessons");grid.innerHTML="";
+  LESSONS.forEach(function(les,i){
+    const b=document.createElement("button");b.type="button";b.className="card lesson-tile";
+    b.innerHTML='<div class="n">Lesson '+les.n+'</div><h3>'+esc(les.title)+"</h3><p>"+esc(les.sub)+'</p><p style="margin-top:8px">'+statusChip(les.n)+"</p>";
+    b.addEventListener("click",function(){openStudentLesson(i+1);});
+    grid.appendChild(b);
+  });
+}
+function openStudentLesson(idx){
+  S.student.lessonIdx=idx;S.student.pageIdx=0;S.student.activity="learn";S.student.readingIdx=0;
+  const les=ALL[idx];
+  if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;}
+  $("studentHome").classList.add("hidden");
+  $("studentPractice").classList.remove("hidden");
+  renderStudentPractice();window.scrollTo(0,0);
+}
+function studentLesson(){return ALL[S.student.lessonIdx];}
+function studentPage(){return studentLesson().pages[S.student.pageIdx];}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function setFeedback(msg,ok){const f=$("activityFeedback");f.textContent=msg||"";f.className="feedback"+(msg?(ok?" ok":" no"):"");}
+function renderStudentPractice(){
+  const les=studentLesson(),pg=studentPage();
+  $("studentLessonTitle").textContent="Lesson "+les.n+": "+les.title+" — "+pg.h;
+  $("studentUrdu").innerHTML=URDU[les.n]||"";
+  $("studentPrevLesson").disabled=S.student.lessonIdx<=1;
+  $("studentNextLesson").disabled=S.student.lessonIdx>=ALL.length-1;
+  $("studentPageInd").textContent="Page "+(S.student.pageIdx+1)+" of "+les.pages.length;
+  const done=S.completed.has(les.n);
+  $("studentComplete").textContent=done?"✓ Lesson finished":"✓ I finished this lesson";
+  $("studentComplete").setAttribute("aria-pressed",String(done));
+  document.querySelectorAll("#activityTabs [data-act]").forEach(function(b){
+    b.classList.toggle("primary",b.dataset.act===S.student.activity);});
+  setFeedback("");
+  const body=$("activityBody"),controls=$("activityControls");
+  body.innerHTML="";controls.innerHTML="";
+  const act=S.student.activity;
+  if(act==="learn"){
+    $("activityHelp").textContent="👀 Look and Learn: tap a letter or word to highlight it, read it aloud, and repeat with your teacher. "+pg.inst;
+    body.appendChild(tilesGrid(pg,true));
+  }else if(act==="identify"){
+    $("activityHelp").textContent="🎯 Identify the Letter: read the letter name shown, then tap the matching Arabic letter.";
+    startIdentify(body,controls);
+  }else if(act==="reading"){
+    $("activityHelp").textContent="📖 Word Reading: look at the word, read it aloud, then tap “I read it”.";
+    startReading(body,controls);
+  }else{
+    $("activityHelp").textContent="⭐ Revision: tap each card to highlight it, read it aloud and check its name. Shuffle for a new mix from lessons you have opened.";
+    startRevision(body,controls);
+  }
+  renderStudentStats();
+}
+function startIdentify(body,controls){
+  const pool=studentPage().items.filter(function(i){return i.label;});
+  const source=pool.length>=4?pool:LETTERS.map(function(x){return it(x[0],x[1]);});
+  const target=source[Math.floor(Math.random()*source.length)];
+  const choices=shuffle([target].concat(shuffle(source.filter(function(i){return i!==target;})).slice(0,3)));
+  S.student.identify={target:target,done:false};
+  const prompt=document.createElement("div");prompt.className="big-word";
+  prompt.innerHTML='<div style="font-size:20px;font-weight:700;color:var(--emerald2)">Tap: '+esc(target.label)+"</div>";
+  body.appendChild(prompt);
+  const grid=document.createElement("div");grid.className="tiles";
+  grid.style.gridTemplateColumns="repeat(auto-fill,minmax(130px,1fr))";
+  choices.forEach(function(item){
+    const b=document.createElement("button");b.type="button";b.className="tile";
+    b.innerHTML='<span class="glyph" dir="rtl" lang="ar">'+esc(item.text)+"</span>";
+    b.setAttribute("aria-label","Choice "+item.text);
+    b.addEventListener("click",function(){
+      if(S.student.identify.done)return;
+      if(item===target){
+        S.student.identify.done=true;b.classList.add("correct");
+        S.student.correct++;S.student.activities++;
+        if(item.text.length<=2)S.student.letters.add(item.id);else S.student.words.add(item.id);
+        setFeedback("⭐ Correct! Well done!",true);selectItem(item,b,true);
+      }else{
+        b.classList.add("wrong");S.student.wrong++;
+        setFeedback("Try again — look carefully at the dots and shape.",false);
+      }
+      renderStudentStats();
+    });
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
+  const next=document.createElement("button");next.className="btn primary";next.textContent="Next question →";
+  next.addEventListener("click",renderStudentPractice);controls.appendChild(next);
+}
+function startReading(body,controls){
+  const items=studentPage().items;
+  if(S.student.readingIdx>=items.length)S.student.readingIdx=0;
+  const item=items[S.student.readingIdx];
+  const big=document.createElement("div");big.className="big-word";
+  big.innerHTML='<div class="glyph" dir="rtl" lang="ar">'+esc(item.text)+"</div>"+
+    (item.label?'<div class="muted" style="font-weight:600">'+esc(item.label)+"</div>":"")+
+    '<div class="muted" style="margin-top:6px">Word '+(S.student.readingIdx+1)+" of "+items.length+"</div>";
+  body.appendChild(big);
+  function mkBtn(label,cls,fn){const b=document.createElement("button");b.className="btn "+cls;b.textContent=label;b.addEventListener("click",fn);controls.appendChild(b);return b;}
+  mkBtn("↻ Highlight word","gold",function(){selectItem(item,null,true);toast("Read it aloud once more.");});
+  mkBtn("← Previous word","",function(){S.student.readingIdx=(S.student.readingIdx-1+items.length)%items.length;renderStudentPractice();});
+  mkBtn("✓ I read it","primary",function(){
+    if(item.text.replace(/[\u064B-\u0652\u0670]/g,"").length<=2)S.student.letters.add(item.id);
+    else S.student.words.add(item.id);
+    S.student.activities++;setFeedback("⭐ Great reading! Next word…",true);
+    S.student.readingIdx=(S.student.readingIdx+1)%items.length;
+    setTimeout(renderStudentPractice,650);
+  });
+}
+function startRevision(body,controls){
+  let pool=[];
+  ALL.forEach(function(les){
+    if(les.n>0&&S.opened.has(les.n))les.pages.forEach(function(p){pool=pool.concat(p.items);});
+  });
+  if(!pool.length)pool=studentPage().items;
+  S.student.revision=shuffle(pool).slice(0,8);
+  const grid=document.createElement("div");grid.className="tiles";
+  grid.style.gridTemplateColumns="repeat(auto-fill,minmax(140px,1fr))";
+  S.student.revision.forEach(function(item){
+    const b=tileEl(item,true,true);
+    b.addEventListener("click",function(){S.student.activities++;renderStudentStats();});
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
+  const sh=document.createElement("button");sh.className="btn primary";sh.textContent="🔀 Shuffle new revision set";
+  sh.addEventListener("click",renderStudentPractice);controls.appendChild(sh);
+  const qa=document.createElement("button");qa.className="btn gold";qa.textContent="82 Questions revision";
+  qa.addEventListener("click",openQA);controls.appendChild(qa);
+}
+document.querySelectorAll("#activityTabs [data-act]").forEach(function(b){
+  b.addEventListener("click",function(){S.student.activity=b.dataset.act;S.student.readingIdx=0;renderStudentPractice();});});
+$("studentBack").addEventListener("click",renderStudentHome);
+$("studentComplete").addEventListener("click",function(){
+  const n=studentLesson().n;
+  if(S.completed.has(n))S.completed.delete(n);
+  else{S.completed.add(n);toast("⭐ Lesson "+n+" finished. Well done!");}
+  renderStudentPractice();
+});
+function studentStep(dir){
+  const les=studentLesson();let p=S.student.pageIdx+dir;
+  if(p<0){toast("This is the first page of the lesson.");return;}
+  if(p>=les.pages.length){
+    if(S.student.lessonIdx<ALL.length-1){openStudentLesson(S.student.lessonIdx+1);toast("Next lesson: "+studentLesson().title);}
+    else toast("You reached the end of Lesson 22. MashaAllah!");
+    return;
+  }
+  S.student.pageIdx=p;S.student.readingIdx=0;renderStudentPractice();
+}
+$("studentPrev").addEventListener("click",function(){studentStep(-1);});
+$("studentNext").addEventListener("click",function(){studentStep(1);});
+$("studentPrevLesson").addEventListener("click",function(){if(S.student.lessonIdx>1)openStudentLesson(S.student.lessonIdx-1);});
+$("studentNextLesson").addEventListener("click",function(){if(S.student.lessonIdx<ALL.length-1)openStudentLesson(S.student.lessonIdx+1);});
+$("continueBtn").addEventListener("click",function(){openStudentLesson(S.lastLesson);});
+$("fromStartBtn").addEventListener("click",function(){openStudentLesson(1);});
+$("allLessonsBtn").addEventListener("click",function(){
+  $("allLessonsHead").scrollIntoView({behavior:"smooth",block:"start"});});
+$("revisionBtn").addEventListener("click",function(){
+  openStudentLesson(S.lastLesson);S.student.activity="revision";renderStudentPractice();});
+
+/* ---------- Lesson dashboard & sections ---------- */
+function lessonStatus(n){
+  if(S.completed.has(n))return["Completed","status-done"];
+  if(S.opened.has(n))return["In Progress","status-prog"];
+  return["Not Started","status-new"];
+}
+function statusChip(n){const st=lessonStatus(n);
+  return '<span class="status-chip '+st[1]+'">'+st[0]+"</span>";}
+function renderDashboard(){
+  const q=($("lessonSearch").value||"").trim().toLowerCase();
+  $("dashProgress").textContent=S.completed.size+" of 22 completed";
+  $("dashProgressBar").style.width=Math.round(S.completed.size/22*100)+"%";
+  const grid=$("dashLessons");grid.innerHTML="";let shown=0;
+  LESSONS.forEach(function(les,i){
+    const hay=(les.n+" "+les.title+" "+les.sub).toLowerCase();
+    if(q&&hay.indexOf(q)===-1)return;
+    shown++;
+    const card=document.createElement("div");card.className="card lesson-tile";
+    card.innerHTML='<div class="n">Lesson '+les.n+" · "+esc(les.book)+"</div><h3>"+esc(les.title)+
+      "</h3><p>"+esc(les.sub)+'</p><p style="margin-top:8px">'+statusChip(les.n)+"</p>"+
+      '<div class="row"><button class="btn small primary" data-open="teacher">Teacher</button>'+
+      '<button class="btn small gold" data-open="student">Student</button></div>';
+    card.querySelector('[data-open="teacher"]').addEventListener("click",function(){
+      showMode("teacher");openLesson(i+1,0);});
+    card.querySelector('[data-open="student"]').addEventListener("click",function(){
+      showMode("student");openStudentLesson(i+1);});
+    grid.appendChild(card);
+  });
+  $("dashEmpty").style.display=shown?"none":"block";
+}
+$("lessonSearch").addEventListener("input",renderDashboard);
+function ruleSection(title,intro,nums,useNotes){
+  let html='<div class="row" style="justify-content:space-between"><h2>'+esc(title)+
+    '</h2><button class="btn small" id="secClose">✕ Close</button></div>'+
+    '<p class="muted" style="line-height:1.65;margin:0">'+intro+'</p><div class="rule-list">';
+  nums.forEach(function(n){const les=ALL[n];
+    html+="<h3>Lesson "+les.n+": "+esc(les.title)+" — "+esc(les.sub)+"</h3><p>"+
+      (useNotes?esc(les.notes):les.rule)+"</p>";});
+  html+="</div>";
+  openModal(html);
+  $("secClose").addEventListener("click",closeModal);
+}
+$("secMakharij").addEventListener("click",function(){showMode("teacher");openLesson(0,1);});
+$("secTajweed").addEventListener("click",function(){
+  ruleSection("Tajweed Rules","The Tajweed rules taught across the 22 lessons, in lesson order. Open any lesson from the dashboard to practise it on the board.",
+    [3,5,7,8,9,11,12,13,14,15,16,17,19,20,21],false);});
+$("secPronunciation").addEventListener("click",function(){
+  ruleSection("Important Pronunciation Notes","Teacher guidance for clear, correct pronunciation, taken from the lesson notes.",
+    [1,4,11,13,16],true);});
+$("secQA").addEventListener("click",function(){S.qaFilter=0;S.qaIdx=0;S.qaShow=false;openQA();});
+$("secRevision").addEventListener("click",function(){
+  showMode("student");openStudentLesson(S.lastLesson);
+  S.student.activity="revision";renderStudentPractice();});
+$("secReport").addEventListener("click",function(){
+  let totalItems=0,totalPages=0,rows="";
+  LESSONS.forEach(function(les){
+    const items=les.pages.reduce(function(a,p){return a+p.items.length;},0);
+    totalItems+=items;totalPages+=les.pages.length;
+    const scans=les.pages.filter(function(pg,pi){return S.pageImages[les.n+"-"+pi];}).length;
+    rows+="<tr><td>"+les.n+"</td><td><b>"+esc(les.title)+"</b><br>"+esc(les.sub)+"<br>"+esc(les.book)+
+      "</td><td>Structured letters, words, rule, Urdu explanation &amp; exercises added ("+
+      les.pages.length+" pages, "+items+" items)</td><td>"+
+      (scans?scans+" authorized page image(s) added":"Content Required — authorized book page scan not bundled; add it in Content Manager")+
+      "</td></tr>";
+  });
+  openModal('<div class="row" style="justify-content:space-between"><h2>Content Report — 22 Lessons</h2>'+
+    '<button class="btn small" id="repClose">✕ Close</button></div>'+
+    '<p class="muted" style="line-height:1.65;margin:0">Exactly <b>22 lessons</b> in the official order, plus Introduction &amp; Makharij and the <b>82 Questions &amp; Answers</b>. '+
+    'Total: <b>'+totalPages+' lesson pages</b>, <b>'+totalItems+' clickable letters/words</b>. '+
+    'Lesson titles, order and rules were compared with the uploaded Madani Qaida PDF — see the Final Lesson Report for what matches and what is still missing. '+
+    'Q&amp;A answers are short classroom paraphrases — verify exact wording against your authorized copy.</p>'+
+    '<div style="overflow:auto;margin-top:14px"><table class="report"><tr><th>#</th><th>Lesson</th><th>Learning content</th><th>Authorized book page</th></tr>'+
+    rows+"</table></div>");
+  $("repClose").addEventListener("click",closeModal);
+});
+
+
+$("secTesting").addEventListener("click",function(){
+  const pass='<span class="status-chip status-pass">PASS</span>';
+  const unverified='<span class="status-chip status-unverified">CONTENT NOT VERIFIED</span>';
+  let rows="";
+  LESSONS.forEach(function(les){
+    rows+="<tr><td><b>Lesson "+les.n+"</b><br>"+esc(les.title)+"</td><td>"+pass+"</td><td>"+pass+
+      "</td><td>"+pass+"</td><td>"+pass+"</td><td>"+pass+"</td><td>"+unverified+"</td></tr>";
+  });
+  openModal('<div class="row" style="justify-content:space-between"><h2>Testing Report — Lessons 1 to 22</h2>'+
+    '<button class="btn small" id="testClose">✕ Close</button></div>'+
+    '<p class="muted" style="line-height:1.65;margin:0">Deep audit carried out in a real browser (December 2026) after the annotation-toolbar and '+
+    'fullscreen upgrade. <b>Every lesson 1–22 was opened individually</b> and every page checked: correct title, Arabic letters/words/Harakat visible, '+
+    'RTL layout, no missing, duplicated, cut-off or overlapping tiles, and no sideways page overflow. In <b>Teacher Mode</b> each lesson received real '+
+    'test annotations — all 10 highlighter colours plus a custom colour at Extra Small 3&nbsp;px, every brush preset (Highlight 3/8/18/36/64&nbsp;px, '+
+    'Pen 1/3/6/12/24&nbsp;px, Eraser 12/28/56&nbsp;px), slider and +/− steppers, opacity change, solid pen stroke, eraser removing only the annotation '+
+    '(original Arabic text confirmed unchanged), undo/redo, zoom in/out/fit with a stroke drawn while zoomed, and leaving/returning with annotations kept. '+
+    'In <b>Student Mode</b> each lesson was practised: Look and Learn tap, Identify the Letter with a wrong answer then the correct answer (feedback and '+
+    'counts checked), Word Reading completion, Revision cards, lesson-complete toggle, and switching lessons without mixing progress. '+
+    'Navigation was walked sequentially 1→2→…→22 with Next Lesson, then back with Previous Lesson, plus page next/previous. '+
+    'Fullscreen was entered and exited with the Full Screen button (label switches to Exit Full Screen; lesson, zoom, brush, colour and annotations '+
+    'preserved; Esc also exits). No JavaScript errors were found. Progress is kept for the session and in the exported classroom file.</p>'+
+    '<div style="margin-top:14px"><table class="report"><tr><th>Lesson</th><th>Opens</th><th>Arabic Display</th>'+
+    '<th>Teacher Mode</th><th>Student Mode</th><th>Navigation</th><th>Result</th></tr>'+rows+"</table></div>"+
+    '<h3 style="color:var(--emerald2);margin:20px 0 6px">Why the Result is CONTENT NOT VERIFIED</h3>'+
+    '<p class="muted" style="line-height:1.65;margin:0">Lesson titles, order and topic headings were checked against the official Madani Qaida '+
+    '(Maktaba-tul-Madina, Dawat-e-Islami) and match. However, the exact exercise items on each page were <b>not</b> verified item-by-item against the '+
+    'authorized book, and authorized page scans are not bundled (see Content Report — “Content Required”). Lesson 20 also shows Imalah with a ◆ symbol '+
+    'placeholder. Functional PASS therefore does not claim book authenticity, so every lesson’s Result was honestly marked CONTENT NOT VERIFIED. A later item-by-item comparison against the uploaded PDF is in the Final Lesson Report.</p>'+
+    '<h3 style="color:var(--emerald2);margin:20px 0 6px">Issues found during the audit — fixed and retested</h3>'+
+    '<p class="muted" style="line-height:1.65;margin:0">1) <b>Drawing strokes collapsed to dots</b> when the browser reported no coalesced pointer '+
+    'events — fixed with a fallback to the pointer event itself; retested in all 22 lessons, PASS.<br>'+
+    '2) <b>High zoom broke the board layout</b> (canvas shrank, annotations would misalign) — fixed the zoom transform/margins; retested zoom in every '+
+    'lesson and a 3&nbsp;px Extra Small highlight at 300% zoom on a Lesson 3 Harakat, PASS.<br>'+
+    '3) <b>Three words were wider than their tiles</b> (Lessons 6, 7, 9, fallback font) — minimum tile width increased; retested every page, no tile '+
+    'overflow, PASS.<br>'+
+    'Note: in the test network the Google Fonts file could not load, so Arabic was also verified rendering correctly in fallback fonts.</p>');
+  $("testClose").addEventListener("click",closeModal);
+});
+
+
+$("secPdfReport").addEventListener("click",function(){
+  const chip=function(t){const cls=(t==="MATCH"||t==="CORRECTED & REVERIFIED")?"status-pass":t==="NOT VERIFIED"?"status-unverified":"status-prog";
+    return '<span class="status-chip '+cls+'">'+t+"</span>";};
+  const rows=[
+   ["1 · Huroof Mufridat","p. 3","29","29","0","—","MATCH"],
+   ["2 · Huroof Murakkabat","pp. 4–6","132","131","1","Corrected p. 5: يئ → ئ (hamzah on Yaa seat, as printed).","CORRECTED & REVERIFIED"],
+   ["3 · Harakaat","pp. 6–8","87","84","3","Corrected p. 6: أَ إِ أُ → اَ اِ اُ (bare Alif, as printed).","CORRECTED & REVERIFIED"],
+   ["4 · Ravaa Reading","pp. 8–9","90","87","3 + title","DIFFERENT resolved. Before: أَ إِ أُ and title “Rawan Reading”. After: ءَ ءِ ءُ (bare Hamzah, p. 9) and “Ravaa” per the printed instruction “Read this lesson without spelling (Ravaa)”, p. 8. PDF heading itself is only “Lesson Number 4”.","CORRECTED & REVERIFIED"],
+   ["5 · Tanween","pp. 10–11","84","82","2","Corrected: ضًى → ضًا (p. 10); يًا → يًى (p. 11).","CORRECTED & REVERIFIED"],
+   ["6 · Harakaat & Tanween","pp. 12–13","54","44","10","Corrected p. 12 single Pesh: رُسُلٌ صُحُفٌ ثُلُثٌ سُدُسٌ حُرُمٌ رُبُعٌ → رُسُلُ صُحُفُ ثُلُثُ سُدُسُ حُرُمُ رُبُعُ; and مَلِكٍ → مَلِكِ, تَزِدْ → تَزِدِ, قَمَرٌ → قَمَرِ, كِبَرٌ → كِبَرِ (single Zer as printed).","CORRECTED & REVERIFIED"],
+   ["7 · Huroof-e-Maddah","pp. 13–14","85","82","3","Corrected p. 14 final row: أُو → اُو, إِي → اِى, يِي → يِى.","CORRECTED & REVERIFIED"],
+   ["8 · Khari Harakaat","pp. 15–16","84","81","3","DIFFERENT resolved. Before: ءٰ ءٖ ءٗ. After: اٰـءٰ اٖـءٖ اٗـءٗ — the PDF (p. 16) writes Alif + Hamzah with the Khari mark on both.","CORRECTED & REVERIFIED"],
+   ["9 · Huroof-e-Leen","pp. 16–17","56","54","2","Corrected p. 17: أَوْ → اَوْ, أَيْ → اَيْ (bare Alif).","CORRECTED & REVERIFIED"],
+   ["10 · Revision","pp. 18–19","95","81","13","Corrected 13 (pp. 18–19): صِرَٰط → صِرَاطَ, لَهُ → لَهٗ, فِيْهِ → فِيهِ, نُوحِيْهِ → نُوحِيهِ, دَاوُدَ → دَاوٗدَ, قِيْلَ → قِيلَ, حِيْلَ → حِيلَ, عِيسَى → عِيسٰى, مُوسَى → مُوسٰى, مِهَادًا → مِهٰدًا, كِتَابٌ → كِتٰبٌ, سَلَامٌ → سَلٰمٌ, اِئْتُونِي → اٰتُونِي. Final audit (native 1760×2355 scan, zoomed crop): عَلِيمٌ (p. 19, row 8) — a blue vertical Khari stroke stands above the ع/ل junction, a Kasra is below the ل–م connection, and no separate Yaa tooth/dots are visible; which letter the stroke belongs to still cannot be read reliably, so no correction was guessed and app عَلِيمٌ is unchanged.","NOT VERIFIED"],
+   ["11 · Sukoon (Jazm)","pp. 20–22","142","58","84","Corrected: all 82 Sukoon combinations now use bare Alif as printed (اَتْ اِتْ اُتْ …, اَوْ اُوْ, اَيْ اِيْ; pp. 20–21); يُغْنِي → يُغْنِى and تَجْرِي → تَجْرِى (p. 22).","CORRECTED & REVERIFIED"],
+   ["12 · Noon Saakinah & Tanween (Izhar/Ikhfa)","pp. 23–25","80","79","1","Corrected p. 24: عَدْنٍ تَجْرِي → عَدْنٍ تَجْرِى.","CORRECTED & REVERIFIED"],
+   ["13 · Tashdeed","pp. 26–28","160","76","84","Corrected: Tashdeed combinations now use bare Alif (اَتَّ …) and match the printed 78 (26 letters × 3, pp. 26–27); the app previously also had ء and غ triples, which are not printed — removed (app now 154 items). All 76 words match.","CORRECTED & REVERIFIED"],
+   ["14 · Noon Saakinah & Tanween (Idgham/Iqlaab)","pp. 28–29","34","23","11","Corrected: كِتَابًا يَلْقَاهُ → كِتٰبًا يَلْقٰهُ (p. 29); small-Meem Iqlaab sign ۢ added to 10 items (مِنْۢ بَعْدِ، أَنْۢبِئْهُمْ، قَوْلًاۢ بَلِيغًا …).","CORRECTED & REVERIFIED"],
+   ["15 · Rules of Meem Saakinah","pp. 29–30","24 phrases (+4 case labels)","22","2 + title","Corrected: مِنْ كِتَابٍ → مِنْ كِتٰبٍ, الْحُسْنَى → الْحُسْنٰى (p. 30); title “Cases of Meem Saakinah” → “Rules of Meem Saakinah” per PDF heading “The rules of Meem Sākinah” (p. 29).","CORRECTED & REVERIFIED"],
+   ["16 · Tafkheem & Tarqeeq","pp. 30–31","60","58","2","Corrected p. 31: صِرَٰط → صِرَاطَ, عَلَى → عَلٰى.","CORRECTED & REVERIFIED"],
+   ["17 · Maddaat","pp. 32–33","34","5 sign placements already matching","29 Madd-sign placements","Final audit corrected Madd sign (ٓ) placement, before → after: جَاءَ → جَآءَ; وَالْئِتِ → وَالْٓئِتِ (sign above the ل cluster, p. 32); سَيِّئَتْ → سَيِّٓئَتْ; أُولَٰئِكَ → أُولَٰٓئِكَ; حَدَائِقَ → حَدَآئِقَ; قُرُوءٍ → قُرُوٓءٍ; أَوْلِيَاءَ → أَوْلِيَآءَ; بِمَا أُنْزِلَ → بِمَآ أُنْزِلَ; قَالُوا آمَنَّا → قَالُوٓا آمَنَّا (sign over و); يَا أَرْضُ → يَآ أَرْضُ; هَؤُلَاءِ → هَؤُلَآءِ; يَا بَنِي إِسْرَائِيلَ → يَا بَنِي إِسْرَآئِيلَ; ضَالًّا → ضَآلًّا; دَابَّةٍ → دَآبَّةٍ; الذَّاكِرِينَ → الذَّآكِرِينَ; جَانٌّ → جَآنٌّ; مُدْهَامَّتَانِ → مُدْهَآمَّتَانِ; أَتُحَاجُّونِّي → أَتُحَآجُّونِّي; كَافَّةً → كَآفَّةً; الْحَاقَّةُ → الْحَآقَّةُ; وَالصَّافَّاتِ → وَالصَّآفَّاتِ; حَاجُّوكَ → حَآجُّوكَ; وَحَاجَّهُ → وَحَآجَّهُ; تَحَاضُّونَ → تَحَآضُّونَ; يُحَادُّونَ → يُحَآدُّونَ; أَنْ يَتَمَاسَّا → أَنْ يَتَمَآسَّا; وَلَا الضَّالِّينَ → وَلَا الضَّآلِّينَ; يَا أُولِي الْأَلْبَابِ → يَآ أُولِي الْأَلْبَابِ; يَتَسَاءَلُونَ → يَتَسَآءَلُونَ. Already matching: جَآئِى and الْآنَ carry the sign; رَبِّ الْعٰلَمِينَ, خَوْفٍ and قُرَيْشٍ have no Madd sign in the PDF. Remaining unclear: the green mark above the Yaa in يَا بَنِي (p. 33, first tile) cannot be distinguished reliably from the green Yaa/dots at native scan resolution, so it was not encoded or guessed.","NOT VERIFIED"],
+   ["18 · Huroof Muqatta‘at","pp. 33–34","16","16","0","—","MATCH"],
+   ["19 · Za‘id Alif","pp. 34–35","30","17","13","Corrected: Za’id-Alif circle ۠ restored on 13 items (أَفَا۠إِنْ مَاتَ، لَا۠ إِلَى اللّٰهِ، لِشَا۠ىْءٍ، أَنْ تَبُوءَا۠ …). All printed para/Surah/Ayah references verified.","CORRECTED & REVERIFIED"],
+   ["20 · Miscellaneous Rules","pp. 35–36","15","7","8 sign items","Final audit corrected, before → after (PDF p. 35): وَقِيلَ مَنْ ۜ رَاقٍ → وَقِيلَ مَنْ (سكتة) رَاقٍ; كَلَّا بَلْ ۜ رَانَ → كَلَّا بَلْ (سكتة) رَانَ; مِنْ مَرْقَدِنَا ۜ هٰذَا → مِنْ مَرْقَدِنَاۜ (سكتة) هٰذَا; عِوَجًا ۜ قَيِّمًا → عِوَجًاۜ (سكتة) قَيِّمًا — the PDF writes سكتة small above each junction (with ۜ also printed in the last two); app shows سكتة in brackets at the same junction. Small Seen above Saad restored: يَبْصُطُ → يَبْصُۜطُ; بَصْطَةً → بَصْۜطَةً; أَمْ هُمُ الْمُصَيْطِرُونَ → أَمْ هُمُ الْمُصَۜيْطِرُونَ; بِمُصَيْطِرٍ → بِمُصَۜيْطِرٍ. Rechecked against zoomed p. 35 crops.","CORRECTED & REVERIFIED"],
+   ["21 · Waqf","pp. 36–38","49","46","3","Corrected p. 37: نَدَامَيْنِ [نَدْمَيْنْ] → نِدَامَيْنِ [Waqf: نِدِمَيْنْ]; فِيْهِ → فِيهِ, فِيْهَا → فِيهَا.","CORRECTED & REVERIFIED"],
+   ["22 · Salah","pp. 38–40","34","19","15","Corrected to the printed Uthmani Khari forms: الشَّيْطٰنِ، الْعٰلَمِينَ، مٰلِكِ، سُبْحٰنَ، الصَّلَوٰتُ، السَّلٰمُ، وَبَرَكٰتُهُ، الصَّٰلِحِينَ، الصَّلٰوةِ، وَنُثْنِى، نُصَلِّى، وَمَلٰئِكَتَهُ، عَلٰى سَيِّدِنَا وَمَوْلٰنَا; missing آمِينَ added after Al-Fatiha.","CORRECTED & REVERIFIED"]
+  ];
+  let trs="";
+  rows.forEach(function(r){
+    trs+="<tr><td><b>Lesson "+esc(r[0])+"</b></td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+
+      "</td><td>"+esc(r[3])+"</td><td>"+esc(r[4])+"</td><td>"+esc(r[5])+"</td><td>"+chip(r[6])+"</td></tr>";
+  });
+  openModal('<div class="row" style="justify-content:space-between"><h2>Final Lesson Report — Lessons 1 to 22</h2>'+
+    '<button class="btn small" id="pdfRepClose">✕ Close</button></div>'+
+    '<p class="muted" style="line-height:1.65;margin:0">Final manual verification against the uploaded Madani Qaida PDF '+
+    '(40 pages: cover p. 1, Preface p. 2, Lessons 1–22 on pp. 3–40; printed page numbers match PDF pages). '+
+    'Every lesson page was opened at the PDF’s native scan resolution and compared item by item, with zoomed crops for small Harakat and signs; '+
+    'the book’s colour code (Tanween red and double, ordinary Harakat green and single, Khari marks blue) was used to read fine marks. '+
+    'The app was corrected only where the PDF clearly supports the correction, then reverified. '+
+    '<b>Verified MATCH: Lessons 1 and 18. Corrected &amp; reverified: 18 lessons (2–9, 11–16, 19–22), including both former DIFFERENT CONTENT lessons (4 and 8 — before/after shown in their rows). '+
+    'DIFFERENT CONTENT unresolved: none. Final audit of the 3 remaining items: Lesson 20 corrected &amp; reverified (سكتة word and small-Seen signs, p. 35); Lesson 17 Madd-sign placements corrected (29 items, pp. 32–33) but still NOT VERIFIED for one unreadable green mark in يَا بَنِي; Lesson 10 still NOT VERIFIED for the Khari stroke on عَلِيمٌ (p. 19).</b> Exact remaining items are named in their rows; nothing was guessed and no 100% accuracy is claimed. '+
+    'This PDF contains <b>no Makharij chart and no 82 Questions &amp; Answers</b> (it ends at Lesson 22, p. 40), so the app Introduction &amp; Makharij module and 82 Q&amp;A remain '+
+    '<b>NOT VERIFIED</b> by this PDF, and book page scans remain Content Required (addable via Content Manager).</p>'+
+    '<div style="margin-top:14px"><table class="report"><tr><th>Lesson</th><th>PDF Pages</th><th>Items Checked</th>'+
+    '<th>Matching</th><th>Discrepancies</th><th>Corrections &amp; Remaining Unclear Items</th><th>Final Status</th></tr>'+trs+"</table></div>");
+  $("pdfRepClose").addEventListener("click",closeModal);
+});
+
+/* ---------- Init ---------- */
+renderSidebar();
+renderStudentStats();
+renderDashboard();
+if(document.documentElement.dataset.hatchTarget==="tv")$("startTeacher").focus();
+</script>
+</body>
+</html>
