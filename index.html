@@ -300,6 +300,103 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
 html[data-hatch-target="tv"] .chhota-board{width:380px;max-width:380px;padding:10px;gap:8px}
 html[data-hatch-target="tv"] .cb-canvas-wrap{height:200px}
 html[data-hatch-target="tv"] .cb-hint{display:none}
+/* ---------- Split Word + Board ----------
+   Full-window split opened by double-clicking / double-tapping a word
+   (or zooming into a selected word on mobile): the words of the current
+   page run BIG down the LEFT side in a scrollable column — scroll to
+   bring the next word up — while the same Chhota Board stays FIXED on
+   the RIGHT, so the teacher writes beside the word being taught and the
+   class sees both together on the TV. The board panel itself is moved
+   into the right pane (same pen, eraser, colours, sizes, Undo, Clear,
+   Close and baseline guide; same independent strokes). Exiting returns
+   to the exact lesson, zoom and scroll position as before. */
+body.split-open{overflow:hidden}
+.split-view{
+  position:fixed;inset:0;z-index:75;display:grid;
+  grid-template-columns:minmax(320px,42%) minmax(0,1fr);gap:14px;
+  padding:14px;
+  padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(201,162,39,.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(6,95,70,.14), transparent 60%),
+    var(--cream);
+}
+.split-left{
+  background:var(--paper);border:2px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  overflow:hidden;min-height:0;min-width:0;
+}
+.split-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-bottom:1px solid var(--line)}
+.split-head .btn{white-space:nowrap}
+.split-head-text{flex:1;min-width:110px}
+#splitTitle{font-weight:700;color:var(--emerald2);font-size:14.5px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#splitPos{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.3}
+.split-words{
+  flex:1;min-height:0;overflow-y:auto;position:relative;
+  display:flex;flex-direction:column;gap:14px;padding:14px;
+  scroll-snap-type:y proximity;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.split-word{
+  flex:0 0 auto;min-height:min(54dvh,520px);scroll-snap-align:center;
+  background:var(--paper2);border:2px solid var(--line);border-radius:16px;
+  padding:18px 10px;text-align:center;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .15s,background .15s;
+}
+.split-word:hover{border-color:var(--gold)}
+.split-word.current{border-color:var(--gold);background:#fdf3d3;
+  box-shadow:0 8px 22px rgba(11,61,46,.16)}
+.split-glyph{
+  font-family:"Scheherazade New","Amiri","Traditional Arabic",serif;font-weight:700;
+  font-size:clamp(56px,8.5vw,118px);line-height:1.85;color:var(--emerald2);
+  max-width:100%;overflow-wrap:anywhere;
+}
+.split-word.long .split-glyph{font-size:clamp(38px,5vw,72px)}
+.split-word.xlong .split-glyph{font-size:clamp(28px,3.6vw,50px)}
+.split-label{font-size:14px;color:var(--muted);font-weight:600;direction:ltr;line-height:1.45}
+.split-nav{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.split-nav .btn{flex:1}
+.split-right{display:flex;min-height:0;min-width:0}
+.split-view .chhota-board.in-split{
+  position:relative;left:auto;top:auto;width:100%;max-width:none;
+  height:100%;max-height:none;flex:1 1 auto;
+}
+.split-view .chhota-board.in-split .cb-canvas-wrap{
+  flex:1 1 auto;height:auto;min-height:150px;
+}
+.split-view .chhota-board.in-split .cb-head{cursor:default}
+@media (max-width:980px){
+  /* Mobile: word LEFT (scrollable), board fixed RIGHT — both on one
+     screen while teaching. Controls compact so the writing area
+     stays as tall as possible. */
+  .split-view{grid-template-columns:44% 56%;gap:8px;padding:8px;
+    padding-bottom:max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .split-left{border-radius:14px}
+  .split-head{gap:6px;padding:8px}
+  .split-head .btn{padding:6px 8px;font-size:13px}
+  #splitTitle{display:none}
+  .split-words{gap:8px;padding:8px}
+  .split-word{min-height:38dvh;padding:12px 4px;border-radius:13px}
+  .split-glyph{font-size:clamp(40px,13vw,64px)}
+  .split-word.long .split-glyph{font-size:clamp(26px,8vw,40px)}
+  .split-word.xlong .split-glyph{font-size:clamp(21px,6.4vw,30px)}
+  .split-label{font-size:12px}
+  .split-nav{gap:6px;padding:8px}
+  .split-nav .btn{padding:6px 4px;font-size:13px}
+  .split-view .cb-title{font-size:14px}
+  .split-view .cb-word{font-size:24px;padding:0 8px}
+  .split-view .cb-head{min-height:38px;gap:6px}
+}
+/* TV: split stays inside the overscan margin, word large for the class. */
+html[data-hatch-target="tv"] .split-view{
+  grid-template-columns:40% 60%;padding:27px 48px;gap:14px}
+html[data-hatch-target="tv"] .split-word{min-height:300px}
+html[data-hatch-target="tv"] .split-glyph{font-size:clamp(56px,7vw,84px)}
+html[data-hatch-target="tv"] .chhota-board.in-split{width:100%;max-width:none;padding:12px}
+html[data-hatch-target="tv"] .chhota-board.in-split .cb-canvas-wrap{height:auto}
 .select-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
 /* Fullscreen interface: the whole application (documentElement) goes
    fullscreen, so these rules key off html:fullscreen, not an inner view. */
@@ -661,7 +758,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <button class="btn" id="nextPage">Next page →</button>
         <button class="btn" id="nextLesson">Next Lesson ⏭</button>
         <div class="spacer"></div>
-        <span class="muted" style="font-size:13.5px;font-weight:600">Tap a letter or word to highlight it</span>
+        <span class="muted" style="font-size:13.5px;font-weight:600">Tap a letter or word to highlight it · Double-click / double-tap a word for Split Word + Board</span>
         <button class="btn small" id="zoomOut" aria-label="Zoom out" title="Zoom out — for tiny Harakat, zoom in first, then highlight">−</button>
         <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
         <button class="btn small" id="zoomFit" title="Fit page to screen (100%)">Fit</button>
@@ -761,7 +858,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <button type="button" class="cb-close" id="cbClose" aria-label="Close Chhota Board" title="Close (Esc)">✕</button>
     </div>
     <div class="cb-canvas-wrap">
-      <canvas id="cbCanvas" aria-label="Chhota Board writing area — write letters here with finger, mouse or pen"></canvas>
+      <canvas id="cbCanvas" role="img" aria-label="Chhota Board writing area — write letters here with finger, mouse or pen"></canvas>
     </div>
     <div class="cb-controls">
       <div class="cb-row">
@@ -783,7 +880,33 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <button type="button" class="btn small danger" id="cbClear" disabled><span aria-hidden="true">🗑️</span> Clear</button>
       </div>
     </div>
-    <p class="cb-hint">Write the letters here for the class — for example ن, then ا, with their Zabar / Zer. Drag the top bar to move the board.</p>
+    <p class="cb-hint" id="cbHint">Write the letters here for the class — for example ن, then ا, with their Zabar / Zer. Drag the top bar to move the board.</p>
+  </div>
+
+  <!-- Split Word + Board: full-window split. The current page's words run
+       BIG down the scrollable LEFT side (scroll for the next word) while
+       the Chhota Board above is moved into the fixed RIGHT pane, so the
+       teacher writes beside the word being taught — e.g. ن, then + ا,
+       showing ن + ا = نا — and the class sees both together. Opens on
+       double-click / double-tap of any tile or continuous-text word, and
+       on mobile when zooming into a selected word. Back / Esc / the
+       board's Close returns to the exact lesson, zoom and scroll. -->
+  <div class="split-view hidden" id="splitView" role="dialog" aria-modal="true" aria-label="Split Word and Board — word on the left, writing board on the right">
+    <div class="split-left">
+      <div class="split-head">
+        <button type="button" class="btn small" id="splitExit" title="Back to the lesson (Esc)">← Back to lesson</button>
+        <div class="split-head-text">
+          <div id="splitTitle"></div>
+          <div id="splitPos" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="split-words" id="splitWords" tabindex="0" aria-label="Words of this page, big — scroll to move to the next word while the board stays fixed on the right"></div>
+      <div class="split-nav">
+        <button type="button" class="btn small" id="splitPrev" aria-label="Previous word">↑ Previous</button>
+        <button type="button" class="btn small" id="splitNext" aria-label="Next word">↓ Next</button>
+      </div>
+    </div>
+    <div class="split-right" id="splitRight"></div>
   </div>
 </section>
 
@@ -1830,9 +1953,13 @@ function tileEl(item,wide,countStudent){
   const b=document.createElement("button");b.type="button";
   b.className="tile"+(wide?" wide":"");
   b.setAttribute("aria-label",(item.label?item.label+" ":"")+item.text);
+  if(!countStudent)b.title="Double-click / double-tap: Split Word + Board — word big on the left, writing board on the right";
   b.innerHTML='<span class="glyph'+(/\s/.test(item.text.trim())?" phrase-line":"")+'" dir="rtl" lang="ar">'+esc(item.text)+"</span>"+
     (item.label?'<span class="lbl">'+esc(item.label)+"</span>":"");
-  b.addEventListener("click",function(){selectItem(item,b,countStudent);});
+  b.addEventListener("click",function(){
+    selectItem(item,b,countStudent);
+    if(!countStudent&&typeof handleWordTap==="function")handleWordTap(b);
+  });
   return b;
 }
 function tilesGrid(pageObj,countStudent){
@@ -1845,6 +1972,7 @@ function tilesGrid(pageObj,countStudent){
 
 /* ---------- Mode switching ---------- */
 function showMode(mode){
+  if(typeof SP!=="undefined"&&SP.open)closeSplit(false);
   S.mode=mode;
   $("modeView").classList.toggle("hidden",mode!=="modes");
   $("teacherView").classList.toggle("hidden",mode!=="teacher");
@@ -2048,7 +2176,18 @@ function applyZoom(){
   const lbl=$("zoomLabel");if(lbl)lbl.textContent=Math.round(S.zoom*100)+"%";
 }
 function setZoom(z){
+  const prev=S.zoom;
   S.zoom=Math.max(0.5,Math.min(3,+z.toFixed(2)));applyZoom();
+  /* Mobile: zooming into a selected word opens Split Word + Board —
+     the word moves to the left, the board appears fixed on the right.
+     Only on crossing the threshold, so after exiting the split the
+     teacher can keep zooming/highlighting without it reopening. */
+  if(typeof SP!=="undefined"){
+    if(S.zoom<SPLIT_ZOOM)SP.suppressTap=false;
+    else if(prev<SPLIT_ZOOM&&S.mode==="teacher"&&!SP.open&&cbIsMobile()){
+      const sel=cbSelectedEl();if(sel)openSplitForEl(sel);
+    }
+  }
 }
 $("zoomIn").addEventListener("click",function(){setZoom(S.zoom+0.1);toast("Zoom "+Math.round(S.zoom*100)+"%"+(S.zoom>=3?" (maximum — for tiny Harakat)":""));});
 $("zoomOut").addEventListener("click",function(){setZoom(S.zoom-0.1);toast("Zoom "+Math.round(S.zoom*100)+"%");});
@@ -2295,8 +2434,31 @@ function closeModal(){$("modalRoot").innerHTML="";}
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
     if($("modalRoot").innerHTML)closeModal();
+    else if(typeof SP!=="undefined"&&SP.open)closeSplit(false);
     else if(typeof closeChhotaBoard==="function")closeChhotaBoard();
     return;}
+  /* Split Word + Board: keys belong to the split — Up/Down step through
+     the words on the left, Ctrl+Z undoes the board's own stroke, Tab
+     cycles inside the split, and the main-board shortcuts (page arrows,
+     P / H / E, zoom) never fire underneath it. */
+  if(typeof SP!=="undefined"&&SP.open){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+      e.preventDefault();undoChhotaStroke();return;}
+    if(e.key==="ArrowDown"){e.preventDefault();splitStep(1);return;}
+    if(e.key==="ArrowUp"){e.preventDefault();splitStep(-1);return;}
+    if(e.key==="Tab"){
+      const f=[].slice.call($("splitView").querySelectorAll(
+        "button:not([disabled]),[tabindex='0']")).filter(function(x){
+          return x.offsetParent!==null;});
+      if(f.length){
+        const i=f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus({preventScroll:true});
+      }
+      return;
+    }
+    return;
+  }
   const tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
   if(S.mode!=="teacher")return;
@@ -2849,7 +3011,7 @@ function extraChecklist(les){
 function extraWordsHtml(phrases,code){
   return phrases.map(function(ph){
     return '<div class="extra-phrase" dir="rtl" lang="ar">'+ph.map(function(w){
-      return '<button type="button" class="extra-word" data-extra-word data-meaning="'+esc(w[1])+'" aria-label="'+esc(w[0])+" — "+esc(w[1])+'">'+esc(w[0])+"</button>";
+      return '<button type="button" class="extra-word" data-extra-word data-meaning="'+esc(w[1])+'" title="Double-click / double-tap: Split Word + Board — word big on the left, writing board on the right" aria-label="'+esc(w[0])+" — "+esc(w[1])+'">'+esc(w[0])+"</button>";
     }).join(" ")+"</div>";
   }).join("");
 }
@@ -2915,6 +3077,7 @@ document.addEventListener("click",function(e){
         '</span> — <span dir="rtl" lang="ur">'+esc(w.dataset.meaning)+"</span>";}
     w.classList.add("on");
     if(typeof syncChhotaWord==="function")syncChhotaWord();
+    if(typeof handleWordTap==="function")handleWordTap(w);
     return;
   }
   const c=e.target.closest?e.target.closest("[data-extra-check]"):null;
@@ -3156,6 +3319,14 @@ $("sideTypoReport").addEventListener("click",openTypographyReport);
    reopened in the session, until erased or cleared. */
 const CB={open:false,tool:"pen",color:"#212121",size:10,
   strokes:[],drawing:null,pos:null,opener:null,savedScroll:null,cssW:0,cssH:0};
+/* Split Word + Board state (implementation after the Chhota Board code
+   below). SPLIT_ZOOM is the mobile zoom level at which zooming into a
+   selected word opens the split. suppressTap stops a plain tap from
+   reopening the split right after exiting it at high zoom; it clears
+   when the teacher zooms back out below the threshold. */
+const SPLIT_ZOOM=1.2;
+const SP={open:false,items:[],index:0,opener:null,saved:null,
+  wasBoardOpen:false,suppressTap:false};
 const cbCanvasEl=$("cbCanvas"),cbCtx=cbCanvasEl.getContext("2d");
 function cbIsTV(){return document.documentElement.dataset.hatchTarget==="tv";}
 function cbIsMobile(){return !cbIsTV()&&window.innerWidth<=980;}
@@ -3167,6 +3338,8 @@ function cbSelectedEl(){
 }
 function syncChhotaWord(){
   const el=$("cbWord");if(!el)return;
+  /* In the split, the chip shows the word currently taught on the left. */
+  if(SP.open&&SP.items[SP.index]){el.textContent=SP.items[SP.index].text;return;}
   const sel=cbSelectedEl();let word="";
   if(sel&&S.selected&&S.selected.el===sel&&S.selected.item)word=S.selected.item.text;
   else if(sel)word=sel.textContent.trim();
@@ -3313,6 +3486,7 @@ function syncChhotaButtons(){
   });
 }
 function openChhotaBoard(opener){
+  if(SP.open)return; /* the board is already open, fixed in the split */
   const panel=$("chhotaBoard");
   if(opener)CB.opener=opener;
   syncChhotaWord();
@@ -3326,6 +3500,7 @@ function openChhotaBoard(opener){
   $("cbClose").focus({preventScroll:true});
 }
 function closeChhotaBoard(){
+  if(SP.open){closeSplit(true);return;} /* board Close exits the split */
   if(!CB.open)return;
   CB.open=false;
   $("chhotaBoard").classList.add("hidden");
@@ -3342,6 +3517,7 @@ function closeChhotaBoard(){
   if(cbIsTV()&&CB.opener)CB.opener.focus({preventScroll:true});
 }
 function toggleChhotaBoard(opener){
+  if(SP.open)return;
   if(CB.open)closeChhotaBoard();else openChhotaBoard(opener);
 }
 function undoChhotaStroke(){
@@ -3350,6 +3526,7 @@ function undoChhotaStroke(){
 function refreshChhotaBoard(){
   if(!CB.open||$("teacherView").classList.contains("hidden"))return;
   sizeChhotaCanvas();drawChhota();
+  if(SP.open)return; /* fixed in the split's right pane — never repositioned */
   const panel=$("chhotaBoard"),r=panel.getBoundingClientRect();
   cbApplyPos(cbClampPos(r.left,r.top,panel.offsetWidth,panel.offsetHeight));
 }
@@ -3410,6 +3587,7 @@ cbCanvasEl.addEventListener("pointermove",function(e){
 /* Drag the board by its top bar (close button excluded). */
 let cbDrag=null;
 $("cbHead").addEventListener("pointerdown",function(e){
+  if(SP.open)return; /* fixed in the split — not draggable there */
   if(e.target.closest&&e.target.closest("#cbClose"))return;
   if(e.button!==undefined&&e.button>0)return;
   const r=$("chhotaBoard").getBoundingClientRect();
@@ -3427,6 +3605,218 @@ $("cbHead").addEventListener("pointermove",function(e){
 ["pointerup","pointercancel"].forEach(function(ev){
   $("cbHead").addEventListener(ev,function(){cbDrag=null;});});
 window.addEventListener("resize",refreshChhotaBoard);
+
+/* ---------- Split Word + Board ----------
+   Teacher request: double-clicking (or triple-clicking) any word/letter
+   tile opens that word BIG in a full-window split — word on the LEFT,
+   the writing Board open on the RIGHT — so the teacher writes ن first,
+   then + ا, and shows ن + ا = نا while the word stays visible. On
+   mobile the same split appears when the teacher zooms into a word
+   (double-tap, or zooming a selected word past SPLIT_ZOOM): the word
+   moves to the LEFT, the board appears on the RIGHT, the left side
+   stays scrollable (scroll brings the next word up, e.g. نا then تا)
+   and the board remains FIXED on the right — erase it and write the
+   newly scrolled word without closing anything. Writing and showing
+   the word happen together on one screen, for the whole class on TV.
+   Works everywhere a word can be opened/zoomed — Qaida lessons,
+   Ayat-ul-Kursi, Dua-e-Qunoot, Six Kalimahs, Namaz lessons — because
+   the left column is built from whatever words are on the current
+   page (tiles, or the continuous-text words when one of those is
+   opened). The right pane holds the very same Chhota Board panel
+   (moved in the DOM): same pen, eraser, colours, sizes, Undo, Clear,
+   Close and baseline guide, same strokes, fully independent of the
+   main-board annotations. The floating Board button and Undo/Redo
+   rail are untouched outside the split; the regular Chhota Board
+   opening from them stays exactly as it was. Exiting (Back, Esc, or
+   the board's Close) returns to the exact lesson, zoom and scroll
+   position as before, with the selection and main annotations as
+   they were. */
+let lastWordTap={el:null,t:0};
+function handleWordTap(el){
+  if(S.mode!=="teacher"||SP.open||!$("boardContent").contains(el))return;
+  const now=Date.now();
+  /* Double-tap / double-click (two taps on the same word). The native
+     dblclick listener below catches slower double-clicks too. */
+  if(lastWordTap.el===el&&now-lastWordTap.t<500){
+    lastWordTap={el:null,t:0};openSplitForEl(el);return;
+  }
+  lastWordTap={el:el,t:now};
+  /* Mobile: tapping a word while already zoomed into the page opens
+     the split at that word (unless just exited at this zoom). */
+  if(cbIsMobile()&&S.zoom>=SPLIT_ZOOM&&!SP.suppressTap)openSplitForEl(el);
+}
+function openSplitForEl(el){
+  if(SP.open||S.mode!=="teacher")return;
+  const content=$("boardContent");
+  let els,kind;
+  if(el.classList.contains("extra-word")){
+    kind="extra";
+    els=[].slice.call(content.querySelectorAll("[data-extra-word]"));
+  }else{
+    kind="tile";
+    els=[].slice.call(content.querySelectorAll(".tile"));
+  }
+  const idx=els.indexOf(el);if(idx<0)return;
+  const items=els.map(function(x){
+    if(kind==="extra")return{text:x.textContent.trim(),label:x.dataset.meaning||""};
+    const g=x.querySelector(".glyph"),l=x.querySelector(".lbl");
+    return{text:g?g.textContent.trim():x.textContent.trim(),
+           label:l?l.textContent.trim():""};
+  });
+  openSplit(items,idx,el);
+}
+$("boardContent").addEventListener("dblclick",function(e){
+  if(SP.open||S.mode!=="teacher")return;
+  const el=e.target.closest?e.target.closest(".tile,[data-extra-word]"):null;
+  if(el)openSplitForEl(el);
+});
+function splitWordEls(){
+  return[].slice.call($("splitWords").querySelectorAll(".split-word"));
+}
+function setSplitCurrent(idx,scroll){
+  idx=Math.max(0,Math.min(SP.items.length-1,idx));
+  SP.index=idx;
+  splitWordEls().forEach(function(x,i){
+    x.classList.toggle("current",i===idx);
+    x.tabIndex=i===idx?0:-1;
+    if(i===idx)x.setAttribute("aria-current","true");
+    else x.removeAttribute("aria-current");
+  });
+  $("splitPos").textContent="Word "+(idx+1)+" of "+SP.items.length+
+    " · scroll the left side for the next word";
+  $("splitPrev").disabled=idx<=0;
+  $("splitNext").disabled=idx>=SP.items.length-1;
+  syncChhotaWord();
+  if(scroll)scrollSplitToCurrent(true);
+}
+function scrollSplitToCurrent(smooth){
+  const box=$("splitWords"),el=splitWordEls()[SP.index];
+  if(!box||!el)return;
+  const top=el.offsetTop-box.clientHeight/2+el.offsetHeight/2;
+  const reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.scrollTo({top:Math.max(0,top),
+    behavior:smooth&&!reduced?"smooth":"auto"});
+}
+function splitStep(dir){
+  const before=SP.index;
+  setSplitCurrent(SP.index+dir,true);
+  /* Keep keyboard/D-pad focus on the word being taught when it was
+     already in the word column; never steal it from the board. */
+  const ae=document.activeElement;
+  if(SP.index!==before&&ae&&(ae.classList.contains("split-word")||
+     ae.id==="splitWords")){
+    const el=splitWordEls()[SP.index];
+    if(el)el.focus({preventScroll:true});
+  }
+}
+function openSplit(items,index,opener){
+  if(SP.open||!items.length)return;
+  const panel=$("chhotaBoard"),bs=$("boardScroll");
+  SP.items=items;SP.opener=opener||null;
+  SP.wasBoardOpen=CB.open;
+  SP.saved={zoom:S.zoom,winX:window.scrollX,winY:window.scrollY,
+    bsTop:bs?bs.scrollTop:0,bsLeft:bs?bs.scrollLeft:0,
+    panelLeft:panel.style.left,panelTop:panel.style.top};
+  const les=curLesson(),pg=curPage();
+  $("splitTitle").textContent=
+    (les.n===0?"Introduction":isExtra(les)?les.label+": "+les.title:
+     "Lesson "+les.n+": "+les.title)+" · "+pg.h;
+  $("splitWords").innerHTML=items.map(function(it,i){
+    const len=it.text.length;
+    return '<button type="button" class="split-word'+
+      (len>36?" xlong":len>16?" long":"")+'" data-i="'+i+'" tabindex="-1"'+
+      ' aria-label="'+esc((it.label?it.label+" ":"")+it.text)+'">'+
+      '<span class="split-glyph glyph'+(/\s/.test(it.text)?" phrase-line":"")+
+      '" dir="rtl" lang="ar">'+esc(it.text)+"</span>"+
+      (it.label?'<span class="split-label">'+esc(it.label)+"</span>":"")+
+      "</button>";
+  }).join("");
+  SP.open=true;
+  document.body.classList.add("split-open");
+  $("splitView").classList.remove("hidden");
+  /* The same Chhota Board, moved into the fixed right pane. */
+  $("splitRight").appendChild(panel);
+  panel.classList.add("in-split");
+  panel.classList.remove("hidden");
+  panel.style.left="";panel.style.top="";panel.style.visibility="";
+  $("cbHead").title="Chhota Board — fixed beside the word";
+  $("cbHint").textContent="Write the letters here for the class — for example ن, then + ا, showing ن + ا = نا. Scroll the left side for the next word; this board stays fixed. Erase or Clear to write the next word.";
+  CB.open=true;
+  syncChhotaButtons();
+  setSplitCurrent(index,false);
+  sizeChhotaCanvas();drawChhota();
+  scrollSplitToCurrent(false);
+  requestAnimationFrame(function(){
+    if(!SP.open)return;
+    sizeChhotaCanvas();drawChhota();scrollSplitToCurrent(false);
+  });
+  $("splitExit").focus({preventScroll:true});
+}
+function closeSplit(closeBoard){
+  if(!SP.open)return;
+  const saved=SP.saved,opener=SP.opener;
+  SP.open=false;
+  SP.suppressTap=true; /* a plain tap must not reopen it at this zoom */
+  $("splitView").classList.add("hidden");
+  document.body.classList.remove("split-open");
+  /* Board back to its regular home. If it was open before the split
+     (and Back/Esc was used) it reopens exactly where it was; the
+     board's own Close, or a board that was closed before, leaves it
+     closed. Its writing is kept either way. */
+  const panel=$("chhotaBoard");
+  panel.classList.remove("in-split");
+  $("teacherView").appendChild(panel);
+  $("cbHead").title="Drag to move the board";
+  $("cbHint").textContent="Write the letters here for the class — for example ن, then ا, with their Zabar / Zer. Drag the top bar to move the board.";
+  if(closeBoard||!SP.wasBoardOpen){
+    CB.open=false;panel.classList.add("hidden");CB.savedScroll=null;
+  }else{
+    CB.open=true;panel.classList.remove("hidden");
+    panel.style.left=saved?saved.panelLeft:"";
+    panel.style.top=saved?saved.panelTop:"";
+    sizeChhotaCanvas();drawChhota();
+    if(!panel.style.left)
+      cbPlaceAvoiding(panel.offsetWidth,panel.offsetHeight);
+  }
+  syncChhotaButtons();
+  /* Exact lesson, zoom and scroll position as before the split. The
+     selection and main-board annotations were never touched. */
+  if(saved){
+    S.zoom=saved.zoom;applyZoom();
+    window.scrollTo(saved.winX,saved.winY);
+    const bs=$("boardScroll");
+    if(bs){bs.scrollTop=saved.bsTop;bs.scrollLeft=saved.bsLeft;}
+  }
+  syncChhotaWord();
+  if(opener&&document.contains(opener))
+    opener.focus({preventScroll:true});
+}
+$("splitExit").addEventListener("click",function(){closeSplit(false);});
+$("splitPrev").addEventListener("click",function(){splitStep(-1);});
+$("splitNext").addEventListener("click",function(){splitStep(1);});
+$("splitWords").addEventListener("click",function(e){
+  const el=e.target.closest?e.target.closest(".split-word"):null;
+  if(el)setSplitCurrent(+el.dataset.i,true);
+});
+/* Scrolling the left side moves the taught word: whichever word is
+   centred becomes current (gold frame + board chip), while the board
+   on the right stays fixed and keeps its writing until erased. */
+let splitScrollRaf=0;
+$("splitWords").addEventListener("scroll",function(){
+  if(!SP.open||splitScrollRaf)return;
+  splitScrollRaf=requestAnimationFrame(function(){
+    splitScrollRaf=0;
+    if(!SP.open)return;
+    const box=$("splitWords"),centre=box.scrollTop+box.clientHeight/2;
+    let best=SP.index,bestDist=Infinity;
+    splitWordEls().forEach(function(el,i){
+      const d=Math.abs(el.offsetTop+el.offsetHeight/2-centre);
+      if(d<bestDist){bestDist=d;best=i;}
+    });
+    if(best!==SP.index)setSplitCurrent(best,false);
+  });
+},{passive:true});
 
 /* ---------- Init ---------- */
 renderSidebar();
