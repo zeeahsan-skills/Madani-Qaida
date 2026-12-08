@@ -287,6 +287,40 @@ table.report th{background:#eef6f0;color:var(--emerald2)}
 .rule-list p{margin:0;line-height:1.65}
 @media (max-width:640px){table.report{font-size:12.5px}table.report th,table.report td{padding:6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- New sections (Namaz / Kalimahs / Quranic) ---------- */
+.extra-section-block{margin:30px 0 6px;text-align:left}
+.extra-section-title{color:var(--emerald2);font-size:clamp(20px,2.6vw,26px);margin-bottom:4px}
+.extra-section-title .ar{color:var(--gold);font-size:1.15em}
+.sidebar .side-head{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 4px 10px}
+.extra-lesson{margin-bottom:14px}
+.extra-head{margin-bottom:10px}
+.extra-arabic{background:var(--paper2);border:2px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center}
+.extra-phrase{line-height:2.1;margin:2px 0}
+.extra-word{font-family:"Amiri",serif;font-size:clamp(30px,4.6vw,46px);line-height:1.7;color:var(--emerald2);
+  background:transparent;border:none;border-radius:10px;padding:0 4px;min-height:44px}
+.extra-word:hover{background:#fdf3d3}
+.extra-word.on{background:#fdf3d3;box-shadow:inset 0 -4px 0 var(--gold)}
+.extra-word-info{text-align:center;color:var(--muted);font-weight:600;min-height:34px;margin:8px 0 0;line-height:1.5}
+.extra-panel{background:#eef6f0;border:1px solid #cfe3d6;border-radius:14px;padding:14px 18px;margin-top:12px}
+.extra-panel h3{color:var(--emerald2);font-size:16px;margin-bottom:6px}
+.extra-urdu{font-family:"Amiri",serif;font-size:clamp(19px,2.6vw,23px);line-height:2;text-align:right;margin:0}
+.extra-source{color:var(--muted);font-size:13.5px;line-height:1.65;margin:12px 2px 0}
+.extra-checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.extra-check{display:flex;align-items:center;gap:12px;width:100%;text-align:right;direction:rtl;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+  font-family:"Amiri",serif;font-size:20px;color:var(--ink)}
+.extra-check .box{flex:0 0 28px;height:28px;border:2px solid var(--gold);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:transparent}
+.extra-check.on{background:#dff2e4;border-color:#9fd3ae}
+.extra-check.on .box{background:var(--emerald);border-color:var(--emerald)}
+.extra-quiz-q{margin-top:12px}
+.extra-quiz-q p{font-family:"Amiri",serif;font-size:21px;line-height:1.9;text-align:right;margin:0 0 8px}
+.extra-quiz-q .row{direction:rtl}
+.extra-opt{font-family:"Amiri",serif;font-size:19px}
+.extra-opt.correct{background:#dff2e4;border-color:var(--green);color:#14532d}
+.extra-opt.wrong{background:#fde7e7;border-color:var(--red);color:#8e1414}
+.extra-quiz-fb{color:var(--emerald2);font-weight:700;min-height:26px}
+@media (max-width:640px){.extra-word{font-size:28px}.extra-arabic{padding:14px 8px}}
 /* TV target: 960x540, no scroll, big focus */
 html[data-hatch-target="tv"] body{overflow:hidden}
 html[data-hatch-target="tv"] .wrap{padding:27px 48px}
@@ -319,7 +353,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
     <div class="mode-hero">
       <div class="bismillah ar" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       <h1>Madani Qaida <span class="gold">Classroom</span></h1>
-      <p>Teach and learn the complete Madani Qaida — all 22 lessons, Makharij, and 82 revision questions — on a laptop, tablet, or a large TV screen.</p>
+      <p>Teach and learn the complete Madani Qaida — all 22 lessons, Makharij, and 82 revision questions — plus Namaz ke Sabaq, the Six Kalimahs and Quranic Learning, on a laptop, tablet, or a large TV screen.</p>
       <div class="ornament" aria-hidden="true">✦</div>
     </div>
     <div class="mode-grid">
@@ -352,9 +386,11 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <button class="btn gold" id="secReport">Content Report</button>
         <button class="btn" id="secTesting">Testing Report</button>
         <button class="btn gold" id="secPdfReport">Final Lesson Report</button>
+        <button class="btn gold" id="secExtraReport">New Sections Report</button>
       </div>
       <div class="lesson-grid" id="dashLessons"></div>
       <p class="muted" id="dashEmpty" style="text-align:center;display:none">No lesson matches that search.</p>
+      <div id="extraDash"></div>
     </section>
     <p class="mode-foot">
       Lesson structure follows the official Madani Qaida (Maktaba-tul-Madina, Dawat-e-Islami).
@@ -384,6 +420,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <h3 style="margin-top:16px">Revision</h3>
       <button class="lesson-btn" id="sideQa"><span class="num">82</span><span><span class="t">Questions &amp; Answers</span><br><span class="s">Teacher-led oral revision</span></span></button>
       <button class="lesson-btn" id="sideAdmin"><span class="num">✎</span><span><span class="t">Content Manager</span><br><span class="s">Pages and notes</span></span></button>
+      <button class="lesson-btn" id="sideExtraReport"><span class="num">☰</span><span><span class="t">New Sections Report</span><br><span class="s">Namaz · Kalimahs · Quranic sources</span></span></button>
     </nav>
 
     <main class="card board-card">
@@ -528,6 +565,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       </div>
       <h3 style="color:var(--emerald2);margin:6px 0 12px" id="allLessonsHead">All 22 Lessons</h3>
       <div class="lesson-grid" id="studentLessons"></div>
+      <div id="extraStudent"></div>
     </div>
 
     <div id="studentPractice" class="hidden">
@@ -826,7 +864,557 @@ const LESSONS=[
   page("Closing Ayah & Durood — PDF p. 40 (bottom)","Read slowly, phrase by phrase.",items([["إِنَّ اللّٰهَ وَمَلٰئِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا","Closing Ayah"],["اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا وَمَوْلٰنَا مُحَمَّدٍ مَعْدِنِ الْجُودِ وَالْكَرَمِ وَآلِهِ وَبَارِكْ وَسَلِّمْ","Final Durood"]]),1)
  ]}
 ];
-const ALL=[INTRO].concat(LESSONS);
+
+/* ===== New sections: Namaz ke Sabaq, Six Kalimahs, Quranic Learning =====
+   Added as separate sections after the 22 Qaida lessons; the 22 lessons
+   above are unchanged. Texts were checked during this build against the
+   Dawat-e-Islami source supplied by the teacher (Madani Nisab baraye
+   Nazra / Islam ki Buniyadi Batain, data2.dawateislami.net .../643/part-1.html)
+   where that page contains the text; Quranic passages were cross-checked
+   against a standard Quran text. Items that page does not contain are
+   marked for teacher review in each lesson and in the New Sections Report.
+   Hanafi method is used for Namaz instructions and labelled as such. */
+function xlWords(phrases){var out=[];phrases.forEach(function(ph){ph.forEach(function(w){out.push(it(w[0],w[1]));});});return out;}
+function xlPhraseItems(phrases){return phrases.map(function(ph,i){
+  return it(ph.map(function(w){return w[0];}).join(" "),"Phrase "+(i+1));});}
+function XL(code,section,label,title,sub,cfg){
+  var pages;
+  if(cfg.surahs){
+    pages=cfg.surahs.map(function(s){
+      return page(s.name+" — "+s.ref,"Tap each word, read it aloud, then read the whole Surah flowingly.",
+        xlWords(s.phrases),4,"");
+    });
+  }else{
+    pages=[
+      page("Complete text — مکمل متن","Teacher: tap a phrase to highlight it, read it aloud, class repeats. Tap any word in the large text to see its meaning.",
+        xlPhraseItems(cfg.phrases),cfg.phrases.length<=2?1:2,""),
+      page("Word by word — لفظ بہ لفظ","Tap each word, say it, then say its Urdu meaning. Finish with the checklist and quiz below.",
+        cfg.wordItems?items(cfg.wordItems):xlWords(cfg.phrases),4,"")
+    ];
+  }
+  return {n:code,code:code,extra:true,section:section,label:label,title:title,sub:sub,
+    book:cfg.book||(section==="namaz"?"Hanafi method":section==="kalimah"?"Six Kalimahs":"Quranic Learning"),goal:cfg.goal,rule:cfg.rule,notes:cfg.notes,
+    urdu:cfg.urdu,cfg:cfg,pages:pages};
+}
+const SRC_DAWAT="Dawat-e-Islami, Madani Nisab baraye Nazra (supplied source page), checked during this build";
+const SRC_QURAN="Quranic text cross-checked against a standard Quran text during this build";
+const REVIEW="Not on the supplied Dawat-e-Islami page — standard text cross-checked during this build; flagged for teacher review";
+
+const QUNOOT_CFG={
+  phrases:[
+    [["اَللّٰهُمَّ","اے اللہ"],["إِنَّا","بے شک ہم"],["نَسْتَعِينُكَ","تجھ سے مدد چاہتے ہیں"],["وَنَسْتَغْفِرُكَ","اور تجھ سے معافی مانگتے ہیں"],["وَنُؤْمِنُ","اور ہم ایمان رکھتے ہیں"],["بِكَ","تجھ پر"],["وَنَتَوَكَّلُ","اور بھروسا کرتے ہیں"],["عَلَيْكَ","تجھ پر"]],
+    [["وَنُثْنِي","اور ہم تعریف کرتے ہیں"],["عَلَيْكَ","تیری"],["الْخَيْرَ","بہترین"],["وَنَشْكُرُكَ","اور تیرا شکر کرتے ہیں"],["وَلَا","اور نہیں"],["نَكْفُرُكَ","تیری ناشکری کرتے"],["وَنَخْلَعُ","اور الگ کرتے ہیں"],["وَنَتْرُكُ","اور چھوڑتے ہیں"],["مَنْ","اسے جو"],["يَّفْجُرُكَ","تیری نافرمانی کرے"]],
+    [["اَللّٰهُمَّ","اے اللہ"],["إِيَّاكَ","تیری ہی"],["نَعْبُدُ","ہم عبادت کرتے ہیں"],["وَلَكَ","اور تیرے لیے ہی"],["نُصَلِّي","ہم نماز پڑھتے ہیں"],["وَنَسْجُدُ","اور سجدہ کرتے ہیں"],["وَإِلَيْكَ","اور تیری ہی طرف"],["نَسْعٰى","ہم دوڑتے ہیں"],["وَنَحْفِدُ","اور حاضر ہوتے ہیں"]],
+    [["وَنَرْجُو","اور ہم امید رکھتے ہیں"],["رَحْمَتَكَ","تیری رحمت کی"],["وَنَخْشٰى","اور ڈرتے ہیں"],["عَذَابَكَ","تیرے عذاب سے"],["إِنَّ","بے شک"],["عَذَابَكَ","تیرا عذاب"],["بِالْكُفَّارِ","کافروں کو"],["مُلْحِقٌ","پہنچنے والا ہے"]]
+  ],
+  pron:"اَللّٰہُمَّ اِنَّا نَسْتَعِیْنُکَ وَنَسْتَغْفِرُکَ وَنُؤْمِنُ بِکَ وَنَتَوَکَّلُ عَلَیْکَ وَنُثْنِیْ عَلَیْکَ الْخَیْرَ وَنَشْکُرُکَ وَلَا نَکْفُرُکَ وَنَخْلَعُ وَنَتْرُکُ مَنْ یَّفْجُرُکَ۔ اَللّٰہُمَّ اِیَّاکَ نَعْبُدُ وَلَکَ نُصَلِّیْ وَنَسْجُدُ وَاِلَیْکَ نَسْعٰی وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَکَ وَنَخْشٰی عَذَابَکَ اِنَّ عَذَابَکَ بِالْکُفَّارِ مُلْحِقٌ",
+  trans:"اے اللہ! ہم تجھ سے ہی مدد چاہتے ہیں اور تجھ سے ہی معافی مانگتے ہیں اور تجھ پر ہی ایمان رکھتے ہیں اور تجھ پر ہی بھروسا کرتے ہیں اور تیری بہت اچھی تعریف کرتے ہیں اور تیرا شکر کرتے ہیں اور تیری ناشکری نہیں کرتے اور الگ کرتے ہیں اور چھوڑتے ہیں اس شخص کو جو تیری نافرمانی کرے۔ اے اللہ! ہم تیری ہی عبادت کرتے ہیں اور تیرے لیے ہی نماز پڑھتے ہیں اور سجدہ کرتے ہیں اور تیری ہی طرف دوڑتے اور جھپٹتے ہیں، ہم تیری رحمت کے امیدوار ہیں اور تیرے عذاب سے ڈرتے ہیں، بے شک تیرا عذاب کافروں کو پہنچنے والا ہے۔",
+  explain:"اس دعا میں ہم اللہ سے مدد اور معافی مانگتے ہیں، اس پر ایمان اور بھروسے کا اقرار کرتے ہیں، اس کا شکر ادا کرتے ہیں اور اس کی رحمت کی امید اور عذاب سے ڈر کا اظہار کرتے ہیں۔",
+  when:"حنفی طریقہ: دعائے قنوت وتر کی تیسری رکعت میں پڑھی جاتی ہے۔ سورۃ الفاتحہ اور کوئی سورت پڑھنے کے بعد، رکوع میں جانے سے پہلے تکبیر کہہ کر ہاتھ اٹھائیں، پھر ہاتھ باندھ کر آہستہ آواز میں دعائے قنوت پڑھیں، اس کے بعد رکوع کریں۔ حنفی مذہب میں وتر میں قنوت پڑھنا واجب ہے۔",
+  source:"Same text as Lesson 22 (Salah) in this app, transcribed from the uploaded Madani Qaida PDF (p. 40), and cross-checked during this build. "+REVIEW+".",
+  status:"Cross-checked — teacher review",
+  quiz:[
+    {q:"حنفی طریقے میں دعائے قنوت کب پڑھی جاتی ہے؟",o:["وتر کی تیسری رکعت میں رکوع سے پہلے","فجر کی پہلی رکعت میں","سلام پھیرنے کے بعد"],a:0},
+    {q:"”نَسْتَعِينُكَ“ کا معنی کیا ہے؟",o:["ہم تجھ سے مدد چاہتے ہیں","ہم تجھ سے ڈرتے ہیں","ہم تیری عبادت کرتے ہیں"],a:0},
+    {q:"دعائے قنوت میں ہم کس کی رحمت کے امیدوار ہیں؟",o:["اللہ کی رحمت کے","لوگوں کی رحمت کے","فرشتوں کی رحمت کے"],a:0}
+  ]
+};
+
+const EXTRA=[
+/* ---------- SECTION 1: NAMAZ KE SABAQ (Hanafi) ---------- */
+XL("N1","namaz","Namaz 1","Niyyat — نیت","دل کا پکا ارادہ · Hanafi method",{
+  goal:"Understand that Niyyat is the firm intention in the heart before Takbeer-e-Tahrimah.",
+  rule:"<b>Niyyat</b> is the firm intention of the heart — which prayer, how many Rak‘ahs, Fard or Sunnah, for Allah, facing the Qiblah. Saying it with the tongue is better (mustahab) so the heart is present, but there is <b>no fixed Arabic formula</b> that must be recited. Example in Urdu: <span class='ar'>نیت کی میں نے آج کی فجر کی دو رکعت فرض نماز کی، خاص اللہ تعالیٰ کے لیے، منہ کعبہ شریف کی طرف</span>.",
+  notes:"Teacher demonstration: stand facing Qiblah, hands raised, say the example intention aloud slowly, then Takbeer. Children repeat the example for Fajr, then make the intention for Zuhr by themselves.",
+  urdu:"<b>آسان اردو:</b> نیت دل کے پکے ارادے کا نام ہے۔ زبان سے کہہ لینا بہتر ہے، مگر اصل نیت دل میں ہوتی ہے۔",
+  phrases:[[["نِيَّةٌ","نیت — دل کا پکا ارادہ"]]],
+  pron:"نیت کی میں نے آج کی فجر کی دو رکعت فرض نماز کی، خاص اللہ تعالیٰ کے لیے، منہ کعبہ شریف کی طرف۔ (یہ صرف مثال ہے؛ ہر نماز کا نام اور رکعتیں بدل جائیں گی۔)",
+  trans:"نیت کا مطلب ہے دل میں پکا ارادہ کرنا کہ میں کون سی نماز، کتنی رکعت، فرض یا سنت، اللہ کے لیے قبلہ رخ ہو کر پڑھ رہا ہوں۔",
+  explain:"نماز شروع کرنے سے پہلے دل میں سوچو: میں کون سی نماز پڑھ رہا ہوں؟ یہی نیت ہے۔ زبان سے کہہ لینا بھی اچھا ہے تاکہ دل حاضر رہے۔",
+  when:"تکبیرِ تحریمہ سے پہلے، ہاتھ اٹھائے ہوئے قبلہ رخ کھڑے ہو کر۔",
+  wordItems:[["نماز کا نام","فجر، ظہر، عصر…"],["رکعتیں","دو، تین یا چار"],["فرض / سنت / نفل","نماز کی قسم"],["اللہ کے لیے","خاص اللہ تعالیٰ کے لیے"],["قبلہ رخ","منہ کعبہ شریف کی طرف"],["امام کے پیچھے","اگر جماعت ہو تو"]],
+  source:SRC_DAWAT+" (Namaz ka tareeqa: intention in the heart, saying it aloud is better).",
+  status:"Checked against supplied source",
+  quiz:[{q:"نیت کہاں ہوتی ہے؟",o:["دل میں","صرف زبان پر","ہاتھوں میں"],a:0},
+        {q:"نیت کب کی جاتی ہے؟",o:["تکبیرِ تحریمہ سے پہلے","سلام کے بعد","رکوع میں"],a:0}]
+}),
+XL("N2","namaz","Namaz 2","Takbeer-e-Tahrimah — تکبیرِ تحریمہ","اَللّٰهُ أَكْبَرُ · Hanafi method",{
+  goal:"Begin the prayer with Takbeer-e-Tahrimah, hands raised, then folded below the navel (Hanafi).",
+  rule:"Saying <span class='ar'>اَللّٰهُ أَكْبَرُ</span> to begin the prayer is <b>Takbeer-e-Tahrimah</b> (also Takbeer-e-Oola). Raise both hands to the ears (men; women to the shoulders), palms facing Qiblah, then fold them below the navel — right hand over left (Hanafi method). After this, worldly talk and movement are forbidden (haram) in prayer, hence the name Tahrimah.",
+  notes:"Demonstrate hand position slowly. Children copy: hands to ears, say Takbeer together, fold hands below the navel, eyes on the place of Sajdah.",
+  urdu:"<b>آسان اردو:</b> نماز شروع کرنے کے لیے اَللّٰهُ أَكْبَرُ کہنا تکبیرِ تحریمہ ہے۔ اس کے بعد نماز میں دنیاوی باتیں حرام ہو جاتی ہیں۔",
+  phrases:[[["اَللّٰهُ","اللہ"],["أَكْبَرُ","سب سے بڑا ہے"]]],
+  pron:"اَللّٰہُ اَکْبَر",
+  trans:"اللہ سب سے بڑا ہے۔",
+  explain:"ہم کہتے ہیں: اللہ سب سے بڑا ہے۔ اب ہم اللہ کے سامنے کھڑے ہیں، اس لیے ادھر ادھر نہیں دیکھتے اور بات نہیں کرتے۔",
+  when:"نماز کے بالکل شروع میں، نیت کے فوراً بعد۔ نماز کے اندر جگہ بدلتے وقت بھی تکبیر کہی جاتی ہے۔",
+  source:SRC_DAWAT+" (Takbeer-e-Tahrimah definition and Namaz ka tareeqa).",
+  status:"Checked against supplied source",
+  quiz:[{q:"تکبیرِ تحریمہ میں کیا کہا جاتا ہے؟",o:["اَللّٰهُ أَكْبَرُ","سُبْحٰنَ اللّٰهِ","اَلْحَمْدُ لِلّٰهِ"],a:0},
+        {q:"”أَكْبَرُ“ کا معنی کیا ہے؟",o:["سب سے بڑا","سب سے چھوٹا","بہت مہربان"],a:0}]
+}),
+XL("N3","namaz","Namaz 3","Sana — ثنا","سُبْحٰنَكَ اللّٰهُمَّ · Hanafi method",{
+  goal:"Recite Sana quietly after Takbeer-e-Tahrimah with hands folded.",
+  rule:"After Takbeer-e-Tahrimah, hands folded, recite <b>Sana</b> quietly. This is the Hanafi / Dawat-e-Islami wording. <b>Variant note for teacher review:</b> some narrations add words such as <span class='ar'>وَجَلَّ ثَنَاؤُكَ</span>; they are not part of the Sana taught here — do not mix versions.",
+  notes:"Read phrase by phrase; class repeats. Point out Khari Zabar in سُبْحٰنَكَ and تَعَالٰى — stretch one Alif.",
+  urdu:"<b>آسان اردو:</b> ثنا میں ہم اللہ کی پاکی اور بڑائی بیان کرتے ہیں۔ یہ تکبیر کے بعد آہستہ پڑھی جاتی ہے۔",
+  phrases:[
+    [["سُبْحٰنَكَ","تو پاک ہے"],["اللّٰهُمَّ","اے اللہ"],["وَبِحَمْدِكَ","اور تیری تعریف کے ساتھ"]],
+    [["وَتَبَارَكَ","اور برکت والا ہے"],["اسْمُكَ","تیرا نام"],["وَتَعَالٰى","اور بلند ہے"],["جَدُّكَ","تیری بڑائی"],["وَلَا","اور نہیں"],["إِلٰهَ","کوئی معبود"],["غَيْرُكَ","تیرے سوا"]]
+  ],
+  pron:"سُبْحَانَکَ اللّٰہُمَّ وَبِحَمْدِکَ وَتَبَارَکَ اسْمُکَ وَتَعَالٰی جَدُّکَ وَلَا اِلٰہَ غَیْرُک",
+  trans:"اے اللہ! تو پاک ہے اور میں تیری تعریف کرتا ہوں، تیرا نام برکت والا ہے، تیری بڑائی بلند ہے اور تیرے سوا کوئی معبود نہیں۔",
+  explain:"ہم اللہ سے کہتے ہیں: تو ہر عیب سے پاک ہے، تیرا نام برکت والا ہے اور تیرے سوا کوئی عبادت کے لائق نہیں۔",
+  when:"تکبیرِ تحریمہ کے بعد، ہاتھ باندھ کر آہستہ آواز میں، تعوذ سے پہلے۔",
+  source:SRC_DAWAT+" (Namaz ka tareeqa). Variant flagged in the lesson rule.",
+  status:"Checked against supplied source — variant flagged",
+  quiz:[{q:"ثنا کب پڑھی جاتی ہے؟",o:["تکبیرِ تحریمہ کے بعد","رکوع میں","سلام کے بعد"],a:0},
+        {q:"”وَلَا إِلٰهَ غَيْرُكَ“ کا معنی؟",o:["تیرے سوا کوئی معبود نہیں","اللہ سب سے بڑا ہے","اللہ بہت مہربان ہے"],a:0}]
+}),
+XL("N4","namaz","Namaz 4","Ta‘awwuz — تعوذ","أَعُوذُ بِاللّٰهِ · Hanafi method",{
+  goal:"Seek Allah's protection from Shaytan before reciting the Quran in prayer.",
+  rule:"After Sana, recite <b>Ta‘awwuz</b> quietly, then Tasmiyah, then Surah Al-Fatihah (Hanafi method, first Rak‘ah).",
+  notes:"Children repeat word by word; emphasise the throat letter ع in أَعُوذُ.",
+  urdu:"<b>آسان اردو:</b> تعوذ میں ہم شیطان مردود سے اللہ کی پناہ مانگتے ہیں۔",
+  phrases:[[["أَعُوذُ","میں پناہ مانگتا ہوں"],["بِاللّٰهِ","اللہ کی"],["مِنَ","سے"],["الشَّيْطٰنِ","شیطان"],["الرَّجِيمِ","مردود"]]],
+  pron:"اَعُوْذُ بِاللّٰہِ مِنَ الشَّیْطٰنِ الرَّجِیْم",
+  trans:"میں اللہ کی پناہ مانگتا ہوں شیطان مردود سے۔",
+  explain:"قرآن پڑھنے سے پہلے ہم اللہ سے کہتے ہیں: اے اللہ! مجھے شیطان سے بچا لے تاکہ میرا دل نماز میں لگے۔",
+  when:"ثنا کے بعد، تسمیہ اور سورۃ الفاتحہ سے پہلے، آہستہ آواز میں۔",
+  source:SRC_DAWAT+" (Namaz ka tareeqa).",
+  status:"Checked against supplied source",
+  quiz:[{q:"تعوذ میں کس سے پناہ مانگی جاتی ہے؟",o:["شیطان مردود سے","لوگوں سے","نیند سے"],a:0}]
+}),
+XL("N5","namaz","Namaz 5","Tasmiyah — تسمیہ","بِسْمِ اللّٰهِ · Hanafi method",{
+  goal:"Recite Tasmiyah quietly before Surah Al-Fatihah.",
+  rule:"After Ta‘awwuz, recite <b>Tasmiyah</b> quietly, then Surah Al-Fatihah. In the Hanafi method Tasmiyah is also recited quietly at the start of each Rak‘ah's recitation.",
+  notes:"Link to Lesson 22 of the Qaida where Tasmiyah was read; children read it flowingly now.",
+  urdu:"<b>آسان اردو:</b> تسمیہ یعنی بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ پڑھنا۔ ہر اچھا کام اللہ کے نام سے شروع کرو۔",
+  phrases:[[["بِسْمِ","نام سے"],["اللّٰهِ","اللہ کے"],["الرَّحْمٰنِ","بہت مہربان"],["الرَّحِيمِ","رحمت والا"]]],
+  pron:"بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْم",
+  trans:"اللہ کے نام سے شروع جو بہت مہربان رحمت والا ہے۔",
+  explain:"ہم ہر کام اللہ کے نام سے شروع کرتے ہیں کیونکہ اللہ بہت مہربان اور رحمت والا ہے۔",
+  when:"تعوذ کے بعد، سورۃ الفاتحہ سے پہلے آہستہ آواز میں۔",
+  source:SRC_DAWAT+" (Namaz ka tareeqa).",
+  status:"Checked against supplied source",
+  quiz:[{q:"”الرَّحِيمِ“ کا معنی کیا ہے؟",o:["رحمت والا","سب سے بڑا","مالک"],a:0}]
+}),
+XL("N6","namaz","Namaz 6","Surah Al-Fatihah — سورۃ الفاتحہ","سات آیات · Quran 1",{
+  goal:"Recite Surah Al-Fatihah correctly in every Rak‘ah, then say Aameen quietly (Hanafi).",
+  rule:"<b>Surah Al-Fatihah</b> is recited in every Rak‘ah. After it, say <span class='ar'>اٰمِينَ</span> quietly (Hanafi method), then recite another Surah or verses in the first two Rak‘ahs. Quranic text below follows the supplied Dawat-e-Islami source; translation is Kanzul Iman as printed there.",
+  notes:"Read one Ayah at a time, class repeats; then flowing recitation. Watch Madd in الضَّآلِّينَ.",
+  urdu:"<b>آسان اردو:</b> سورۃ الفاتحہ ہر رکعت میں پڑھی جاتی ہے۔ اس میں ہم اللہ کی تعریف کرتے اور سیدھے راستے کی دعا مانگتے ہیں۔",
+  phrases:[
+    [["اَلْحَمْدُ","سب خوبیاں"],["لِلّٰهِ","اللہ کو"],["رَبِّ","مالک"],["الْعٰلَمِينَ","سارے جہان والوں کا"]],
+    [["الرَّحْمٰنِ","بہت مہربان"],["الرَّحِيمِ","رحمت والا"]],
+    [["مٰلِكِ","مالک"],["يَوْمِ","روز"],["الدِّينِ","جزا کا"]],
+    [["إِيَّاكَ","ہم تجھی کو"],["نَعْبُدُ","پوجیں"],["وَإِيَّاكَ","اور تجھی سے"],["نَسْتَعِينُ","مدد چاہیں"]],
+    [["اهْدِنَا","ہم کو چلا"],["الصِّرَاطَ","راستہ"],["الْمُسْتَقِيمَ","سیدھا"]],
+    [["صِرَاطَ","راستہ"],["الَّذِينَ","ان کا جن پر"],["أَنْعَمْتَ","تو نے احسان کیا"],["عَلَيْهِمْ","ان پر"]],
+    [["غَيْرِ","نہ"],["الْمَغْضُوبِ","جن پر غضب ہوا"],["عَلَيْهِمْ","ان پر"],["وَلَا","اور نہ"],["الضَّآلِّينَ","بہکے ہوؤں کا"]]
+  ],
+  pron:"اَلْحَمْدُ لِلّٰہِ رَبِّ الْعٰلَمِیْن۔ اَلرَّحْمٰنِ الرَّحِیْم۔ مٰلِکِ یَوْمِ الدِّیْن۔ اِیَّاکَ نَعْبُدُ وَاِیَّاکَ نَسْتَعِیْن۔ اِہْدِنَا الصِّرَاطَ الْمُسْتَقِیْم۔ صِرَاطَ الَّذِیْنَ اَنْعَمْتَ عَلَیْہِمْ۔ غَیْرِ الْمَغْضُوْبِ عَلَیْہِمْ وَلَا الضَّآلِّیْن۔ (آمین)",
+  trans:"ترجمۂ کنز الایمان: سب خوبیاں اللہ کو جو مالک سارے جہان والوں کا۔ بہت مہربان رحمت والا، روزِ جزا کا مالک۔ ہم تجھی کو پوجیں اور تجھی سے مدد چاہیں۔ ہم کو سیدھا راستہ چلا، راستہ ان کا جن پر تو نے احسان کیا، نہ ان کا جن پر غضب ہوا اور نہ بہکے ہوؤں کا۔",
+  explain:"اس سورت میں ہم اللہ کی تعریف کرتے ہیں، کہتے ہیں کہ ہم صرف اسی کی عبادت کرتے اور اسی سے مدد مانگتے ہیں، اور سیدھے راستے کی دعا کرتے ہیں۔",
+  when:"ہر رکعت کے قیام میں، تسمیہ کے بعد۔ آخر میں آہستہ آمین کہیں۔",
+  source:SRC_DAWAT+" (Surah Al-Fatihah with Kanzul Iman translation); "+SRC_QURAN+".",
+  status:"Checked against supplied source + Quran text",
+  quiz:[{q:"سورۃ الفاتحہ کب پڑھی جاتی ہے؟",o:["ہر رکعت میں","صرف پہلی رکعت میں","صرف وتر میں"],a:0},
+        {q:"”إِيَّاكَ نَعْبُدُ“ کا معنی؟",o:["ہم تجھی کو پوجیں","ہم مدد چاہیں","سیدھا راستہ چلا"],a:0},
+        {q:"سورۃ الفاتحہ کے بعد حنفی طریقے میں آمین کیسے کہتے ہیں؟",o:["آہستہ","زور سے","بالکل نہیں"],a:0}]
+}),
+XL("N7","namaz","Namaz 7","Additional Surahs — مزید سورتیں","الاخلاص · الکوثر · العصر · الفلق · الناس",{
+  goal:"Memorise five short Surahs to recite after Al-Fatihah in the first two Rak‘ahs.",
+  rule:"After Al-Fatihah and Aameen, recite a Surah — for example <b>Surah Al-Ikhlas</b> as in the supplied source — or three short verses, in the first two Rak‘ahs (Hanafi method). Five short Surahs are taught here, one per page.",
+  notes:"One Surah per sitting for young children. Read Ayah by Ayah, then flowingly; use the word tiles for meaning.",
+  urdu:"<b>آسان اردو:</b> سورۃ الفاتحہ کے بعد کوئی چھوٹی سورت ملائی جاتی ہے۔ یہاں پانچ چھوٹی سورتیں سکھائی گئی ہیں۔",
+  surahs:[
+    {name:"Surah Al-Ikhlas — سورۃ الاخلاص",ref:"Quran 112 · 4 Ayahs",
+     phrases:[
+       [["قُلْ","تم فرماؤ"],["هُوَ","وہ"],["اللّٰهُ","اللہ ہے"],["أَحَدٌ","ایک ہے"]],
+       [["اَللّٰهُ","اللہ"],["الصَّمَدُ","بے نیاز ہے"]],
+       [["لَمْ","نہ"],["يَلِدْ","اس کی کوئی اولاد"],["وَلَمْ","اور نہ"],["يُولَدْ","وہ کسی سے پیدا ہوا"]],
+       [["وَلَمْ","اور نہ"],["يَكُنْ","ہے"],["لَّهُ","اس کے"],["كُفُوًا","جوڑ کا"],["أَحَدٌ","کوئی"]]
+     ],
+     pron:"قُلْ ہُوَ اللّٰہُ اَحَد۔ اَللّٰہُ الصَّمَد۔ لَمْ یَلِدْ وَلَمْ یُوْلَدْ۔ وَلَمْ یَکُنْ لَّہٗ کُفُوًا اَحَد۔",
+     trans:"ترجمۂ کنز الایمان: تم فرماؤ وہ اللہ ہے وہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد اور نہ وہ کسی سے پیدا ہوا، اور نہ اس کے جوڑ کا کوئی۔",
+     explain:"اللہ ایک ہے، اسے کسی کی حاجت نہیں، نہ اس کی اولاد ہے نہ وہ کسی سے پیدا ہوا، اور کوئی اس جیسا نہیں۔",
+     source:SRC_DAWAT+" (Surah Al-Ikhlas with Kanzul Iman translation); "+SRC_QURAN+"."},
+    {name:"Surah Al-Kawthar — سورۃ الکوثر",ref:"Quran 108 · 3 Ayahs",
+     phrases:[
+       [["إِنَّا","بے شک ہم نے"],["أَعْطَيْنٰكَ","تمہیں عطا فرمائیں"],["الْكَوْثَرَ","بے شمار خوبیاں"]],
+       [["فَصَلِّ","تو نماز پڑھو"],["لِرَبِّكَ","اپنے رب کے لیے"],["وَانْحَرْ","اور قربانی کرو"]],
+       [["إِنَّ","بے شک"],["شَانِئَكَ","تمہارا دشمن"],["هُوَ","وہی"],["الْأَبْتَرُ","ہر خیر سے محروم ہے"]]
+     ],
+     pron:"اِنَّا اَعْطَیْنٰکَ الْکَوْثَر۔ فَصَلِّ لِرَبِّکَ وَانْحَرْ۔ اِنَّ شَانِئَکَ ہُوَ الْاَبْتَر۔",
+     trans:"اے محبوب! بے شک ہم نے تمہیں بے شمار خوبیاں عطا فرمائیں۔ تو تم اپنے رب کے لیے نماز پڑھو اور قربانی کرو۔ بے شک جو تمہارا دشمن ہے وہی ہر خیر سے محروم ہے۔ (سادہ اردو ترجمہ)",
+     explain:"اللہ نے اپنے پیارے نبی ﷺ کو بے شمار بھلائیاں عطا فرمائیں، اس لیے نماز اور قربانی اللہ کے لیے کرو۔",
+     source:SRC_QURAN+"; simple Urdu translation."},
+    {name:"Surah Al-‘Asr — سورۃ العصر",ref:"Quran 103 · 3 Ayahs",
+     phrases:[
+       [["وَالْعَصْرِ","زمانے کی قسم"]],
+       [["إِنَّ","بے شک"],["الْإِنْسَانَ","انسان"],["لَفِي","ضرور میں ہے"],["خُسْرٍ","خسارے"]],
+       [["إِلَّا","سوائے"],["الَّذِينَ","ان کے جو"],["آمَنُوا","ایمان لائے"],["وَعَمِلُوا","اور عمل کیے"],["الصَّالِحَاتِ","نیک"],["وَتَوَاصَوْا","اور تلقین کی"],["بِالْحَقِّ","حق کی"],["وَتَوَاصَوْا","اور تلقین کی"],["بِالصَّبْرِ","صبر کی"]]
+     ],
+     pron:"وَالْعَصْر۔ اِنَّ الْاِنْسَانَ لَفِیْ خُسْر۔ اِلَّا الَّذِیْنَ اٰمَنُوْا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْر۔",
+     trans:"زمانے کی قسم! بے شک انسان خسارے میں ہے، سوائے ان کے جو ایمان لائے، نیک عمل کیے، ایک دوسرے کو حق کی تلقین کی اور صبر کی تلقین کی۔ (سادہ اردو ترجمہ)",
+     explain:"وقت بہت قیمتی ہے۔ کامیاب وہ ہے جو ایمان لائے، نیک کام کرے اور دوسروں کو سچائی اور صبر کی بات کہے۔",
+     source:SRC_QURAN+"; simple Urdu translation."},
+    {name:"Surah Al-Falaq — سورۃ الفلق",ref:"Quran 113 · 5 Ayahs",
+     phrases:[
+       [["قُلْ","کہو"],["أَعُوذُ","میں پناہ مانگتا ہوں"],["بِرَبِّ","رب کی"],["الْفَلَقِ","صبح کے"]],
+       [["مِنْ","سے"],["شَرِّ","شر"],["مَا","جو"],["خَلَقَ","اس نے پیدا کیا"]],
+       [["وَمِنْ","اور سے"],["شَرِّ","شر"],["غَاسِقٍ","اندھیری رات کے"],["إِذَا","جب"],["وَقَبَ","چھا جائے"]],
+       [["وَمِنْ","اور سے"],["شَرِّ","شر"],["النَّفَّاثَاتِ","پھونکنے والیوں کے"],["فِي","میں"],["الْعُقَدِ","گرہوں"]],
+       [["وَمِنْ","اور سے"],["شَرِّ","شر"],["حَاسِدٍ","حسد کرنے والے کے"],["إِذَا","جب"],["حَسَدَ","وہ حسد کرے"]]
+     ],
+     pron:"قُلْ اَعُوْذُ بِرَبِّ الْفَلَق۔ مِنْ شَرِّ مَا خَلَق۔ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَب۔ وَمِنْ شَرِّ النَّفَّاثَاتِ فِی الْعُقَد۔ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَد۔",
+     trans:"کہو: میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی، اور اندھیری رات کے شر سے جب وہ چھا جائے، اور گرہوں میں پھونکنے والیوں کے شر سے، اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔ (سادہ اردو ترجمہ)",
+     explain:"ہم اللہ سے ہر برائی سے پناہ مانگتے ہیں — اندھیرے سے، جادو سے اور حسد کرنے والے سے۔",
+     source:SRC_QURAN+"; simple Urdu translation."},
+    {name:"Surah An-Nas — سورۃ الناس",ref:"Quran 114 · 6 Ayahs",
+     phrases:[
+       [["قُلْ","کہو"],["أَعُوذُ","میں پناہ مانگتا ہوں"],["بِرَبِّ","رب کی"],["النَّاسِ","لوگوں کے"]],
+       [["مَلِكِ","بادشاہ"],["النَّاسِ","لوگوں کے"]],
+       [["إِلٰهِ","معبود"],["النَّاسِ","لوگوں کے"]],
+       [["مِنْ","سے"],["شَرِّ","شر"],["الْوَسْوَاسِ","وسوسہ ڈالنے والے کے"],["الْخَنَّاسِ","پیچھے ہٹ جانے والے"]],
+       [["الَّذِي","جو"],["يُوَسْوِسُ","وسوسہ ڈالتا ہے"],["فِي","میں"],["صُدُورِ","سینوں"],["النَّاسِ","لوگوں کے"]],
+       [["مِنَ","سے"],["الْجِنَّةِ","جنوں"],["وَالنَّاسِ","اور انسانوں"]]
+     ],
+     pron:"قُلْ اَعُوْذُ بِرَبِّ النَّاس۔ مَلِکِ النَّاس۔ اِلٰہِ النَّاس۔ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاس۔ الَّذِیْ یُوَسْوِسُ فِیْ صُدُوْرِ النَّاس۔ مِنَ الْجِنَّۃِ وَالنَّاس۔",
+     trans:"کہو: میں لوگوں کے رب کی پناہ مانگتا ہوں، لوگوں کے بادشاہ کی، لوگوں کے معبود کی، وسوسہ ڈالنے والے پیچھے ہٹ جانے والے کے شر سے، جو لوگوں کے سینوں میں وسوسہ ڈالتا ہے، جنوں اور انسانوں میں سے۔ (سادہ اردو ترجمہ)",
+     explain:"شیطان دل میں برے خیال ڈالتا ہے۔ ہم اللہ کی پناہ مانگتے ہیں تو وہ پیچھے ہٹ جاتا ہے۔",
+     source:SRC_QURAN+"; simple Urdu translation."}
+  ],
+  source:"Surah Al-Ikhlas: "+SRC_DAWAT+". Other Surahs: "+SRC_QURAN+"; simple Urdu translations (not labelled Kanzul Iman).",
+  status:"Ikhlas checked against supplied source; others Quran-checked, simple translation",
+  quiz:[{q:"سورت کب ملائی جاتی ہے؟",o:["پہلی دو رکعتوں میں الفاتحہ کے بعد","ہر رکعت میں سلام کے بعد","رکوع میں"],a:0},
+        {q:"سورۃ الاخلاص میں اللہ کو کیا فرمایا گیا؟",o:["ایک اور بے نیاز","مالکِ یوم الدین","رب الفلق"],a:0}]
+}),
+XL("N8","namaz","Namaz 8","Ruku ki Tasbeeh — رکوع کی تسبیح","سُبْحٰنَ رَبِّيَ الْعَظِيمِ · Hanafi method",{
+  goal:"Bow in Ruku‘ and recite the Tasbeeh three or five times.",
+  rule:"Saying <span class='ar'>اَللّٰهُ أَكْبَرُ</span>, bow into <b>Ruku‘</b> and recite the Tasbeeh <b>three or five times</b> (as in the supplied source).",
+  notes:"Demonstrate Ruku‘ posture; children count Tasbeeh on fingers quietly.",
+  urdu:"<b>آسان اردو:</b> رکوع میں جھک کر تین یا پانچ مرتبہ سُبْحٰنَ رَبِّيَ الْعَظِيمِ پڑھتے ہیں۔",
+  phrases:[[["سُبْحٰنَ","پاک ہے"],["رَبِّيَ","میرا پروردگار"],["الْعَظِيمِ","عظمت والا"]]],
+  pron:"سُبْحَانَ رَبِّیَ الْعَظِیْم (تین یا پانچ مرتبہ)",
+  trans:"پاک ہے میرا عظمت والا پروردگار۔",
+  explain:"رکوع میں جھک کر ہم اللہ کی بڑائی بیان کرتے ہیں۔",
+  when:"قراءت کے بعد تکبیر کہہ کر رکوع میں جھکتے ہوئے۔",
+  source:SRC_DAWAT+" (Ruku ki Tasbeeh, three or five times).",
+  status:"Checked against supplied source",
+  quiz:[{q:"رکوع کی تسبیح کتنی مرتبہ پڑھتے ہیں؟",o:["تین یا پانچ مرتبہ","ایک مرتبہ","دس مرتبہ"],a:0}]
+}),
+XL("N9","namaz","Namaz 9","Sami‘Allahu liman Hamidah — تسمیع","رکوع سے اٹھتے ہوئے · Hanafi method",{
+  goal:"Rise from Ruku‘ saying the Tasmee‘ and stand straight (Qaumah).",
+  rule:"Rising from Ruku‘, say <b>Tasmee‘</b> and stand completely straight; this standing is called <b>Qaumah</b>.",
+  notes:"Children practise rising slowly and standing still before Sajdah.",
+  urdu:"<b>آسان اردو:</b> رکوع سے اٹھتے ہوئے سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ کہتے ہیں اور سیدھے کھڑے ہو جاتے ہیں۔",
+  phrases:[[["سَمِعَ","سن لی"],["اللّٰهُ","اللہ نے"],["لِمَنْ","اس کی جس نے"],["حَمِدَهُ","اس کی تعریف کی"]]],
+  pron:"سَمِعَ اللّٰہُ لِمَنْ حَمِدَہٗ",
+  trans:"اللہ نے اس کی سن لی جس نے اس کی تعریف کی۔",
+  explain:"جو اللہ کی تعریف کرتا ہے، اللہ اس کی بات سنتا ہے۔",
+  when:"رکوع سے اٹھتے ہوئے، قومہ میں کھڑے ہوتے وقت۔",
+  source:SRC_DAWAT+" (Tasmee‘).",
+  status:"Checked against supplied source",
+  quiz:[{q:"تسمیع کب کہتے ہیں؟",o:["رکوع سے اٹھتے ہوئے","سجدے میں","بیٹھ کر"],a:0}]
+}),
+XL("N10","namaz","Namaz 10","Rabbana Lakal Hamd — تحمید","اَللّٰهُمَّ رَبَّنَا وَلَكَ الْحَمْدُ · Hanafi method",{
+  goal:"Say the Tahmeed in Qaumah after Tasmee‘.",
+  rule:"In Qaumah, after Tasmee‘, say <b>Tahmeed</b>. The supplied Dawat-e-Islami source gives the wording with <span class='ar'>اَللّٰهُمَّ</span> at the start; that wording is taught here. <b>Variant note:</b> the shorter form <span class='ar'>رَبَّنَا وَلَكَ الْحَمْدُ</span> is also reported — teacher to keep one consistent wording.",
+  notes:"Practise Tasmee‘ + Tahmeed together as one movement.",
+  urdu:"<b>آسان اردو:</b> قومہ میں کھڑے ہو کر اَللّٰهُمَّ رَبَّنَا وَلَكَ الْحَمْدُ کہتے ہیں۔",
+  phrases:[[["اَللّٰهُمَّ","اے اللہ"],["رَبَّنَا","اے ہمارے مالک"],["وَلَكَ","اور تیرے ہی لیے"],["الْحَمْدُ","سب خوبیاں"]]],
+  pron:"اَللّٰہُمَّ رَبَّنَا وَلَکَ الْحَمْد",
+  trans:"اے اللہ! اے ہمارے مالک! سب خوبیاں تیرے ہی لیے ہیں۔",
+  explain:"ساری تعریفیں صرف اللہ کے لیے ہیں۔",
+  when:"رکوع سے اٹھ کر قومہ میں سیدھے کھڑے ہونے کے بعد۔",
+  source:SRC_DAWAT+" (Tahmeed with اَللّٰهُمَّ). Variant flagged in the lesson rule.",
+  status:"Checked against supplied source — variant flagged",
+  quiz:[{q:"تحمید کب کہتے ہیں؟",o:["قومہ میں کھڑے ہو کر","سجدے میں","تشہد میں"],a:0}]
+}),
+XL("N11","namaz","Namaz 11","Sajdah ki Tasbeeh — سجدے کی تسبیح","سُبْحٰنَ رَبِّيَ الْأَعْلٰى · Hanafi method",{
+  goal:"Prostrate and recite the Sajdah Tasbeeh three or five times.",
+  rule:"Saying <span class='ar'>اَللّٰهُ أَكْبَرُ</span>, go into <b>Sajdah</b> — forehead firmly on the ground, toes facing Qiblah — and recite the Tasbeeh <b>three or five times</b>.",
+  notes:"Demonstrate Sajdah posture on a mat; children copy and recite quietly.",
+  urdu:"<b>آسان اردو:</b> سجدے میں پیشانی زمین پر رکھ کر تین یا پانچ مرتبہ سُبْحٰنَ رَبِّيَ الْأَعْلٰى پڑھتے ہیں۔",
+  phrases:[[["سُبْحٰنَ","پاک ہے"],["رَبِّيَ","میرا پروردگار"],["الْأَعْلٰى","سب سے بلند"]]],
+  pron:"سُبْحَانَ رَبِّیَ الْاَعْلٰی (تین یا پانچ مرتبہ)",
+  trans:"پاک ہے میرا پروردگار سب سے بلند۔",
+  explain:"سجدے میں ہم سب سے نیچے ہوتے ہیں اور کہتے ہیں: میرا رب سب سے بلند ہے۔",
+  when:"قومہ کے بعد تکبیر کہہ کر سجدے میں جاتے ہوئے۔",
+  source:SRC_DAWAT+" (Sajdah ki Tasbeeh, three or five times).",
+  status:"Checked against supplied source",
+  quiz:[{q:"”الْأَعْلٰى“ کا معنی کیا ہے؟",o:["سب سے بلند","عظمت والا","بہت مہربان"],a:0}]
+}),
+XL("N12","namaz","Namaz 12","Jalsa ki Dua — جلسہ کی دعا","دونوں سجدوں کے درمیان · Hanafi method",{
+  goal:"Sit calmly between the two Sajdahs (Jalsa) and learn its Dua.",
+  rule:"Sitting between the two Sajdahs is <b>Jalsa</b>; sit calmly for at least the time of saying <span class='ar'>سُبْحٰنَ اللّٰهِ</span> once (supplied source). The Dua taught here is the wording given by Darul Ifta Ahl-e-Sunnat (Dawat-e-Islami), who state reciting it in Jalsa is mustahab for Imam, follower and one praying alone. <b>Variant note:</b> other narrations order the words differently (e.g. وَاهْدِنِي before وَعَافِنِي) — keep the wording taught here.",
+  notes:"Practise: Sajdah, sit up calmly (Jalsa), recite Dua, then second Sajdah. Do not rush the sitting.",
+  urdu:"<b>آسان اردو:</b> دونوں سجدوں کے درمیان بیٹھنے کو جلسہ کہتے ہیں۔ اطمینان سے بیٹھ کر یہ دعا پڑھیں۔",
+  phrases:[
+    [["اَللّٰهُمَّ","اے اللہ"],["اغْفِرْ","بخش دے"],["لِيْ","مجھے"],["وَارْحَمْنِيْ","اور مجھ پر رحم فرما"]],
+    [["وَعَافِنِيْ","اور مجھے عافیت عطا فرما"],["وَاهْدِنِيْ","اور مجھے ہدایت عطا فرما"],["وَارْزُقْنِيْ","اور مجھے رزق عطا فرما"]]
+  ],
+  pron:"اَللّٰہُمَّ اغْفِرْ لِیْ وَارْحَمْنِیْ وَعَافِنِیْ وَاہْدِنِیْ وَارْزُقْنِیْ",
+  trans:"اے اللہ! میری بخشش فرما، مجھ پر رحم فرما، مجھے عافیت عطا فرما، مجھے ہدایت عطا فرما اور مجھے رزق عطا فرما۔",
+  explain:"جلسے میں ہم اللہ سے پانچ چیزیں مانگتے ہیں: بخشش، رحمت، عافیت، ہدایت اور رزق۔",
+  when:"پہلے سجدے کے بعد بیٹھ کر (جلسہ)، دوسرے سجدے سے پہلے۔",
+  source:"Jalsa sitting: "+SRC_DAWAT+". Dua wording/order: Darul Ifta Ahl-e-Sunnat (Dawat-e-Islami) fatwa on the Dua between the two Sajdahs, checked during this build; variant flagged.",
+  status:"Checked — variant flagged for teacher review",
+  quiz:[{q:"جلسہ کسے کہتے ہیں؟",o:["دونوں سجدوں کے درمیان بیٹھنا","رکوع میں جھکنا","کھڑا ہونا"],a:0},
+        {q:"جلسہ کی دعا میں ہم کیا مانگتے ہیں؟",o:["بخشش، رحمت، عافیت، ہدایت اور رزق","صرف رزق","صرف ہدایت"],a:0}]
+}),
+XL("N13","namaz","Namaz 13","Second Sajdah — دوسرا سجدہ","وہی تسبیح دوبارہ · Hanafi method",{
+  goal:"Perform the second Sajdah with the same Tasbeeh, completing one Rak‘ah.",
+  rule:"After Jalsa, saying <span class='ar'>اَللّٰهُ أَكْبَرُ</span>, perform the <b>second Sajdah</b> and recite the same Tasbeeh three or five times. Two Sajdahs are Fard in every Rak‘ah; with this, one Rak‘ah is complete — then stand for the next Rak‘ah or sit for Qa‘dah.",
+  notes:"Run the full Rak‘ah sequence with the class: Qiyam, Ruku‘, Qaumah, Sajdah, Jalsa, second Sajdah.",
+  urdu:"<b>آسان اردو:</b> جلسے کے بعد دوسرا سجدہ کرتے ہیں اور وہی تسبیح پڑھتے ہیں۔ اس سے ایک رکعت پوری ہو جاتی ہے۔",
+  phrases:[[["سُبْحٰنَ","پاک ہے"],["رَبِّيَ","میرا پروردگار"],["الْأَعْلٰى","سب سے بلند"]]],
+  pron:"سُبْحَانَ رَبِّیَ الْاَعْلٰی (تین یا پانچ مرتبہ)",
+  trans:"پاک ہے میرا پروردگار سب سے بلند۔",
+  explain:"دوسرے سجدے میں بھی وہی تسبیح پڑھتے ہیں جو پہلے سجدے میں پڑھی تھی۔",
+  when:"جلسے کے بعد تکبیر کہہ کر۔ اس کے بعد اگلی رکعت کے لیے کھڑے ہوں یا قعدے میں بیٹھیں۔",
+  source:SRC_DAWAT+" (second Sajdah after Jalsa; two Sajdahs Fard in each Rak‘ah).",
+  status:"Checked against supplied source",
+  quiz:[{q:"ہر رکعت میں کتنے سجدے فرض ہیں؟",o:["دو","ایک","تین"],a:0}]
+}),
+XL("N14","namaz","Namaz 14","Attahiyyat (Tashahhud) — التحیات","قعدے میں · Hanafi method",{
+  goal:"Recite Attahiyyat in Qa‘dah, raising the index finger at لَا إِلٰهَ (Hanafi).",
+  rule:"Sitting after two Rak‘ahs is <b>Qa‘dah</b>; recite <b>Tashahhud (Attahiyyat)</b>. At the word <span class='ar'>لَا</span> raise the index finger of the right hand and lower it at <span class='ar'>إِلَّا</span>, then straighten the fingers (Hanafi method, as in the supplied source). If more Rak‘ahs remain, stand after Attahiyyat; in the final Qa‘dah continue with Durood-e-Ibrahimi.",
+  notes:"Teach in four phrases. Demonstrate the finger movement slowly at لَا إِلٰهَ إِلَّا اللّٰهُ.",
+  urdu:"<b>آسان اردو:</b> قعدے میں التحیات پڑھتے ہیں۔ ”لَا“ پر شہادت کی انگلی اٹھاتے اور ”إِلَّا“ پر گرا دیتے ہیں۔",
+  phrases:[
+    [["اَلتَّحِيَّاتُ","تمام قولی عبادتیں"],["لِلّٰهِ","اللہ کے لیے ہیں"],["وَالصَّلَوٰتُ","اور فعلی عبادتیں"],["وَالطَّيِّبَاتُ","اور مالی عبادتیں"]],
+    [["اَلسَّلَامُ","سلام ہو"],["عَلَيْكَ","آپ پر"],["أَيُّهَا","اے"],["النَّبِيُّ","نبی"],["وَرَحْمَةُ","اور رحمت"],["اللّٰهِ","اللہ کی"],["وَبَرَكَاتُهُ","اور اس کی برکتیں"]],
+    [["اَلسَّلَامُ","سلام ہو"],["عَلَيْنَا","ہم پر"],["وَعَلٰى","اور پر"],["عِبَادِ","بندوں"],["اللّٰهِ","اللہ کے"],["الصَّالِحِينَ","نیک"]],
+    [["أَشْهَدُ","میں گواہی دیتا ہوں"],["أَنْ","کہ"],["لَّا","نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"],["وَأَشْهَدُ","اور میں گواہی دیتا ہوں"],["أَنَّ","کہ"],["مُحَمَّدًا","محمد ﷺ"],["عَبْدُهُ","اس کے بندے"],["وَرَسُولُهُ","اور اس کے رسول ہیں"]]
+  ],
+  pron:"اَلتَّحِیَّاتُ لِلّٰہِ وَالصَّلَوٰتُ وَالطَّیِّبَاتُ۔ اَلسَّلَامُ عَلَیْکَ اَیُّہَا النَّبِیُّ وَرَحْمَۃُ اللّٰہِ وَبَرَکَاتُہٗ۔ اَلسَّلَامُ عَلَیْنَا وَعَلٰی عِبَادِ اللّٰہِ الصَّالِحِیْنَ۔ اَشْہَدُ اَنْ لَّا اِلٰہَ اِلَّا اللّٰہُ وَاَشْہَدُ اَنَّ مُحَمَّدًا عَبْدُہٗ وَرَسُوْلُہٗ۔",
+  trans:"تمام قولی، فعلی اور مالی عبادتیں اللہ ہی کے لیے ہیں۔ سلام ہو آپ پر اے نبی! اور اللہ کی رحمتیں اور برکتیں۔ سلام ہو ہم پر اور اللہ کے نیک بندوں پر۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور میں گواہی دیتا ہوں کہ محمد ﷺ اس کے بندے اور رسول ہیں۔",
+  explain:"التحیات میں ہم کہتے ہیں کہ ساری عبادتیں اللہ کے لیے ہیں، نبی ﷺ پر سلام بھیجتے ہیں اور گواہی دیتے ہیں کہ اللہ ایک ہے اور محمد ﷺ اس کے بندے اور رسول ہیں۔",
+  when:"قعدے میں بیٹھ کر؛ آخری قعدے میں اس کے بعد درودِ ابراہیمی پڑھتے ہیں۔",
+  source:SRC_DAWAT+" (Tashahhud with translation; finger movement).",
+  status:"Checked against supplied source",
+  quiz:[{q:"التحیات کب پڑھتے ہیں؟",o:["قعدے میں بیٹھ کر","رکوع میں","کھڑے ہو کر"],a:0},
+        {q:"شہادت کی انگلی کب اٹھاتے ہیں؟",o:["”لَا“ کہتے ہوئے","”اَلسَّلَامُ“ پر","شروع میں"],a:0}]
+}),
+XL("N15","namaz","Namaz 15","Durood-e-Ibrahimi — درودِ ابراہیمی","آخری قعدے میں · Hanafi method",{
+  goal:"Recite Durood-e-Ibrahimi after Attahiyyat in the final Qa‘dah.",
+  rule:"In the final Qa‘dah, after Attahiyyat, recite <b>Durood-e-Ibrahimi</b>, then a Dua-e-Masura, then Salam (Hanafi method).",
+  notes:"Teach the two halves separately; children notice the repeated pattern كَمَا صَلَّيْتَ / كَمَا بَارَكْتَ.",
+  urdu:"<b>آسان اردو:</b> آخری قعدے میں التحیات کے بعد درودِ ابراہیمی پڑھتے ہیں۔",
+  phrases:[
+    [["اَللّٰهُمَّ","اے اللہ"],["صَلِّ","درود بھیج"],["عَلٰى","پر"],["مُحَمَّدٍ","محمد ﷺ"],["وَعَلٰى","اور پر"],["آلِ","آل"],["مُحَمَّدٍ","محمد ﷺ کی"],["كَمَا","جس طرح"],["صَلَّيْتَ","تو نے درود بھیجا"],["عَلٰى","پر"],["إِبْرَاهِيمَ","ابراہیم علیہ السلام"],["وَعَلٰى","اور پر"],["آلِ","آل"],["إِبْرَاهِيمَ","ابراہیم علیہ السلام کی"],["إِنَّكَ","بے شک تو"],["حَمِيدٌ","سراہا ہوا"],["مَجِيدٌ","بزرگ ہے"]],
+    [["اَللّٰهُمَّ","اے اللہ"],["بَارِكْ","برکت نازل کر"],["عَلٰى","پر"],["مُحَمَّدٍ","محمد ﷺ"],["وَعَلٰى","اور پر"],["آلِ","آل"],["مُحَمَّدٍ","محمد ﷺ کی"],["كَمَا","جس طرح"],["بَارَكْتَ","تو نے برکت نازل کی"],["عَلٰى","پر"],["إِبْرَاهِيمَ","ابراہیم علیہ السلام"],["وَعَلٰى","اور پر"],["آلِ","آل"],["إِبْرَاهِيمَ","ابراہیم علیہ السلام کی"],["إِنَّكَ","بے شک تو"],["حَمِيدٌ","سراہا ہوا"],["مَجِيدٌ","بزرگ ہے"]]
+  ],
+  pron:"اَللّٰہُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَّعَلٰی اٰلِ مُحَمَّدٍ کَمَا صَلَّیْتَ عَلٰی اِبْرَاہِیْمَ وَعَلٰی اٰلِ اِبْرَاہِیْمَ اِنَّکَ حَمِیْدٌ مَّجِیْد۔ اَللّٰہُمَّ بَارِکْ عَلٰی مُحَمَّدٍ وَّعَلٰی اٰلِ مُحَمَّدٍ کَمَا بَارَکْتَ عَلٰی اِبْرَاہِیْمَ وَعَلٰی اٰلِ اِبْرَاہِیْمَ اِنَّکَ حَمِیْدٌ مَّجِیْد۔",
+  trans:"اے اللہ! درود بھیج محمد ﷺ پر اور ان کی آل پر، جس طرح تو نے درود بھیجا ابراہیم علیہ السلام پر اور ان کی آل پر، بے شک تو سراہا ہوا بزرگ ہے۔ اے اللہ! برکت نازل کر محمد ﷺ پر اور ان کی آل پر، جس طرح تو نے برکت نازل کی ابراہیم علیہ السلام پر اور ان کی آل پر، بے شک تو سراہا ہوا بزرگ ہے۔",
+  explain:"ہم اللہ سے دعا کرتے ہیں کہ وہ ہمارے نبی ﷺ اور ان کی آل پر درود اور برکتیں نازل فرمائے۔",
+  when:"آخری قعدے میں التحیات کے بعد، دعائے ماثورہ سے پہلے۔",
+  source:SRC_DAWAT+" (Durood-e-Ibrahimi with translation).",
+  status:"Checked against supplied source",
+  quiz:[{q:"درودِ ابراہیمی کب پڑھتے ہیں؟",o:["آخری قعدے میں التحیات کے بعد","پہلی رکعت میں","رکوع میں"],a:0}]
+}),
+XL("N16","namaz","Namaz 16","Dua-e-Masura — دعائے ماثورہ","سلام سے پہلے · Hanafi method",{
+  goal:"Recite a Dua-e-Masura after Durood-e-Ibrahimi, before Salam.",
+  rule:"After Durood-e-Ibrahimi recite a <b>Dua-e-Masura</b> (a Dua transmitted from the Prophet ﷺ / Quran). The Dua taught here is the one headed دعائے ماثورہ in the supplied source. <b>Variant note:</b> the same source's Namaz method also gives <span class='ar'>اَللّٰهُمَّ رَبِّ اجْعَلْنِيْ مُقِيْمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِيْ رَبَّنَا وَتَقَبَّلْ دُعَاءِ، رَبَّنَا اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُؤْمِنِيْنَ يَوْمَ يَقُوْمُ الْحِسَابُ</span> as an example — either may be taught; keep one consistent.",
+  notes:"Children learn the meaning first: goodness in this world and the Hereafter, protection from the Fire.",
+  urdu:"<b>آسان اردو:</b> دعائے ماثورہ میں ہم دنیا اور آخرت کی بھلائی اور دوزخ کے عذاب سے پناہ مانگتے ہیں۔",
+  phrases:[
+    [["اَللّٰهُمَّ","اے اللہ"],["رَبَّنَا","اے ہمارے رب"],["آتِنَا","ہمیں دے"],["فِي","میں"],["الدُّنْيَا","دنیا"],["حَسَنَةً","بھلائی"]],
+    [["وَفِي","اور میں"],["الْآخِرَةِ","آخرت"],["حَسَنَةً","بھلائی"],["وَقِنَا","اور ہمیں بچا"],["عَذَابَ","عذاب سے"],["النَّارِ","دوزخ کے"]]
+  ],
+  pron:"اَللّٰہُمَّ رَبَّنَا اٰتِنَا فِی الدُّنْیَا حَسَنَۃً وَّفِی الْاٰخِرَۃِ حَسَنَۃً وَّقِنَا عَذَابَ النَّار",
+  trans:"اے اللہ! اے ہمارے رب! ہمیں دنیا میں بھلائی دے اور ہمیں آخرت میں بھلائی دے اور ہمیں عذابِ دوزخ سے بچا۔",
+  explain:"ہم اللہ سے دنیا کی بھلائی، آخرت کی بھلائی اور دوزخ کے عذاب سے بچاؤ مانگتے ہیں۔",
+  when:"آخری قعدے میں درودِ ابراہیمی کے بعد، سلام پھیرنے سے پہلے۔",
+  source:SRC_DAWAT+" (headed دعائے ماثورہ; also given in Namaz ka tareeqa). Variant flagged in the lesson rule.",
+  status:"Checked against supplied source — variant flagged",
+  quiz:[{q:"دعائے ماثورہ میں کیا مانگا جاتا ہے؟",o:["دنیا اور آخرت کی بھلائی","صرف دنیا کی بھلائی","صرف رزق"],a:0}]
+}),
+XL("N17","namaz","Namaz 17","Dua-e-Qunoot — دعائے قنوت","وتر کی تیسری رکعت · Hanafi method",{
+  goal:"Recite Dua-e-Qunoot in the third Rak‘ah of Witr, before Ruku‘ (Hanafi).",
+  rule:"<b>"+QUNOOT_CFG.when+"</b> Note: in this learning list Qunoot comes near the end, but in the prayer itself it is recited standing in Witr, before Ruku‘ — not in Qa‘dah.",
+  notes:"Teacher demonstration: model the Witr sequence — third Rak‘ah, Fatihah + Surah, Takbeer with hands raised, fold hands, recite Qunoot phrase by phrase; class repeats each phrase, then whole Dua. Student practice: checklist and quiz on page 2.",
+  urdu:"<b>آسان اردو:</b> "+QUNOOT_CFG.when,
+  phrases:QUNOOT_CFG.phrases,pron:QUNOOT_CFG.pron,trans:QUNOOT_CFG.trans,
+  explain:QUNOOT_CFG.explain,when:QUNOOT_CFG.when,
+  source:QUNOOT_CFG.source,status:QUNOOT_CFG.status,quiz:QUNOOT_CFG.quiz
+}),
+XL("N18","namaz","Namaz 18","Salam — سلام","نماز کا اختتام · Hanafi method",{
+  goal:"End the prayer with Salam to the right, then to the left.",
+  rule:"To finish, turn the face to the <b>right shoulder</b> saying <span class='ar'>اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</span>, then to the <b>left shoulder</b> saying the same (Hanafi method, as in the supplied source). <b>Variant note:</b> adding <span class='ar'>وَبَرَكَاتُهُ</span> is reported in some narrations; it is not in the wording taught here.",
+  notes:"Practise turning right then left slowly; eyes towards the shoulder.",
+  urdu:"<b>آسان اردو:</b> نماز ختم کرنے کے لیے پہلے دائیں کندھے کی طرف، پھر بائیں کندھے کی طرف سلام پھیرتے ہیں۔",
+  phrases:[[["اَلسَّلَامُ","سلامتی ہو"],["عَلَيْكُمْ","تم پر"],["وَرَحْمَةُ","اور رحمت"],["اللّٰهِ","اللہ کی"]]],
+  pron:"اَلسَّلَامُ عَلَیْکُمْ وَرَحْمَۃُ اللّٰہ (پہلے دائیں طرف، پھر بائیں طرف)",
+  trans:"تم پر سلامتی ہو اور اللہ کی رحمت۔",
+  explain:"سلام کے ساتھ ہم نماز ختم کرتے ہیں اور سب کے لیے سلامتی اور اللہ کی رحمت کی دعا کرتے ہیں۔",
+  when:"آخری قعدے میں دعائے ماثورہ کے بعد؛ پہلے دائیں، پھر بائیں کندھے کی طرف منہ کر کے۔",
+  source:SRC_DAWAT+" (Salam to right then left). Variant flagged in the lesson rule.",
+  status:"Checked against supplied source — variant flagged",
+  quiz:[{q:"سلام پہلے کس طرف پھیرتے ہیں؟",o:["دائیں کندھے کی طرف","بائیں کندھے کی طرف","سامنے"],a:0}]
+}),
+
+/* ---------- SECTION 2: SIX KALIMAHS ---------- */
+XL("K1","kalimah","Kalimah 1","Pehla Kalimah Tayyib — پہلا کلمہ طیب","لَا إِلٰهَ إِلَّا اللّٰهُ",{
+  goal:"Memorise the first Kalimah with its Urdu translation and meaning.",
+  rule:"<b>پہلا کلمہ طیب</b> — the pure word: there is no god worthy of worship except Allah, and Muhammad ﷺ is the Messenger of Allah.",
+  notes:"Read word by word, then flowingly; children say the translation in their own words.",
+  urdu:"<b>آسان اردو:</b> پہلے کلمے میں ہم اقرار کرتے ہیں کہ اللہ کے سوا کوئی عبادت کے لائق نہیں اور محمد ﷺ اللہ کے رسول ہیں۔",
+  phrases:[
+    [["لَا","نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"]],
+    [["مُحَمَّدٌ","محمد ﷺ"],["رَسُولُ","رسول ہیں"],["اللّٰهِ","اللہ کے"]]
+  ],
+  pron:"لَا اِلٰہَ اِلَّا اللّٰہُ مُحَمَّدٌ رَّسُوْلُ اللّٰہ",
+  trans:"اللہ کے سوا کوئی عبادت کے لائق نہیں، محمد ﷺ اللہ کے رسول ہیں۔",
+  explain:"عبادت صرف اللہ کی ہوگی، اور محمد ﷺ اللہ کے بھیجے ہوئے رسول ہیں جن کی بات ماننا ہم پر لازم ہے۔",
+  when:"یاد کرنے اور ایمان کے اقرار کے لیے؛ ہر مسلمان بچے کو یہ کلمہ معنی کے ساتھ یاد ہونا چاہیے۔",
+  source:REVIEW+" (the supplied page contains Kalimahs 4–6 only).",
+  status:"Cross-checked — teacher review",
+  quiz:[{q:"پہلے کلمے کا نام کیا ہے؟",o:["کلمہ طیب","کلمہ شہادت","کلمہ تمجید"],a:0},
+        {q:"”مُحَمَّدٌ رَسُولُ اللّٰهِ“ کا معنی؟",o:["محمد ﷺ اللہ کے رسول ہیں","اللہ سب سے بڑا ہے","اللہ پاک ہے"],a:0}]
+}),
+XL("K2","kalimah","Kalimah 2","Doosra Kalimah Shahadat — دوسرا کلمہ شہادت","أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ",{
+  goal:"Memorise the second Kalimah, the testimony of faith, with translation.",
+  rule:"<b>دوسرا کلمہ شہادت</b> — I bear witness that there is no god worthy of worship except Allah, He is One, He has no partner, and I bear witness that Muhammad ﷺ is His servant and Messenger. <b>Variant note:</b> the wording taught in Pakistan includes <span class='ar'>وَحْدَهُ لَا شَرِيكَ لَهُ</span>; the Tashahhud wording in Attahiyyat does not — do not mix the two places.",
+  notes:"Compare with the last phrase of Attahiyyat (Namaz 14) so children see the same testimony.",
+  urdu:"<b>آسان اردو:</b> دوسرے کلمے میں ہم گواہی دیتے ہیں کہ اللہ ایک ہے، اس کا کوئی شریک نہیں، اور محمد ﷺ اس کے بندے اور رسول ہیں۔",
+  phrases:[
+    [["أَشْهَدُ","میں گواہی دیتا ہوں"],["أَنْ","کہ"],["لَّا","نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"],["وَحْدَهُ","وہ اکیلا ہے"],["لَا","نہیں"],["شَرِيكَ","کوئی شریک"],["لَهُ","اس کا"]],
+    [["وَأَشْهَدُ","اور میں گواہی دیتا ہوں"],["أَنَّ","کہ"],["مُحَمَّدًا","محمد ﷺ"],["عَبْدُهُ","اس کے بندے"],["وَرَسُولُهُ","اور اس کے رسول ہیں"]]
+  ],
+  pron:"اَشْہَدُ اَنْ لَّا اِلٰہَ اِلَّا اللّٰہُ وَحْدَہٗ لَا شَرِیْکَ لَہٗ وَاَشْہَدُ اَنَّ مُحَمَّدًا عَبْدُہٗ وَرَسُوْلُہٗ",
+  trans:"میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی عبادت کے لائق نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور میں گواہی دیتا ہوں کہ محمد ﷺ اس کے بندے اور رسول ہیں۔",
+  explain:"ہم گواہی دیتے ہیں کہ اللہ ایک ہے اور محمد ﷺ اللہ کے بندے اور رسول ہیں۔",
+  when:"ایمان کی گواہی کے طور پر یاد کیا جاتا ہے؛ یہی گواہی التحیات میں بھی پڑھی جاتی ہے۔",
+  source:REVIEW+" (the supplied page contains Kalimahs 4–6 only). Variant flagged in the lesson rule.",
+  status:"Cross-checked — teacher review, variant flagged",
+  quiz:[{q:"دوسرے کلمے کا نام کیا ہے؟",o:["کلمہ شہادت","کلمہ طیب","کلمہ توحید"],a:0},
+        {q:"”وَحْدَهُ لَا شَرِيكَ لَهُ“ کا معنی؟",o:["وہ اکیلا ہے، اس کا کوئی شریک نہیں","وہ سب سے بڑا ہے","وہ بہت مہربان ہے"],a:0}]
+}),
+XL("K3","kalimah","Kalimah 3","Teesra Kalimah Tamjeed — تیسرا کلمہ تمجید","سُبْحٰنَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ",{
+  goal:"Memorise the third Kalimah, glorifying Allah, with translation.",
+  rule:"<b>تیسرا کلمہ تمجید</b> — Glory be to Allah, all praise is for Allah, there is no god except Allah, Allah is the Greatest, and there is no power to avoid sin or do good except with Allah, the Most High, the Most Great.",
+  notes:"Teach in five short phrases; children count them on fingers.",
+  urdu:"<b>آسان اردو:</b> تیسرے کلمے میں ہم اللہ کی پاکی، تعریف اور بڑائی بیان کرتے ہیں اور مانتے ہیں کہ نیکی کی طاقت اللہ ہی سے ملتی ہے۔",
+  phrases:[
+    [["سُبْحٰنَ","پاک ہے"],["اللّٰهِ","اللہ"],["وَالْحَمْدُ","اور سب تعریفیں"],["لِلّٰهِ","اللہ کے لیے ہیں"]],
+    [["وَلَا","اور نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"],["وَاللّٰهُ","اور اللہ"],["أَكْبَرُ","سب سے بڑا ہے"]],
+    [["وَلَا","اور نہیں"],["حَوْلَ","گناہ سے بچنے کی طاقت"],["وَلَا","اور نہیں"],["قُوَّةَ","نیکی کی قوت"],["إِلَّا","مگر"],["بِاللّٰهِ","اللہ کی مدد سے"],["الْعَلِيِّ","جو بلند ہے"],["الْعَظِيمِ","عظمت والا ہے"]]
+  ],
+  pron:"سُبْحَانَ اللّٰہِ وَالْحَمْدُ لِلّٰہِ وَلَا اِلٰہَ اِلَّا اللّٰہُ وَاللّٰہُ اَکْبَرُ وَلَا حَوْلَ وَلَا قُوَّۃَ اِلَّا بِاللّٰہِ الْعَلِیِّ الْعَظِیْم",
+  trans:"اللہ پاک ہے اور سب تعریفیں اللہ ہی کے لیے ہیں، اور اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے، اور گناہ سے بچنے کی طاقت اور نیکی کرنے کی قوت نہیں مگر اللہ کی مدد سے، جو بلند و برتر عظمت والا ہے۔",
+  explain:"ہم اللہ کی پاکی اور بڑائی بیان کرتے ہیں اور مانتے ہیں کہ برائی سے بچنا اور نیکی کرنا اللہ کی مدد سے ہی ممکن ہے۔",
+  when:"ذکر کے طور پر پڑھا جاتا ہے؛ بچوں کو معنی کے ساتھ یاد کرایا جاتا ہے۔",
+  source:REVIEW+" (the supplied page contains Kalimahs 4–6 only).",
+  status:"Cross-checked — teacher review",
+  quiz:[{q:"تیسرے کلمے کا نام کیا ہے؟",o:["کلمہ تمجید","کلمہ استغفار","کلمہ ردِّ کفر"],a:0},
+        {q:"”وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ“ کا معنی؟",o:["گناہ سے بچنے اور نیکی کی طاقت اللہ کی مدد سے ہے","اللہ پاک ہے","اللہ سب سے بڑا ہے"],a:0}]
+}),
+XL("K4","kalimah","Kalimah 4","Chautha Kalimah Tauheed — چوتھا کلمہ توحید","لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ",{
+  goal:"Memorise the fourth Kalimah, declaring Allah's oneness, with translation.",
+  rule:"<b>چوتھا کلمہ توحید</b> — as printed in the supplied Dawat-e-Islami source, including <span class='ar'>أَبَدًا أَبَدًا</span>.",
+  notes:"Teach phrase by phrase; emphasise يُحْيِي وَيُمِيتُ — He gives life and death.",
+  urdu:"<b>آسان اردو:</b> چوتھے کلمے میں ہم مانتے ہیں کہ بادشاہی اور تعریف اللہ ہی کی ہے، وہ ہمیشہ زندہ ہے اور ہر چیز پر قادر ہے۔",
+  phrases:[
+    [["لَا","نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"],["وَحْدَهُ","وہ اکیلا ہے"],["لَا","نہیں"],["شَرِيكَ","کوئی شریک"],["لَهُ","اس کا"]],
+    [["لَهُ","اسی کے لیے ہے"],["الْمُلْكُ","بادشاہی"],["وَلَهُ","اور اسی کے لیے"],["الْحَمْدُ","حمد ہے"],["يُحْيِي","وہی زندہ کرتا ہے"],["وَيُمِيتُ","اور مارتا ہے"],["وَهُوَ","اور وہ"],["حَيٌّ","زندہ ہے"],["لَّا","نہیں"],["يَمُوتُ","اسے موت آئے گی"],["أَبَدًا","ہرگز"],["أَبَدًا","کبھی بھی"]],
+    [["ذُو","والا ہے"],["الْجَلَالِ","جلال"],["وَالْإِكْرَامِ","اور بزرگی"],["بِيَدِهِ","اسی کے ہاتھ میں ہے"],["الْخَيْرُ","بھلائی"],["وَهُوَ","اور وہ"],["عَلٰى","پر"],["كُلِّ","ہر"],["شَيْءٍ","چیز"],["قَدِيرٌ","قادر ہے"]]
+  ],
+  pron:"لَا اِلٰہَ اِلَّا اللّٰہُ وَحْدَہٗ لَا شَرِیْکَ لَہٗ، لَہُ الْمُلْکُ وَلَہُ الْحَمْدُ، یُحْیِیْ وَیُمِیْتُ وَہُوَ حَیٌّ لَّا یَمُوْتُ اَبَدًا اَبَدًا، ذُوالْجَلَالِ وَالْاِکْرَامِ، بِیَدِہِ الْخَیْرُ، وَہُوَ عَلٰی کُلِّ شَیْءٍ قَدِیْر",
+  trans:"اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کے لیے بادشاہی ہے اور اسی کے لیے حمد ہے، وہی زندہ کرتا اور مارتا ہے اور وہ زندہ ہے، اس کو ہرگز کبھی موت نہیں آئے گی، بڑے جلال اور بزرگی والا ہے، اسی کے ہاتھ میں بھلائی ہے اور وہ ہر چیز پر قادر ہے۔",
+  explain:"اللہ ایک ہے، بادشاہی اسی کی ہے، وہ ہمیشہ زندہ رہے گا اور ہر چیز پر قدرت رکھتا ہے۔",
+  when:"توحید کے اقرار اور ذکر کے طور پر یاد کیا جاتا ہے۔",
+  source:SRC_DAWAT+" (Chautha Kalimah Tauheed with translation).",
+  status:"Checked against supplied source",
+  quiz:[{q:"چوتھے کلمے کا نام کیا ہے؟",o:["کلمہ توحید","کلمہ طیب","کلمہ شہادت"],a:0},
+        {q:"”لَهُ الْمُلْكُ“ کا معنی؟",o:["اسی کے لیے بادشاہی ہے","اسی کے لیے حمد ہے","وہ زندہ کرتا ہے"],a:0}]
+}),
+XL("K5","kalimah","Kalimah 5","Paanchwa Kalimah Istighfar — پانچواں کلمہ استغفار","أَسْتَغْفِرُ اللّٰهَ رَبِّيْ",{
+  goal:"Memorise the fifth Kalimah, seeking forgiveness, with translation.",
+  rule:"<b>پانچواں کلمہ استغفار</b> — as printed in the supplied Dawat-e-Islami source.",
+  notes:"Long Kalimah: teach one phrase per sitting, then join. Children say which sins they ask forgiveness for: known and unknown.",
+  urdu:"<b>آسان اردو:</b> پانچویں کلمے میں ہم ہر گناہ سے اللہ سے معافی مانگتے اور توبہ کرتے ہیں۔",
+  phrases:[
+    [["أَسْتَغْفِرُ","میں معافی مانگتا ہوں"],["اللّٰهَ","اللہ سے"],["رَبِّيْ","جو میرا پروردگار ہے"],["مِنْ","سے"],["كُلِّ","ہر"],["ذَنْبٍ","گناہ"],["أَذْنَبْتُهُ","جو میں نے کیا"],["عَمَدًا","جان بوجھ کر"],["أَوْ","یا"],["خَطَأً","بھول کر"],["سِرًّا","چھپ کر"],["أَوْ","یا"],["عَلَانِيَةً","ظاہر ہو کر"]],
+    [["وَأَتُوبُ","اور میں توبہ کرتا ہوں"],["إِلَيْهِ","اس کی بارگاہ میں"],["مِنَ","سے"],["الذَّنْبِ","گناہ"],["الَّذِيْ","جو"],["أَعْلَمُ","میں جانتا ہوں"],["وَمِنَ","اور سے"],["الذَّنْبِ","گناہ"],["الَّذِيْ","جو"],["لَا","نہیں"],["أَعْلَمُ","میں جانتا"]],
+    [["إِنَّكَ","بے شک تو"],["أَنْتَ","تو ہی"],["عَلَّامُ","جاننے والا ہے"],["الْغُيُوبِ","غیبوں کا"],["وَسَتَّارُ","اور چھپانے والا"],["الْعُيُوبِ","عیبوں کا"],["وَغَفَّارُ","اور بخشنے والا"],["الذُّنُوبِ","گناہوں کا"]],
+    [["وَلَا","اور نہیں"],["حَوْلَ","گناہ سے بچنے کی طاقت"],["وَلَا","اور نہیں"],["قُوَّةَ","نیکی کی قوت"],["إِلَّا","مگر"],["بِاللّٰهِ","اللہ کی مدد سے"],["الْعَلِيِّ","جو بلند ہے"],["الْعَظِيمِ","عظمت والا ہے"]]
+  ],
+  pron:"اَسْتَغْفِرُ اللّٰہَ رَبِّیْ مِنْ کُلِّ ذَنْبٍ اَذْنَبْتُہٗ عَمَدًا اَوْ خَطَاً سِرًّا اَوْ عَلَانِیَۃً وَّاَتُوْبُ اِلَیْہِ مِنَ الذَّنْبِ الَّذِیْ اَعْلَمُ وَمِنَ الذَّنْبِ الَّذِیْ لَا اَعْلَمُ، اِنَّکَ اَنْتَ عَلَّامُ الْغُیُوْبِ وَسَتَّارُ الْعُیُوْبِ وَغَفَّارُ الذُّنُوْبِ، وَلَا حَوْلَ وَلَا قُوَّۃَ اِلَّا بِاللّٰہِ الْعَلِیِّ الْعَظِیْم",
+  trans:"میں اللہ سے معافی مانگتا ہوں جو میرا پروردگار ہے، ہر گناہ سے جو میں نے جان بوجھ کر کیا یا بھول کر، چھپ کر کیا یا ظاہر ہو کر، اور میں اس کی بارگاہ میں توبہ کرتا ہوں اس گناہ سے جس کو میں جانتا ہوں اور اس گناہ سے جس کو میں نہیں جانتا۔ اے اللہ! بے شک تو غیبوں کا جاننے والا اور عیبوں کا چھپانے والا اور گناہوں کا بخشنے والا ہے، اور گناہ سے بچنے کی طاقت اور نیکی کرنے کی قوت نہیں مگر اللہ کی مدد سے جو بہت بلند عظمت والا ہے۔",
+  explain:"ہم اپنے ہر گناہ — جانے اور انجانے — سے اللہ سے معافی مانگتے اور توبہ کرتے ہیں۔",
+  when:"استغفار اور توبہ کے طور پر پڑھا جاتا ہے۔",
+  source:SRC_DAWAT+" (Paanchwa Kalimah Istighfar with translation).",
+  status:"Checked against supplied source",
+  quiz:[{q:"پانچویں کلمے کا نام کیا ہے؟",o:["کلمہ استغفار","کلمہ تمجید","کلمہ توحید"],a:0},
+        {q:"”أَسْتَغْفِرُ اللّٰهَ“ کا معنی؟",o:["میں اللہ سے معافی مانگتا ہوں","اللہ پاک ہے","میں گواہی دیتا ہوں"],a:0}]
+}),
+XL("K6","kalimah","Kalimah 6","Chhata Kalimah Radd-e-Kufr — چھٹا کلمہ ردِّ کفر","اَللّٰهُمَّ إِنِّيْ أَعُوذُ بِكَ",{
+  goal:"Memorise the sixth Kalimah, rejecting disbelief, with translation.",
+  rule:"<b>چھٹا کلمہ ردِّ کفر</b> — as printed in the supplied Dawat-e-Islami source.",
+  notes:"Longest Kalimah: teach phrase by phrase over several sittings; use the checklist to track memorisation.",
+  urdu:"<b>آسان اردو:</b> چھٹے کلمے میں ہم شرک اور تمام گناہوں سے بیزاری اور اسلام کا اقرار کرتے ہیں۔",
+  phrases:[
+    [["اَللّٰهُمَّ","اے اللہ"],["إِنِّيْ","بے شک میں"],["أَعُوذُ","پناہ مانگتا ہوں"],["بِكَ","تیری"],["مِنْ","سے"],["أَنْ","کہ"],["أُشْرِكَ","میں شریک بناؤں"],["بِكَ","تیرا"],["شَيْئًا","کسی شے کو"],["وَأَنَا","اور میں"],["أَعْلَمُ","جانتا ہوں"],["بِهِ","اسے"]],
+    [["وَأَسْتَغْفِرُكَ","اور بخشش مانگتا ہوں تجھ سے"],["لِمَا","اس کی جو"],["لَا","نہیں"],["أَعْلَمُ","میں جانتا"],["بِهِ","اسے"],["تُبْتُ","میں نے توبہ کی"],["عَنْهُ","اس سے"],["وَتَبَرَّأْتُ","اور میں بیزار ہوا"],["مِنَ","سے"],["الْكُفْرِ","کفر"],["وَالشِّرْكِ","اور شرک"],["وَالْكِذْبِ","اور جھوٹ"],["وَالْغِيْبَةِ","اور غیبت"],["وَالْبِدْعَةِ","اور بدعت"],["وَالنَّمِيْمَةِ","اور چغلی"],["وَالْفَوَاحِشِ","اور بے حیائیوں"],["وَالْبُهْتَانِ","اور بہتان"],["وَالْمَعَاصِيْ","اور گناہوں"],["كُلِّهَا","تمام سے"]],
+    [["وَأَسْلَمْتُ","اور میں اسلام لایا"],["وَأَقُولُ","اور میں کہتا ہوں"],["لَا","نہیں"],["إِلٰهَ","کوئی معبود"],["إِلَّا","سوا"],["اللّٰهُ","اللہ کے"],["مُحَمَّدٌ","محمد ﷺ"],["رَسُولُ","رسول ہیں"],["اللّٰهِ","اللہ کے"]]
+  ],
+  pron:"اَللّٰہُمَّ اِنِّیْ اَعُوْذُ بِکَ مِنْ اَنْ اُشْرِکَ بِکَ شَیْئًا وَّاَنَا اَعْلَمُ بِہٖ وَاَسْتَغْفِرُکَ لِمَا لَا اَعْلَمُ بِہٖ، تُبْتُ عَنْہُ وَتَبَرَّاْتُ مِنَ الْکُفْرِ وَالشِّرْکِ وَالْکِذْبِ وَالْغِیْبَۃِ وَالْبِدْعَۃِ وَالنَّمِیْمَۃِ وَالْفَوَاحِشِ وَالْبُہْتَانِ وَالْمَعَاصِیْ کُلِّہَا، وَاَسْلَمْتُ وَاَقُوْلُ لَا اِلٰہَ اِلَّا اللّٰہُ مُحَمَّدٌ رَّسُوْلُ اللّٰہ",
+  trans:"اے اللہ! میں تیری پناہ مانگتا ہوں اس بات سے کہ میں کسی شے کو تیرا شریک بناؤں جان بوجھ کر، اور بخشش مانگتا ہوں تجھ سے ہر اس شرک کی جس کو میں نہیں جانتا، اور میں نے اس سے توبہ کی اور میں بیزار ہوا کفر سے اور شرک سے اور جھوٹ سے اور غیبت سے اور بدعت سے اور چغلی سے اور بے حیائیوں سے اور بہتان سے اور تمام گناہوں سے، اور میں اسلام لایا اور میں کہتا ہوں: اللہ کے سوا کوئی عبادت کے لائق نہیں، محمد ﷺ اللہ کے رسول ہیں۔",
+  explain:"ہم شرک اور ہر برے کام سے اللہ کی پناہ مانگتے، ان سے بیزاری کا اعلان کرتے اور اسلام کا اقرار کرتے ہیں۔",
+  when:"کفر و شرک سے بیزاری اور ایمان کی تجدید کے طور پر یاد کیا جاتا ہے۔",
+  source:SRC_DAWAT+" (Chhata Kalimah Radd-e-Kufr with translation).",
+  status:"Checked against supplied source",
+  quiz:[{q:"چھٹے کلمے کا نام کیا ہے؟",o:["کلمہ ردِّ کفر","کلمہ طیب","کلمہ استغفار"],a:0},
+        {q:"”وَتَبَرَّأْتُ“ کا معنی؟",o:["اور میں بیزار ہوا","اور میں اسلام لایا","اور میں کہتا ہوں"],a:0}]
+}),
+
+/* ---------- SECTION 3: QURANIC LEARNING ---------- */
+XL("Q1","quranic","Quranic 1","Ayat-ul-Kursi — آیت الکرسی","Surah Al-Baqarah, Ayah 255",{
+  goal:"Memorise Ayat-ul-Kursi (2:255) with correct Harakat, Urdu translation and meaning.",
+  rule:"<b>Ayat-ul-Kursi</b> is Ayah 255 of Surah Al-Baqarah. Quranic text below is in Indo-Pak script with its pause symbols (ۚ ؕ), cross-checked against a standard Quran text; translation is Kanzul Iman. Tap any word in the large text to highlight it during teaching.",
+  notes:"Teach in the eight phrases below; one phrase per sitting for young children. Use highlighter on each phrase as the class repeats.",
+  urdu:"<b>آسان اردو:</b> آیت الکرسی سورۃ البقرہ کی آیت ۲۵۵ ہے۔ اس میں اللہ کی عظمت، زندگی، علم اور قدرت بیان ہوئی ہے۔",
+  phrases:[
+    [["اَللّٰهُ","اللہ"],["لَاۤ","نہیں"],["اِلٰهَ","کوئی معبود"],["اِلَّا","سوا"],["هُوَ","اس کے"],["اَلْحَيُّ","وہ آپ زندہ"],["الْقَيُّوْمُۚ","اوروں کا قائم رکھنے والا"]],
+    [["لَا","نہ"],["تَأْخُذُهُ","اسے آئے"],["سِنَةٌ","اونگھ"],["وَّلَا","اور نہ"],["نَوْمٌؕ","نیند"]],
+    [["لَهٗ","اسی کا ہے"],["مَا","جو کچھ"],["فِي","میں"],["السَّمٰوٰتِ","آسمانوں"],["وَمَا","اور جو کچھ"],["فِي","میں"],["الْاَرْضِؕ","زمین"]],
+    [["مَنْ","وہ کون ہے"],["ذَا","جو"],["الَّذِيْ","جو"],["يَشْفَعُ","سفارش کرے"],["عِنْدَهٗ","اس کے یہاں"],["اِلَّا","بغیر"],["بِاِذْنِهٖؕ","اس کے حکم کے"]],
+    [["يَعْلَمُ","وہ جانتا ہے"],["مَا","جو کچھ"],["بَيْنَ","آگے"],["اَيْدِيْهِمْ","ان کے"],["وَمَا","اور جو کچھ"],["خَلْفَهُمْۚ","ان کے پیچھے"]],
+    [["وَلَا","اور نہ"],["يُحِيْطُوْنَ","وہ پاتے ہیں"],["بِشَيْءٍ","کسی چیز کو"],["مِّنْ","سے"],["عِلْمِهٖ","اس کے علم"],["اِلَّا","مگر"],["بِمَا","جتنا"],["شَآءَۚ","وہ چاہے"]],
+    [["وَسِعَ","سمائے ہوئے ہیں"],["كُرْسِيُّهُ","اس کی کرسی میں"],["السَّمٰوٰتِ","آسمان"],["وَالْاَرْضَۚ","اور زمین"],["وَلَا","اور نہ"],["يَؤُوْدُهُ","اسے بھاری ہے"],["حِفْظُهُمَاۚ","ان کی نگہبانی"]],
+    [["وَهُوَ","اور وہی ہے"],["الْعَلِيُّ","بلند"],["الْعَظِيْمُ","بڑائی والا"]]
+  ],
+  pron:"اَللّٰہُ لَا اِلٰہَ اِلَّا ہُوَ، اَلْحَیُّ الْقَیُّوْمُ، لَا تَاْخُذُہٗ سِنَۃٌ وَّلَا نَوْمٌ، لَہٗ مَا فِی السَّمٰوٰتِ وَمَا فِی الْاَرْضِ، مَنْ ذَا الَّذِیْ یَشْفَعُ عِنْدَہٗ اِلَّا بِاِذْنِہٖ، یَعْلَمُ مَا بَیْنَ اَیْدِیْہِمْ وَمَا خَلْفَہُمْ، وَلَا یُحِیْطُوْنَ بِشَیْءٍ مِّنْ عِلْمِہٖ اِلَّا بِمَا شَآءَ، وَسِعَ کُرْسِیُّہُ السَّمٰوٰتِ وَالْاَرْضَ، وَلَا یَؤُوْدُہٗ حِفْظُہُمَا، وَہُوَ الْعَلِیُّ الْعَظِیْم",
+  trans:"ترجمۂ کنز الایمان: اللہ ہے جس کے سوا کوئی معبود نہیں، وہ آپ زندہ اور اوروں کا قائم رکھنے والا، اسے نہ اونگھ آئے نہ نیند، اسی کا ہے جو کچھ آسمانوں میں ہے اور جو کچھ زمین میں، وہ کون ہے جو اس کے یہاں سفارش کرے بغیر اس کے حکم کے، جانتا ہے جو کچھ ان کے آگے ہے اور جو کچھ ان کے پیچھے، اور وہ نہیں پاتے اس کے علم میں سے مگر جتنا وہ چاہے، اس کی کرسی میں سمائے ہوئے آسمان اور زمین، اور اسے بھاری نہیں ان کی نگہبانی، اور وہی ہے بلند بڑائی والا۔",
+  explain:"اللہ ہمیشہ زندہ ہے، اسے نیند نہیں آتی، آسمان و زمین اسی کے ہیں، وہ سب کچھ جانتا ہے اور سب کی حفاظت کرتا ہے۔",
+  when:"یاد کرنے کے لیے؛ نماز کے بعد اور سوتے وقت پڑھنا مسنون عمل ہے — استاد بچوں کو موقع کے مطابق بتائیں۔",
+  source:SRC_QURAN+" (Surah Al-Baqarah 2:255, Indo-Pak script with pause symbols); Kanzul Iman translation cross-checked during this build.",
+  status:"Quran-checked — teacher to verify against printed Mushaf",
+  quiz:[{q:"آیت الکرسی کس سورت کی آیت ہے؟",o:["سورۃ البقرہ، آیت ۲۵۵","سورۃ الفاتحہ، آیت ۱","سورۃ الاخلاص، آیت ۱"],a:0},
+        {q:"”اَلْحَيُّ الْقَيُّوْمُ“ کا معنی؟",o:["وہ آپ زندہ اور اوروں کا قائم رکھنے والا","بہت مہربان رحمت والا","روزِ جزا کا مالک"],a:0},
+        {q:"اللہ کو کیا نہیں آتا؟",o:["اونگھ اور نیند","رحمت","علم"],a:0}]
+}),
+XL("Q2","quranic","Quranic 2","Dua-e-Qunoot — دعائے قنوت (Quick Revision)","وہی متن جو نماز کے سبق ۱۷ میں ہے",{
+  goal:"Quick revision of Dua-e-Qunoot — the same text as Namaz Lesson 17, kept here for fast practice.",
+  rule:"This is a <b>quick-revision entry only</b>. The main complete lesson is <b>Namaz 17: Dua-e-Qunoot</b> in the Namaz ke Sabaq section. The Arabic text here is identical — one shared text, no duplicate version. <b>"+QUNOOT_CFG.when+"</b>",
+  notes:"Use for daily revision once Namaz 17 is learned; return to Namaz 17 for full teaching.",
+  urdu:"<b>آسان اردو:</b> یہ دعائے قنوت کی جلدی دہرائی ہے۔ مکمل سبق نماز کے اسباق میں سبق ۱۷ ہے۔",
+  phrases:QUNOOT_CFG.phrases,pron:QUNOOT_CFG.pron,trans:QUNOOT_CFG.trans,
+  explain:QUNOOT_CFG.explain,when:QUNOOT_CFG.when,
+  source:QUNOOT_CFG.source,status:QUNOOT_CFG.status,quiz:QUNOOT_CFG.quiz
+})
+];
+const EXTRA_SECTIONS=[
+ {id:"namaz",title:"Namaz ke Sabaq",urdu:"نماز کے اسباق",desc:"18 lessons — Niyyat to Salam, Hanafi method, with Dua-e-Qunoot for Witr."},
+ {id:"kalimah",title:"Six Kalimahs",urdu:"چھ کلمے",desc:"All six Kalimahs with Arabic, Urdu pronunciation, translation, checklist and quiz."},
+ {id:"quranic",title:"Quranic Learning",urdu:"قرآنی اسباق",desc:"Ayat-ul-Kursi (2:255) and a Dua-e-Qunoot quick-revision entry."}
+];
+
+const ALL=[INTRO].concat(LESSONS,EXTRA);
 /* Simple Urdu explanation for each lesson (same rule as above, in easy words) */
 const URDU={
 0:"<b>آسان اردو:</b> ہر حرف کے نکلنے کی جگہ کو مخرج کہتے ہیں۔ حرف صحیح جگہ سے ادا ہو تو معنی درست رہتا ہے، اس لیے پہلے استاد کو دیکھ کر اور سن کر نقل کریں۔",
@@ -1104,12 +1692,19 @@ syncFullscreenBtn();
 /* ---------- Teacher rendering ---------- */
 function renderSidebar(){
   const list=$("lessonList");list.innerHTML="";
+  let lastSection="";
   ALL.forEach(function(les,i){
+    if(isExtra(les)&&les.section!==lastSection){
+      lastSection=les.section;
+      const sec=EXTRA_SECTIONS.find(function(x){return x.id===les.section;});
+      const h=document.createElement("h3");h.className="side-head";
+      h.textContent=sec.title+" — "+sec.urdu;list.appendChild(h);
+    }
     const b=document.createElement("button");b.type="button";
     b.className="lesson-btn"+(i===S.lessonIdx?" active":"");
-    b.innerHTML='<span class="num">'+(les.n===0?"✦":les.n)+'</span><span><span class="t">'+esc(les.title)+
+    b.innerHTML='<span class="num">'+(les.n===0?"✦":isExtra(les)?les.label.split(" ").pop():les.n)+'</span><span><span class="t">'+esc(les.title)+
       '</span><br><span class="s">'+esc(les.sub)+"</span></span>"+
-      (S.completed.has(les.n)&&les.n>0?'<span class="done" aria-label="completed">✓</span>':"");
+      (S.completed.has(les.n)&&les.n!==0?'<span class="done" aria-label="completed">✓</span>':"");
     b.addEventListener("click",function(){openLesson(i,0);});
     list.appendChild(b);
   });
@@ -1117,7 +1712,8 @@ function renderSidebar(){
 function openLesson(idx,pageIdx){
   S.lessonIdx=idx;S.pageIdx=pageIdx||0;
   const les=curLesson();
-  if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;S.student.lessonIdx=idx;}
+  if(isExtra(les)){S.opened.add(les.code);S.student.lessonIdx=idx;}
+  else if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;S.student.lessonIdx=idx;}
   S.selected=null;
   renderTeacher();setTimeout(sizeCanvas,40);
 }
@@ -1125,21 +1721,23 @@ function renderTeacher(){
   bindAnnotations();
   renderSidebar();
   const les=curLesson(),pg=curPage();
-  $("topLessonChip").textContent=les.n===0?"Introduction":"Lesson "+les.n+" of 22";
-  $("boardTitle").textContent=(les.n===0?"":("Lesson "+les.n+": "))+les.title+" — "+pg.h;
+  $("topLessonChip").textContent=les.n===0?"Introduction":isExtra(les)?les.label+" · "+EXTRA_SECTIONS.find(function(x){return x.id===les.section;}).title:"Lesson "+les.n+" of 22";
+  $("boardTitle").textContent=(les.n===0?"":isExtra(les)?(les.label+": "):("Lesson "+les.n+": "))+les.title+" — "+pg.h;
   $("boardGoal").textContent=les.goal+" "+pg.inst;
   $("bookPageChip").textContent=les.book+" · Page "+(S.pageIdx+1)+" of "+les.pages.length;
   $("boardRule").innerHTML=les.rule;
-  $("boardUrdu").innerHTML=URDU[les.n]||"";
-  $("prevLesson").disabled=S.lessonIdx<=0;
-  $("nextLesson").disabled=S.lessonIdx>=ALL.length-1;
+  $("boardUrdu").innerHTML=URDU[les.n]||les.urdu||"";
+  const bounds=groupBounds(S.lessonIdx);
+  $("prevLesson").disabled=S.lessonIdx<=bounds[0];
+  $("nextLesson").disabled=S.lessonIdx>=bounds[1];
+  $("lessonQA").textContent=isExtra(les)?"⭐ Quiz & checklist for this lesson":"⭐ Revision questions for this lesson";
   $("boardNotes").textContent=les.notes;
-  const done=les.n>0&&S.completed.has(les.n);
+  const done=les.n!==0&&S.completed.has(les.n);
   $("completeBtn").textContent=done?"✓ Lesson complete":"✓ Mark lesson complete";
   $("completeBtn").setAttribute("aria-pressed",String(done));
   $("completeBtn").disabled=les.n===0;
   $("pageInd").textContent="Page "+(S.pageIdx+1)+" of "+les.pages.length+
-    (les.n>0?" · Lesson "+les.n:" · Introduction");
+    (les.n===0?" · Introduction":isExtra(les)?" · "+les.label:" · Lesson "+les.n);
   const content=$("boardContent");content.innerHTML="";
   const imgKey=les.n+"-"+S.pageIdx;
   if(S.pageImages[imgKey]){
@@ -1148,31 +1746,38 @@ function renderTeacher(){
     img.addEventListener("load",sizeCanvas);content.appendChild(img);
   }
   if(pg.html){const d=document.createElement("div");d.innerHTML=pg.html;content.appendChild(d);}
+  else if(isExtra(les)){const d=document.createElement("div");d.innerHTML=buildExtraHtml(les,S.pageIdx);content.appendChild(d);}
   content.appendChild(tilesGrid(pg,false));
+  if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.pageIdx);content.appendChild(d);}
   applyZoom();drawStrokes();
 }
 $("completeBtn").addEventListener("click",function(){
-  const n=curLesson().n;if(!n)return;
-  if(S.completed.has(n)){S.completed.delete(n);toast("Lesson "+n+" marked not complete.");}
-  else{S.completed.add(n);toast("Lesson "+n+" complete. Well done!");}
+  const les=curLesson(),n=les.n;if(!n)return;
+  const name=isExtra(les)?les.label:"Lesson "+n;
+  if(S.completed.has(n)){S.completed.delete(n);toast(name+" marked not complete.");}
+  else{S.completed.add(n);toast(name+" complete. Well done!");}
   renderTeacher();renderStudentStats();
 });
 function stepPage(dir){
-  const les=curLesson();let p=S.pageIdx+dir;
-  if(p<0){if(S.lessonIdx>0){openLesson(S.lessonIdx-1,ALL[S.lessonIdx-1].pages.length-1);}return;}
-  if(p>=les.pages.length){if(S.lessonIdx<ALL.length-1)openLesson(S.lessonIdx+1,0);
-    else toast("This is the last page of Lesson 22.");return;}
+  const les=curLesson();let p=S.pageIdx+dir;const b=groupBounds(S.lessonIdx);
+  if(p<0){if(S.lessonIdx>b[0]){openLesson(S.lessonIdx-1,ALL[S.lessonIdx-1].pages.length-1);}
+    else toast("This is the first lesson of this section.");return;}
+  if(p>=les.pages.length){if(S.lessonIdx<b[1])openLesson(S.lessonIdx+1,0);
+    else toast(isExtra(les)?"This is the last lesson of this section.":"This is the last page of Lesson 22.");return;}
   S.pageIdx=p;renderTeacher();setTimeout(sizeCanvas,40);
 }
 $("prevPage").addEventListener("click",function(){stepPage(-1);});
 $("nextPage").addEventListener("click",function(){stepPage(1);});
-$("prevLesson").addEventListener("click",function(){if(S.lessonIdx>0)openLesson(S.lessonIdx-1,0);});
-$("nextLesson").addEventListener("click",function(){if(S.lessonIdx<ALL.length-1)openLesson(S.lessonIdx+1,0);});
+$("prevLesson").addEventListener("click",function(){if(S.lessonIdx>groupBounds(S.lessonIdx)[0])openLesson(S.lessonIdx-1,0);});
+$("nextLesson").addEventListener("click",function(){if(S.lessonIdx<groupBounds(S.lessonIdx)[1])openLesson(S.lessonIdx+1,0);});
 $("lessonPractice").addEventListener("click",function(){
-  const idx=Math.max(1,S.lessonIdx);showMode("student");openStudentLesson(idx);
+  const idx=S.lessonIdx===0?1:S.lessonIdx;showMode("student");openStudentLesson(idx);
   S.student.activity="identify";renderStudentPractice();});
 $("lessonQA").addEventListener("click",function(){
-  const n=curLesson().n;S.qaFilter=QA.some(function(q){return q.lesson===n;})?n:0;
+  const les=curLesson();
+  if(isExtra(les)){openLesson(S.lessonIdx,les.pages.length-1);
+    toast("Checklist and quiz are at the bottom of this page.");return;}
+  const n=les.n;S.qaFilter=QA.some(function(q){return q.lesson===n;})?n:0;
   S.qaIdx=0;S.qaShow=false;openQA();});
 function applyZoom(){
   const scale=$("boardScale"),content=$("boardContent");
@@ -1469,7 +2074,7 @@ $("sideQa").addEventListener("click",openQA);
 /* ---------- Content Manager / Admin ---------- */
 function openAdmin(){
   const les=curLesson();
-  let lesOpts=ALL.map(function(l,i){
+  let lesOpts=ALL.slice(0,23).map(function(l,i){
     return '<option value="'+i+'"'+(i===S.lessonIdx?" selected":"")+">"+(l.n===0?"Introduction":"Lesson "+l.n)+": "+esc(l.title)+"</option>";}).join("");
   openModal(
    '<div class="row" style="justify-content:space-between"><h2>Content Manager</h2><button class="btn small" id="admClose">✕ Close</button></div>'+
@@ -1518,7 +2123,7 @@ function openAdmin(){
   $("admExport").addEventListener("click",function(){
     const data={app:"madani-qaida-classroom",version:2,completed:[...S.completed],opened:[...S.opened],
       lastLesson:S.lastLesson,zoom:S.zoom,tools:S.tools,annotations:S.annotations,
-      customPages:ALL.map(function(l){return{lesson:l.n,notes:l.notes,pages:l.pages.map(function(p){
+      customPages:ALL.slice(0,23).map(function(l){return{lesson:l.n,notes:l.notes,pages:l.pages.map(function(p){
         return{h:p.h,inst:p.inst,cols:p.cols,items:p.items.map(function(i){return{text:i.text,label:i.label};})};})};})};
     const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -1539,7 +2144,7 @@ function openAdmin(){
         syncToolUI();
         (data.customPages||[]).forEach(function(cp){
           const target=ALL.find(function(l){return l.n===cp.lesson;});
-          if(target&&cp.pages&&cp.pages.length){
+          if(target&&!target.extra&&cp.pages&&cp.pages.length){
             target.notes=cp.notes||target.notes;
             target.pages=cp.pages.map(function(p){return page(p.h,p.inst,
               (p.items||[]).map(function(i){return it(i.text,i.label);}),p.cols||6);});
@@ -1556,14 +2161,14 @@ $("sideAdmin").addEventListener("click",openAdmin);
 
 /* ---------- Student mode ---------- */
 function renderStudentStats(){
-  $("stOpened").textContent=S.opened.size;
+  $("stOpened").textContent=qaidaCount(S.opened);
   $("stLetters").textContent=S.student.letters.size;
   $("stWords").textContent=S.student.words.size;
   $("stActivities").textContent=S.student.activities;
   $("stCorrect").textContent=S.student.correct;
   $("stWrong").textContent=S.student.wrong;
-  $("progressChip").textContent=S.completed.size+" of 22 lessons complete";
-  $("progressBar").style.width=Math.round(S.completed.size/22*100)+"%";
+  $("progressChip").textContent=qaidaCount(S.completed)+" of 22 lessons complete";
+  $("progressBar").style.width=Math.round(qaidaCount(S.completed)/22*100)+"%";
   const last=ALL[S.lastLesson];
   $("continueText").textContent="Lesson "+last.n+": "+last.title+" — "+last.sub;
 }
@@ -1578,11 +2183,13 @@ function renderStudentHome(){
     b.addEventListener("click",function(){openStudentLesson(i+1);});
     grid.appendChild(b);
   });
+  renderExtraSections("extraStudent");
 }
 function openStudentLesson(idx){
   S.student.lessonIdx=idx;S.student.pageIdx=0;S.student.activity="learn";S.student.readingIdx=0;
   const les=ALL[idx];
-  if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;}
+  if(isExtra(les))S.opened.add(les.code);
+  else if(les.n>0){S.opened.add(les.n);S.lastLesson=les.n;}
   $("studentHome").classList.add("hidden");
   $("studentPractice").classList.remove("hidden");
   renderStudentPractice();window.scrollTo(0,0);
@@ -1593,10 +2200,13 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function setFeedback(msg,ok){const f=$("activityFeedback");f.textContent=msg||"";f.className="feedback"+(msg?(ok?" ok":" no"):"");}
 function renderStudentPractice(){
   const les=studentLesson(),pg=studentPage();
-  $("studentLessonTitle").textContent="Lesson "+les.n+": "+les.title+" — "+pg.h;
-  $("studentUrdu").innerHTML=URDU[les.n]||"";
-  $("studentPrevLesson").disabled=S.student.lessonIdx<=1;
-  $("studentNextLesson").disabled=S.student.lessonIdx>=ALL.length-1;
+  $("studentLessonTitle").textContent=(isExtra(les)?les.label:"Lesson "+les.n)+": "+les.title+" — "+pg.h;
+  $("studentUrdu").innerHTML=URDU[les.n]||les.urdu||"";
+  const sb=groupBounds(S.student.lessonIdx);
+  $("studentPrevLesson").disabled=S.student.lessonIdx<=(isExtra(les)?sb[0]:1);
+  $("studentNextLesson").disabled=S.student.lessonIdx>=sb[1];
+  document.querySelector('#activityTabs [data-act="identify"]').textContent=
+    isExtra(les)?"🎯 Identify the Word":"🎯 Identify the Letter";
   $("studentPageInd").textContent="Page "+(S.student.pageIdx+1)+" of "+les.pages.length;
   const done=S.completed.has(les.n);
   $("studentComplete").textContent=done?"✓ Lesson finished":"✓ I finished this lesson";
@@ -1609,9 +2219,11 @@ function renderStudentPractice(){
   const act=S.student.activity;
   if(act==="learn"){
     $("activityHelp").textContent="👀 Look and Learn: tap a letter or word to highlight it, read it aloud, and repeat with your teacher. "+pg.inst;
+    if(isExtra(les)){const d=document.createElement("div");d.innerHTML=buildExtraHtml(les,S.student.pageIdx);body.appendChild(d);}
     body.appendChild(tilesGrid(pg,true));
+    if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.student.pageIdx);body.appendChild(d);}
   }else if(act==="identify"){
-    $("activityHelp").textContent="🎯 Identify the Letter: read the letter name shown, then tap the matching Arabic letter.";
+    $("activityHelp").textContent=isExtra(les)?"🎯 Identify the Word: read the Urdu meaning shown, then tap the matching Arabic word.":"🎯 Identify the Letter: read the letter name shown, then tap the matching Arabic letter.";
     startIdentify(body,controls);
   }else if(act==="reading"){
     $("activityHelp").textContent="📖 Word Reading: look at the word, read it aloud, then tap “I read it”.";
@@ -1623,7 +2235,12 @@ function renderStudentPractice(){
   renderStudentStats();
 }
 function startIdentify(body,controls){
-  const pool=studentPage().items.filter(function(i){return i.label;});
+  let pool=studentPage().items.filter(function(i){return i.label;});
+  if(isExtra(studentLesson())){
+    const seen={};pool=[];
+    studentLesson().pages.forEach(function(pg){pg.items.forEach(function(i){
+      if(i.label&&i.label.indexOf("Phrase ")!==0&&!seen[i.text+i.label]){seen[i.text+i.label]=1;pool.push(i);}});});
+  }
   const source=pool.length>=4?pool:LETTERS.map(function(x){return it(x[0],x[1]);});
   const target=source[Math.floor(Math.random()*source.length)];
   const choices=shuffle([target].concat(shuffle(source.filter(function(i){return i!==target;})).slice(0,3)));
@@ -1678,6 +2295,10 @@ function startReading(body,controls){
 }
 function startRevision(body,controls){
   let pool=[];
+  if(isExtra(studentLesson())){
+    EXTRA.forEach(function(les){if(les.section===studentLesson().section)
+      les.pages.forEach(function(p){pool=pool.concat(p.items);});});
+  }
   ALL.forEach(function(les){
     if(les.n>0&&S.opened.has(les.n))les.pages.forEach(function(p){pool=pool.concat(p.items);});
   });
@@ -1700,25 +2321,25 @@ document.querySelectorAll("#activityTabs [data-act]").forEach(function(b){
   b.addEventListener("click",function(){S.student.activity=b.dataset.act;S.student.readingIdx=0;renderStudentPractice();});});
 $("studentBack").addEventListener("click",renderStudentHome);
 $("studentComplete").addEventListener("click",function(){
-  const n=studentLesson().n;
+  const les=studentLesson(),n=les.n;
   if(S.completed.has(n))S.completed.delete(n);
-  else{S.completed.add(n);toast("⭐ Lesson "+n+" finished. Well done!");}
+  else{S.completed.add(n);toast("⭐ "+(isExtra(les)?les.label:"Lesson "+n)+" finished. Well done!");}
   renderStudentPractice();
 });
 function studentStep(dir){
   const les=studentLesson();let p=S.student.pageIdx+dir;
   if(p<0){toast("This is the first page of the lesson.");return;}
   if(p>=les.pages.length){
-    if(S.student.lessonIdx<ALL.length-1){openStudentLesson(S.student.lessonIdx+1);toast("Next lesson: "+studentLesson().title);}
-    else toast("You reached the end of Lesson 22. MashaAllah!");
+    if(S.student.lessonIdx<groupBounds(S.student.lessonIdx)[1]){openStudentLesson(S.student.lessonIdx+1);toast("Next lesson: "+studentLesson().title);}
+    else toast(isExtra(les)?"You finished this section. MashaAllah!":"You reached the end of Lesson 22. MashaAllah!");
     return;
   }
   S.student.pageIdx=p;S.student.readingIdx=0;renderStudentPractice();
 }
 $("studentPrev").addEventListener("click",function(){studentStep(-1);});
 $("studentNext").addEventListener("click",function(){studentStep(1);});
-$("studentPrevLesson").addEventListener("click",function(){if(S.student.lessonIdx>1)openStudentLesson(S.student.lessonIdx-1);});
-$("studentNextLesson").addEventListener("click",function(){if(S.student.lessonIdx<ALL.length-1)openStudentLesson(S.student.lessonIdx+1);});
+$("studentPrevLesson").addEventListener("click",function(){const b=groupBounds(S.student.lessonIdx);if(S.student.lessonIdx>(isExtra(studentLesson())?b[0]:1))openStudentLesson(S.student.lessonIdx-1);});
+$("studentNextLesson").addEventListener("click",function(){if(S.student.lessonIdx<groupBounds(S.student.lessonIdx)[1])openStudentLesson(S.student.lessonIdx+1);});
 $("continueBtn").addEventListener("click",function(){openStudentLesson(S.lastLesson);});
 $("fromStartBtn").addEventListener("click",function(){openStudentLesson(1);});
 $("allLessonsBtn").addEventListener("click",function(){
@@ -1736,8 +2357,8 @@ function statusChip(n){const st=lessonStatus(n);
   return '<span class="status-chip '+st[1]+'">'+st[0]+"</span>";}
 function renderDashboard(){
   const q=($("lessonSearch").value||"").trim().toLowerCase();
-  $("dashProgress").textContent=S.completed.size+" of 22 completed";
-  $("dashProgressBar").style.width=Math.round(S.completed.size/22*100)+"%";
+  $("dashProgress").textContent=qaidaCount(S.completed)+" of 22 completed";
+  $("dashProgressBar").style.width=Math.round(qaidaCount(S.completed)/22*100)+"%";
   const grid=$("dashLessons");grid.innerHTML="";let shown=0;
   LESSONS.forEach(function(les,i){
     const hay=(les.n+" "+les.title+" "+les.sub).toLowerCase();
@@ -1755,6 +2376,7 @@ function renderDashboard(){
     grid.appendChild(card);
   });
   $("dashEmpty").style.display=shown?"none":"block";
+  renderExtraSections("extraDash");
 }
 $("lessonSearch").addEventListener("input",renderDashboard);
 function ruleSection(title,intro,nums,useNotes){
@@ -1890,6 +2512,179 @@ $("secPdfReport").addEventListener("click",function(){
     '<th>Matching</th><th>Discrepancies</th><th>Corrections &amp; Remaining Unclear Items</th><th>Final Status</th></tr>'+trs+"</table></div>");
   $("pdfRepClose").addEventListener("click",closeModal);
 });
+
+
+/* ---------- New sections: Namaz / Kalimahs / Quranic ---------- */
+S.extraChecks={};S.extraQuizDone={};
+function isExtra(les){return !!(les&&les.extra);}
+function qaidaCount(set){let c=0;set.forEach(function(v){if(typeof v==="number"&&v>=1&&v<=22)c++;});return c;}
+function groupBounds(idx){
+  const les=ALL[idx];
+  if(!isExtra(les))return[0,22];
+  let lo=idx,hi=idx;
+  while(lo>0&&isExtra(ALL[lo-1])&&ALL[lo-1].section===les.section)lo--;
+  while(hi<ALL.length-1&&isExtra(ALL[hi+1])&&ALL[hi+1].section===les.section)hi++;
+  return[lo,hi];
+}
+function extraIndex(code){return ALL.findIndex(function(l){return l.code===code;});}
+function extraChecklist(les){
+  if(les.cfg.checklist)return les.cfg.checklist;
+  if(les.section==="kalimah")return["استاد کے ساتھ مل کر پڑھا","اکیلے رواں پڑھا","اردو ترجمہ بتایا","بغیر دیکھے یاد سنایا"];
+  if(les.code==="Q1")return["استاد کے ساتھ جملہ بہ جملہ پڑھا","اکیلے رواں پڑھا","اردو ترجمہ بتایا","بغیر دیکھے یاد سنایا"];
+  return["استاد کے ساتھ مل کر پڑھا","اکیلے رواں پڑھا","معنی بتایا","نماز میں صحیح جگہ بتائی"];
+}
+function extraWordsHtml(phrases,code){
+  return phrases.map(function(ph){
+    return '<div class="extra-phrase" dir="rtl" lang="ar">'+ph.map(function(w){
+      return '<button type="button" class="extra-word" data-extra-word data-meaning="'+esc(w[1])+'" aria-label="'+esc(w[0])+" — "+esc(w[1])+'">'+esc(w[0])+"</button>";
+    }).join(" ")+"</div>";
+  }).join("");
+}
+function extraCheckQuizHtml(les){
+  const checks=extraChecklist(les).map(function(c,i){
+    const key=les.code+"-c"+i,on=!!S.extraChecks[key];
+    return '<li><button type="button" class="extra-check'+(on?" on":"")+'" data-extra-check="'+key+
+      '" aria-pressed="'+on+'"><span class="box" aria-hidden="true">'+(on?"✓":"")+"</span>"+esc(c)+"</button></li>";
+  }).join("");
+  const quiz=(les.cfg.quiz||[]).map(function(q,qi){
+    const key=les.code+"-q"+qi,done=S.extraQuizDone[key];
+    return '<div class="extra-quiz-q"><p>'+esc(q.q)+'</p><div class="row">'+
+      q.o.map(function(o,oi){
+        let cls="btn small extra-opt";
+        if(done!==undefined&&oi===q.a)cls+=" correct";
+        else if(done!==undefined&&oi===done)cls+=" wrong";
+        return '<button type="button" class="'+cls+'" data-extra-quiz="'+key+'" data-opt="'+oi+'" data-answer="'+q.a+'">'+esc(o)+"</button>";
+      }).join("")+'</div><p class="extra-quiz-fb" aria-live="polite">'+
+      (done===undefined?"":(done===q.a?"⭐ درست جواب! شاباش":"دوبارہ کوشش کریں — درست جواب سبز رنگ میں ہے۔"))+"</p></div>";
+  }).join("");
+  return '<div class="extra-panel"><h3>Practice checklist — مشق کی فہرست</h3>'+
+    '<p class="muted" style="margin:0 0 8px">Tap each step when it is done (kept for this session).</p>'+
+    '<ul class="extra-checklist">'+checks+"</ul></div>"+
+    (quiz?'<div class="extra-panel"><h3>Revision quiz — دہرائی کا سوال</h3>'+quiz+"</div>":"");
+}
+function buildExtraHtml(les,pageIdx){
+  const cfg=les.cfg;
+  let head="",phrases,pron,trans,explain,source;
+  if(cfg.surahs){
+    const s=cfg.surahs[pageIdx];
+    phrases=s.phrases;pron=s.pron;trans=s.trans;explain=s.explain;source=s.source;
+    head='<div class="extra-head"><span class="chip">'+esc(s.ref)+'</span></div>';
+  }else{
+    phrases=cfg.phrases;pron=cfg.pron;trans=cfg.trans;explain=cfg.explain;source=cfg.source;
+  }
+  let html='<div class="extra-lesson">'+head;
+  if(pageIdx===0||cfg.surahs){
+    html+='<div class="extra-arabic" aria-label="Complete Arabic text">'+extraWordsHtml(phrases,les.code)+"</div>"+
+      '<p class="extra-word-info" aria-live="polite">Tap any word above to highlight it and see its Urdu meaning.</p>'+
+      '<div class="extra-panel"><h3>Urdu pronunciation — اردو تلفظ</h3>'+
+      '<p class="extra-urdu" dir="rtl" lang="ur">'+esc(pron)+"</p></div>"+
+      '<div class="extra-panel"><h3>Urdu translation — اردو ترجمہ</h3>'+
+      '<p class="extra-urdu" dir="rtl" lang="ur">'+esc(trans)+"</p></div>"+
+      '<div class="extra-panel"><h3>Simple explanation — آسان سمجھ</h3>'+
+      '<p class="extra-urdu" dir="rtl" lang="ur">'+esc(explain)+"</p>"+
+      (cfg.when?'<p class="extra-urdu" dir="rtl" lang="ur"><b>کب پڑھیں:</b> '+esc(cfg.when)+"</p>":"")+"</div>"+
+      '<p class="extra-source"><b>Source:</b> '+esc(source)+"<br><b>Verification:</b> "+esc(cfg.status)+"</p>";
+  }
+  if(cfg.surahs&&pageIdx<les.pages.length-1)html+='<p class="muted" style="line-height:1.6">Word-by-word tiles for this Surah are below. Checklist and quiz are on the last Surah page.</p>';
+  html+="</div>";
+  return html;
+}
+function extraBottomHtml(les,pageIdx){
+  return pageIdx===les.pages.length-1?extraCheckQuizHtml(les):"";
+}
+document.addEventListener("click",function(e){
+  const w=e.target.closest?e.target.closest("[data-extra-word]"):null;
+  if(w){
+    const box=w.closest(".extra-lesson");
+    if(box){box.querySelectorAll(".extra-word.on").forEach(function(x){x.classList.remove("on");});
+      const info=box.querySelector(".extra-word-info");
+      if(info)info.innerHTML='<span class="ar" dir="rtl" lang="ar" style="font-size:26px">'+esc(w.textContent)+
+        '</span> — <span dir="rtl" lang="ur">'+esc(w.dataset.meaning)+"</span>";}
+    w.classList.add("on");return;
+  }
+  const c=e.target.closest?e.target.closest("[data-extra-check]"):null;
+  if(c){
+    const key=c.dataset.extraCheck,on=!S.extraChecks[key];
+    S.extraChecks[key]=on;c.classList.toggle("on",on);
+    c.setAttribute("aria-pressed",String(on));
+    const box=c.querySelector(".box");if(box)box.textContent=on?"✓":"";
+    if(on)toast("✓ Step done — well done!");
+    return;
+  }
+  const o=e.target.closest?e.target.closest("[data-extra-quiz]"):null;
+  if(o){
+    const key=o.dataset.extraQuiz;
+    if(S.extraQuizDone[key]!==undefined)return;
+    const opt=+o.dataset.opt,ans=+o.dataset.answer;
+    S.extraQuizDone[key]=opt;
+    const wrap=o.closest(".extra-quiz-q");
+    wrap.querySelectorAll("[data-extra-quiz]").forEach(function(b){
+      if(+b.dataset.opt===ans)b.classList.add("correct");
+      else if(+b.dataset.opt===opt)b.classList.add("wrong");
+    });
+    const fb=wrap.querySelector(".extra-quiz-fb");
+    if(opt===ans){fb.textContent="⭐ درست جواب! شاباش";S.student.correct++;S.student.activities++;}
+    else{fb.textContent="دوبارہ کوشش کریں — درست جواب سبز رنگ میں ہے۔";S.student.wrong++;}
+    renderStudentStats();
+  }
+});
+function extraCard(les,idx,mode){
+  const card=document.createElement("div");card.className="card lesson-tile";
+  const st=S.completed.has(les.code)?["Completed","status-done"]:
+    S.opened.has(les.code)?["In Progress","status-prog"]:["Not Started","status-new"];
+  card.innerHTML='<div class="n">'+esc(les.label)+'</div><h3>'+esc(les.title)+"</h3><p>"+esc(les.sub)+
+    '</p><p style="margin-top:8px"><span class="status-chip '+st[1]+'">'+st[0]+"</span></p>"+
+    '<div class="row"><button class="btn small primary" data-open="teacher">Teacher</button>'+
+    '<button class="btn small gold" data-open="student">Student</button></div>';
+  card.querySelector('[data-open="teacher"]').addEventListener("click",function(){
+    showMode("teacher");openLesson(idx,0);});
+  card.querySelector('[data-open="student"]').addEventListener("click",function(){
+    showMode("student");openStudentLesson(idx);});
+  return card;
+}
+function renderExtraSections(containerId){
+  const box=$(containerId);if(!box)return;
+  box.innerHTML="";
+  EXTRA_SECTIONS.forEach(function(sec){
+    const wrap=document.createElement("div");wrap.className="extra-section-block";
+    wrap.innerHTML='<h3 class="extra-section-title">'+esc(sec.title)+
+      ' <span class="ar" dir="rtl" lang="ur">'+esc(sec.urdu)+"</span></h3>"+
+      '<p class="muted" style="margin:0 0 12px;line-height:1.6">'+esc(sec.desc)+"</p>";
+    const grid=document.createElement("div");grid.className="lesson-grid";
+    EXTRA.forEach(function(les){
+      if(les.section===sec.id)grid.appendChild(extraCard(les,extraIndex(les.code)));
+    });
+    wrap.appendChild(grid);box.appendChild(wrap);
+  });
+}
+function openExtraReport(){
+  let rows="";
+  EXTRA_SECTIONS.forEach(function(sec){
+    EXTRA.filter(function(l){return l.section===sec.id;}).forEach(function(les){
+      rows+="<tr><td>"+esc(sec.title)+"</td><td><b>"+esc(les.label)+": "+esc(les.title)+"</b><br>"+esc(les.sub)+
+        "</td><td>"+esc(les.cfg.source)+"</td><td>"+esc(les.cfg.status)+"</td></tr>";
+    });
+  });
+  openModal('<div class="row" style="justify-content:space-between"><h2>New Sections Report — Namaz, Kalimahs, Quranic</h2>'+
+    '<button class="btn small" id="extraRepClose">✕ Close</button></div>'+
+    '<p class="muted" style="line-height:1.65;margin:0">Three separate sections added beside the 22 Qaida lessons (which are unchanged): '+
+    '<b>Namaz ke Sabaq (18 lessons, Hanafi method)</b>, <b>Six Kalimahs (6)</b> and <b>Quranic Learning (2)</b>. '+
+    'Each lesson has complete Arabic with Harakat, Urdu pronunciation, Urdu translation, simple explanation, word-by-word tiles, '+
+    'a practice/memorisation checklist and a revision quiz; teacher pen/highlighter, zoom and fullscreen work on the same board. '+
+    'Texts were checked during this build against the Dawat-e-Islami source supplied by the teacher '+
+    '(<a href="https://data2.dawateislami.net/Data/Books/Html/ur/2012/643/part-1.html" target="_blank" rel="noopener">Madani Nisab baraye Nazra, part 1</a>) '+
+    'where that page contains the text, and Quranic passages against a standard Quran text. '+
+    '<b>Not claimed verified:</b> Kalimahs 1–3 and Dua-e-Qunoot are not on that supplied page (it contains Kalimahs 4–6 and the Namaz method without Qunoot); '+
+    'their standard texts were cross-checked and are flagged below for teacher review. Variant wordings (Sana, Tahmeed, Dua-e-Masura, Salam, Jalsa Dua, Kalimah 2) are flagged inside those lessons — one consistent Hanafi/Dawat-e-Islami wording is taught, versions are not mixed. '+
+    'Dua-e-Qunoot appears once as the main lesson (Namaz 17) and again in Quranic Learning only as an identical quick-revision entry. '+
+    'No audio was restored.</p>'+
+    '<div style="overflow:auto;margin-top:14px"><table class="report"><tr><th>Section</th><th>Lesson</th><th>Source</th><th>Verification status</th></tr>'+
+    rows+"</table></div>");
+  $("extraRepClose").addEventListener("click",closeModal);
+}
+$("secExtraReport").addEventListener("click",openExtraReport);
+$("sideExtraReport").addEventListener("click",openExtraReport);
+
 
 /* ---------- Init ---------- */
 renderSidebar();
