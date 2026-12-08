@@ -98,7 +98,7 @@ h1,h2,h3{margin:0}
 .topbar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
 .topbar .btn[aria-pressed="true"]{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
 .topbar select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px;min-height:40px}
-.classroom{display:grid;grid-template-columns:248px 1fr 204px;gap:14px;padding:14px;align-items:start;max-width:1600px;margin:0 auto}
+.classroom{display:grid;grid-template-columns:248px 1fr 204px;gap:14px;padding:14px;padding-right:80px;align-items:start;max-width:1600px;margin:0 auto}
 .sidebar{padding:12px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
 .sidebar h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 4px 10px}
 .lesson-btn{
@@ -181,6 +181,32 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
 .preview-row .hint{font-size:12px;line-height:1.45;color:var(--muted);font-weight:600}
 .toolbar .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .toolbar .keys{font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
+/* Always-visible floating Undo/Redo rail (Teacher Mode only — it lives
+   inside #teacherView, so it never shows on the dashboard or in Student
+   Mode). Fixed to the right edge, vertically centred: page scroll,
+   reading-area scroll, lesson changes and zoom never move it. The
+   classroom reserves a matching right gutter (padding-right above) so
+   the rail sits in the margin and never covers Arabic lesson content
+   or the annotation toolbar. z-index sits above the board/topbar but
+   below modals (80) and the toast (120). */
+.floating-undo{
+  position:fixed;top:50%;right:calc(8px + env(safe-area-inset-right,0px));
+  transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;gap:8px;padding:6px;
+  background:rgba(255,250,240,.96);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);
+}
+.floating-undo button{
+  width:48px;min-height:52px;padding:5px 2px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);color:var(--emerald2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-weight:700;
+}
+.floating-undo button:hover{border-color:var(--gold)}
+.floating-undo button:active{background:#fdf3d3}
+.floating-undo button:disabled{opacity:.4;cursor:not-allowed}
+.floating-undo .fico{font-size:22px;line-height:1.1}
+.floating-undo .flbl{font-size:11px;line-height:1.1}
 .select-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
 /* Fullscreen interface: the whole application (documentElement) goes
    fullscreen, so these rules key off html:fullscreen, not an inner view. */
@@ -252,7 +278,7 @@ label.f textarea{min-height:76px;resize:vertical}
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:980px){
-  .classroom{display:flex;flex-direction:column}
+  .classroom{display:flex;flex-direction:column;padding-right:76px}
   .board-card{order:1;width:100%}
   .toolbar{order:2;width:100%}
   .sidebar{order:3;width:100%}
@@ -372,7 +398,8 @@ html[data-hatch-target="tv"] .mode-card .big-ar{font-size:38px;line-height:1.25}
 html[data-hatch-target="tv"] .mode-card h2{font-size:22px}
 html[data-hatch-target="tv"] .mode-card p{min-height:0;margin:6px 0 12px;font-size:14px;line-height:1.45}
 html[data-hatch-target="tv"] .mode-card .btn{padding:10px 20px;font-size:16px}
-html[data-hatch-target="tv"] .classroom{grid-template-columns:190px 1fr 172px;padding:10px 48px;gap:10px}
+html[data-hatch-target="tv"] .classroom{grid-template-columns:190px 1fr 172px;padding:10px 48px;padding-right:120px;gap:10px}
+html[data-hatch-target="tv"] .floating-undo{right:48px}
 html[data-hatch-target="tv"] .sidebar{max-height:400px;top:64px}
 html[data-hatch-target="tv"] .toolbar{top:64px;max-height:400px;padding:9px;gap:8px}
 html[data-hatch-target="tv"] .board-scroll{max-height:300px}
@@ -565,6 +592,14 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <button class="btn danger" id="clearBtn"><span class="ico">🗑️</span>Clear page</button>
       <div class="keys">Keys: <b>P</b> pen · <b>H</b> highlight · <b>E</b> eraser<br><b>[</b> <b>]</b> brush size · <b>Ctrl+Z</b> undo · <b>Ctrl+Y</b> redo</div>
     </aside>
+  </div>
+
+  <!-- Floating Undo/Redo: fixed on the right edge, always visible while
+       teaching (scroll, lesson change, zoom). Same actions and disabled
+       state as the toolbar pair above. -->
+  <div class="floating-undo" role="group" aria-label="Undo and redo drawing">
+    <button type="button" id="floatUndoBtn" aria-label="Undo last drawing stroke" title="Undo (Ctrl+Z)"><span class="fico" aria-hidden="true">↩</span><span class="flbl">Undo</span></button>
+    <button type="button" id="floatRedoBtn" aria-label="Redo drawing stroke" title="Redo (Ctrl+Y)"><span class="fico" aria-hidden="true">↪</span><span class="flbl">Redo</span></button>
   </div>
 </section>
 
@@ -1868,9 +1903,10 @@ function sizeCanvas(){
 }
 window.addEventListener("resize",function(){sizeCanvas();applyZoom();});
 function syncUndoButtons(){
-  const u=$("undoBtn"),r=$("redoBtn");
-  if(u)u.disabled=!S.strokes.length;
-  if(r)r.disabled=!S.redo.length;
+  /* Toolbar pair and floating pair share one disabled state. */
+  const noUndo=!S.strokes.length,noRedo=!S.redo.length;
+  ["undoBtn","floatUndoBtn"].forEach(function(id){const b=$(id);if(b)b.disabled=noUndo;});
+  ["redoBtn","floatRedoBtn"].forEach(function(id){const b=$(id);if(b)b.disabled=noRedo;});
 }
 function drawStrokes(){
   syncUndoButtons();
@@ -2036,10 +2072,17 @@ $("brushPlus").addEventListener("click",function(){const s=activeSettings();if(s
 $("opacitySize").addEventListener("input",function(e){setOpacity(+e.target.value);});
 $("opacityMinus").addEventListener("click",function(){setOpacity(S.tools.highlight.opacity*100-5);});
 $("opacityPlus").addEventListener("click",function(){setOpacity(S.tools.highlight.opacity*100+5);});
-$("undoBtn").addEventListener("click",function(){
-  const st=S.strokes.pop();if(st){S.redo.push(st);drawStrokes();}else toast("Nothing to undo.");});
-$("redoBtn").addEventListener("click",function(){
-  const st=S.redo.pop();if(st){S.strokes.push(st);drawStrokes();}else toast("Nothing to redo.");});
+/* One undo/redo implementation for the toolbar buttons, the floating
+   rail and the Ctrl+Z / Ctrl+Y keys. */
+function doUndo(){
+  const st=S.strokes.pop();if(st){S.redo.push(st);drawStrokes();}else toast("Nothing to undo.");}
+function doRedo(){
+  const st=S.redo.pop();if(st){S.strokes.push(st);drawStrokes();}else toast("Nothing to redo.");}
+$("undoBtn").addEventListener("click",doUndo);
+$("redoBtn").addEventListener("click",doRedo);
+$("floatUndoBtn").addEventListener("click",doUndo);
+$("floatRedoBtn").addEventListener("click",doRedo);
+syncUndoButtons();
 $("toggleLayer").addEventListener("click",function(){
   S.layerVisible=!S.layerVisible;
   $("toggleLayer").setAttribute("aria-pressed",String(S.layerVisible));
