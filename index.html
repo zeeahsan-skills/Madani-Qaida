@@ -207,6 +207,82 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
 .floating-undo button:disabled{opacity:.4;cursor:not-allowed}
 .floating-undo .fico{font-size:22px;line-height:1.1}
 .floating-undo .flbl{font-size:11px;line-height:1.1}
+/* ---------- Chhota Board (small writing board beside the lesson) ----------
+   Teacher Mode only (it lives inside #teacherView). A fixed panel docked
+   beside the lesson board — right side on desktop/TV, bottom sheet on
+   mobile — so the zoomed word and the writing stay visible together on
+   the same screen for the whole class. It is an overlay: opening or
+   closing it never touches the lesson, zoom, selection, scroll position
+   or the main-board annotations. Its canvas strokes are fully
+   independent of the main annotation layer. The panel can be dragged by
+   its top bar; on open it is placed so it does not cover the selected
+   word. z-index sits above the board/topbar/floating rail (60) but
+   below modals (80) and the toast (120). */
+.toolbar .cb-open-btn{flex-direction:row;font-size:14.5px;min-height:50px}
+.cb-open-btn .ico{font-size:19px;line-height:1}
+.chhota-board{
+  position:fixed;left:12px;top:84px;z-index:70;width:440px;max-width:calc(100vw - 24px);
+  max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);
+  background:var(--paper);border:2px solid var(--emerald);border-radius:18px;
+  box-shadow:0 18px 44px rgba(11,61,46,.35);padding:12px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.cb-head{display:flex;align-items:center;gap:10px;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;min-height:44px}
+.cb-head:active{cursor:grabbing}
+.cb-title{font-weight:800;font-size:17px;color:var(--emerald2);white-space:nowrap}
+.cb-word{margin-left:auto;font-weight:700;font-size:32px;line-height:1.25;color:var(--emerald2);
+  background:#fdf3d3;border:1.5px solid var(--gold);border-radius:10px;padding:0 14px}
+.cb-word:empty{display:none}
+.cb-close{flex:0 0 44px;width:44px;height:44px;min-height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);color:var(--emerald2);
+  font-size:19px;font-weight:800;line-height:1}
+.cb-close:hover{border-color:var(--gold);background:#fdf3d3}
+.cb-canvas-wrap{border:2px solid var(--line);border-radius:14px;overflow:hidden;
+  height:320px;flex:0 1 auto;min-height:140px;
+  background:
+    linear-gradient(to bottom,transparent calc(64% - 1px),rgba(14,122,90,.38) calc(64% - 1px),rgba(14,122,90,.38) calc(64% + 1px),transparent calc(64% + 1px)),
+    linear-gradient(to bottom,transparent calc(32% - 1px),rgba(201,162,39,.28) calc(32% - 1px),rgba(201,162,39,.28) calc(32% + 1px),transparent calc(32% + 1px)),
+    #fffdf4}
+#cbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.cb-controls{display:flex;flex-direction:column;gap:8px}
+.cb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cb-row .btn{min-height:44px}
+.cb-sep{width:1px;height:30px;background:var(--line);margin:0 2px}
+.cb-swatch{flex:0 0 40px;width:40px;height:40px;min-height:40px;border-radius:50%;
+  border:2px solid rgba(0,0,0,.22);padding:0;position:relative}
+.cb-swatch[aria-pressed="true"]{border-color:var(--ink);
+  box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--emerald)}
+.cb-swatch[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.cb-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.cb-size{flex:0 0 44px;width:44px;height:44px;min-height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;padding:0}
+.cb-size .cb-dot{display:block;border-radius:50%;background:var(--ink)}
+.cb-size[aria-pressed="true"]{border-color:var(--emerald);background:#eef6f0;
+  box-shadow:inset 0 0 0 1.5px var(--emerald)}
+.cb-spacer{flex:1}
+.cb-hint{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+@media (max-width:980px){
+  /* Bottom sheet that leaves the floating Undo/Redo rail clear on the
+     right and the zoomed word visible above it. Controls are compacted
+     into two rows so the sheet stays short. */
+  .chhota-board{width:calc(100vw - 76px);max-width:calc(100vw - 76px);padding:8px;gap:8px}
+  .cb-canvas-wrap{height:180px}
+  .cb-hint{display:none}
+  .cb-word{font-size:27px;padding:0 10px}
+  .cb-row{gap:5px}
+  .cb-row .btn{padding:6px 8px;font-size:13px}
+  .cb-sep,.cb-label{display:none}
+  .cb-swatch{flex-basis:32px;width:32px;height:32px;min-height:32px}
+  .cb-size{flex-basis:38px;width:38px;height:38px;min-height:38px}
+}
+/* TV: generous panel so the whole class can read the writing, kept
+   inside the overscan margin and clear of the floating rail. */
+html[data-hatch-target="tv"] .chhota-board{width:380px;max-width:380px;padding:10px;gap:8px}
+html[data-hatch-target="tv"] .cb-canvas-wrap{height:200px}
+html[data-hatch-target="tv"] .cb-hint{display:none}
 .select-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
 /* Fullscreen interface: the whole application (documentElement) goes
    fullscreen, so these rules key off html:fullscreen, not an inner view. */
@@ -573,6 +649,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
         <button class="btn small" id="zoomFit" title="Fit page to screen (100%)">Fit</button>
         <button class="btn small" id="zoomIn" aria-label="Zoom in" title="Zoom in — up to 300% for a single Zabar, Zer or Pesh">+</button>
+        <button class="btn small gold cb-open-btn" id="chhotaBtnFoot" aria-pressed="false" aria-expanded="false" aria-controls="chhotaBoard" title="Open a small writing board beside the zoomed word — write its letters for the class">✎ Chhota Board</button>
       </div>
     </main>
 
@@ -583,6 +660,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <button class="btn" data-tool="highlight" aria-pressed="false"><span class="ico">🖍️</span>Highlight</button>
         <button class="btn" data-tool="eraser" aria-pressed="false"><span class="ico">🧽</span>Eraser</button>
       </div>
+      <button class="btn gold cb-open-btn" id="chhotaBtn" aria-pressed="false" aria-expanded="false" aria-controls="chhotaBoard" title="Open a small writing board beside the lesson — write letters like ن and ا for the class"><span class="ico" aria-hidden="true">✎</span>Chhota Board</button>
 
       <div class="tool-section" id="toolSettings">
         <h3 id="settingsTitle">Pen settings</h3>
@@ -649,6 +727,43 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
   <div class="floating-undo" role="group" aria-label="Undo and redo drawing">
     <button type="button" id="floatUndoBtn" aria-label="Undo last drawing stroke" title="Undo (Ctrl+Z)"><span class="fico" aria-hidden="true">↩</span><span class="flbl">Undo</span></button>
     <button type="button" id="floatRedoBtn" aria-label="Redo drawing stroke" title="Redo (Ctrl+Y)"><span class="fico" aria-hidden="true">↪</span><span class="flbl">Redo</span></button>
+  </div>
+
+  <!-- Chhota Board: a small independent writing board that opens beside
+       the lesson on the same page (Teacher Mode only, all sections —
+       Qaida lessons, Namaz, Kalimahs, Ayat-ul-Kursi, Dua-e-Qunoot).
+       The zoomed word stays visible next to it; drag the top bar to
+       move it. Its strokes never touch the main annotation layer. -->
+  <div class="chhota-board hidden" id="chhotaBoard" role="dialog" aria-label="Chhota Board — small writing board beside the lesson">
+    <div class="cb-head" id="cbHead" title="Drag to move the board">
+      <span class="cb-title"><span aria-hidden="true">✎</span> Chhota Board</span>
+      <span class="cb-word ar" id="cbWord" dir="rtl" lang="ar" aria-label="Selected word"></span>
+      <button type="button" class="cb-close" id="cbClose" aria-label="Close Chhota Board" title="Close (Esc)">✕</button>
+    </div>
+    <div class="cb-canvas-wrap">
+      <canvas id="cbCanvas" aria-label="Chhota Board writing area — write letters here with finger, mouse or pen"></canvas>
+    </div>
+    <div class="cb-controls">
+      <div class="cb-row">
+        <button type="button" class="btn small" data-cb-tool="pen" aria-pressed="true"><span aria-hidden="true">✏️</span> Pen</button>
+        <button type="button" class="btn small" data-cb-tool="eraser" aria-pressed="false"><span aria-hidden="true">🧽</span> Eraser</button>
+        <span class="cb-sep" aria-hidden="true"></span>
+        <button type="button" class="cb-swatch" data-cb-color="#212121" style="background:#212121" aria-label="Black pen" title="Black" aria-pressed="true"></button>
+        <button type="button" class="cb-swatch" data-cb-color="#d32f2f" style="background:#d32f2f" aria-label="Red pen" title="Red" aria-pressed="false"></button>
+        <button type="button" class="cb-swatch" data-cb-color="#1565c0" style="background:#1565c0" aria-label="Blue pen" title="Blue" aria-pressed="false"></button>
+        <button type="button" class="cb-swatch" data-cb-color="#2e7d32" style="background:#2e7d32" aria-label="Green pen" title="Green" aria-pressed="false"></button>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">Size</span>
+        <button type="button" class="cb-size" data-cb-size="5" aria-label="Small pen size" title="Small pen" aria-pressed="false"><span class="cb-dot" style="width:6px;height:6px"></span></button>
+        <button type="button" class="cb-size" data-cb-size="10" aria-label="Medium pen size" title="Medium pen" aria-pressed="true"><span class="cb-dot" style="width:11px;height:11px"></span></button>
+        <button type="button" class="cb-size" data-cb-size="16" aria-label="Large pen size" title="Large pen" aria-pressed="false"><span class="cb-dot" style="width:16px;height:16px"></span></button>
+        <span class="cb-spacer"></span>
+        <button type="button" class="btn small" id="cbUndo" disabled><span aria-hidden="true">↩</span> Undo</button>
+        <button type="button" class="btn small danger" id="cbClear" disabled><span aria-hidden="true">🗑️</span> Clear</button>
+      </div>
+    </div>
+    <p class="cb-hint">Write the letters here for the class — for example ن, then ا, with their Zabar / Zer. Drag the top bar to move the board.</p>
   </div>
 </section>
 
@@ -1684,6 +1799,7 @@ function selectItem(item,el,countStudent){
   document.querySelectorAll(".tile.selected").forEach(function(x){x.classList.remove("selected");});
   if(el)el.classList.add("selected");
   S.selected={item:item,el:el};
+  if(typeof syncChhotaWord==="function")syncChhotaWord();
   if(countStudent){
     if(item.text.replace(/[\u064B-\u0652\u0670\u06E1]/g,"").length<=2)S.student.letters.add(item.id);
     else S.student.words.add(item.id);
@@ -1713,7 +1829,8 @@ function showMode(mode){
   $("modeView").classList.toggle("hidden",mode!=="modes");
   $("teacherView").classList.toggle("hidden",mode!=="teacher");
   $("studentView").classList.toggle("hidden",mode!=="student");
-  if(mode==="teacher"){renderTeacher();setTimeout(sizeCanvas,60);}
+  if(mode==="teacher"){renderTeacher();setTimeout(sizeCanvas,60);
+    if(typeof refreshChhotaBoard==="function")requestAnimationFrame(refreshChhotaBoard);}
   if(mode==="student"){renderStudentHome();}
   if(mode==="modes"){renderDashboard();}
   window.scrollTo(0,0);
@@ -1870,6 +1987,7 @@ function renderTeacher(){
   content.appendChild(tilesGrid(pg,false));
   if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.pageIdx);content.appendChild(d);}
   applyZoom();drawStrokes();
+  if(typeof syncChhotaWord==="function")syncChhotaWord();
 }
 $("completeBtn").addEventListener("click",function(){
   const les=curLesson(),n=les.n;if(!n)return;
@@ -2155,10 +2273,21 @@ function openModal(html){
 }
 function closeModal(){$("modalRoot").innerHTML="";}
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){if($("modalRoot").innerHTML)closeModal();return;}
+  if(e.key==="Escape"){
+    if($("modalRoot").innerHTML)closeModal();
+    else if(typeof closeChhotaBoard==="function")closeChhotaBoard();
+    return;}
   const tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
   if(S.mode!=="teacher")return;
+  /* While focus is inside the Chhota Board, keys belong to the small
+     board: Ctrl+Z undoes its own stroke, and the main-board tool
+     shortcuts (P / H / E …) do not fire. */
+  if(e.target&&e.target.closest&&e.target.closest("#chhotaBoard")){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+      e.preventDefault();if(typeof undoChhotaStroke==="function")undoChhotaStroke();}
+    return;
+  }
   if(e.key==="ArrowRight")stepPage(1);
   else if(e.key==="ArrowLeft")stepPage(-1);
   else if(e.key.toLowerCase()==="p")setTool("pen");
@@ -2764,7 +2893,9 @@ document.addEventListener("click",function(e){
       const info=box.querySelector(".extra-word-info");
       if(info)info.innerHTML='<span class="ar" dir="rtl" lang="ar" style="font-size:26px">'+esc(w.textContent)+
         '</span> — <span dir="rtl" lang="ur">'+esc(w.dataset.meaning)+"</span>";}
-    w.classList.add("on");return;
+    w.classList.add("on");
+    if(typeof syncChhotaWord==="function")syncChhotaWord();
+    return;
   }
   const c=e.target.closest?e.target.closest("[data-extra-check]"):null;
   if(c){
@@ -2987,6 +3118,294 @@ function openTypographyReport(){
 }
 $("secTypoReport").addEventListener("click",openTypographyReport);
 $("sideTypoReport").addEventListener("click",openTypographyReport);
+
+/* ---------- Chhota Board (small writing board beside the lesson) ----------
+   Teacher Mode only, in every section (22 Qaida lessons, Namaz, Six
+   Kalimahs, Quranic Learning incl. Ayat-ul-Kursi and Dua-e-Qunoot),
+   because it lives in the teacher board view. The teacher zooms a word
+   (e.g. نا), opens this board beside it and writes the separate letters
+   (ن, ا) with their Harakat for the class; the word and the writing stay
+   visible together on the same screen, large enough to read on the TV.
+   It is a fixed overlay, so opening/closing preserves the lesson, zoom,
+   selected word and main-board annotations; the only scroll change ever
+   made is bringing a covered/off-screen selected word back into view,
+   and that scroll is restored on close. Strokes are stored as fractions
+   of the mini canvas (like the main board), fully independent of the
+   main annotation layer: clearing this board never clears the lesson
+   board, and vice versa. Writing is kept when the board is closed and
+   reopened in the session, until erased or cleared. */
+const CB={open:false,tool:"pen",color:"#212121",size:10,
+  strokes:[],drawing:null,pos:null,opener:null,savedScroll:null,cssW:0,cssH:0};
+const cbCanvasEl=$("cbCanvas"),cbCtx=cbCanvasEl.getContext("2d");
+function cbIsTV(){return document.documentElement.dataset.hatchTarget==="tv";}
+function cbIsMobile(){return !cbIsTV()&&window.innerWidth<=980;}
+function cbRailGutter(){return cbIsTV()?120:cbIsMobile()?68:76;}
+function cbSelectedEl(){
+  if(S.selected&&S.selected.el&&document.contains(S.selected.el)&&
+     $("boardContent").contains(S.selected.el))return S.selected.el;
+  return document.querySelector("#boardContent .extra-word.on");
+}
+function syncChhotaWord(){
+  const el=$("cbWord");if(!el)return;
+  const sel=cbSelectedEl();let word="";
+  if(sel&&S.selected&&S.selected.el===sel&&S.selected.item)word=S.selected.item.text;
+  else if(sel)word=sel.textContent.trim();
+  el.textContent=word;
+}
+function cbClampPos(x,y,w,h){
+  const vw=window.innerWidth,vh=window.innerHeight;
+  const minX=cbIsTV()?48:6,minY=cbIsTV()?27:6;
+  const maxX=Math.max(minX,vw-w-(cbIsTV()?48:6));
+  const maxY=Math.max(minY,vh-h-(cbIsTV()?27:6));
+  return{x:Math.min(Math.max(x,minX),maxX),y:Math.min(Math.max(y,minY),maxY)};
+}
+function cbApplyPos(pos){
+  const panel=$("chhotaBoard");
+  panel.style.left=pos.x+"px";panel.style.top=pos.y+"px";
+}
+function cbDefaultPos(w,h){
+  const vw=window.innerWidth,vh=window.innerHeight;
+  if(cbIsMobile()){
+    const gap=8+(parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue("--bottom-padding"))||0);
+    return{x:8,y:vh-h-gap};
+  }
+  if(cbIsTV())return{x:vw-120-w,y:(vh-h)/2};
+  return{x:vw-76-w,y:Math.min(84,Math.max(12,vh-h-12))};
+}
+function cbOverlaps(x,y,w,h,r){
+  return x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6;
+}
+function cbScrollWindowBy(dy){
+  if(!dy)return;
+  if(!CB.savedScroll)CB.savedScroll={y:window.scrollY,adjustedY:window.scrollY};
+  window.scrollBy(0,dy);
+  CB.savedScroll.adjustedY=window.scrollY;
+}
+/* Place the panel beside the lesson without covering the selected word:
+   default dock first (right side on desktop/TV, bottom sheet on mobile),
+   then spots beside/above/below the word, then the opposite dock. Only
+   if no spot works on mobile is the page scrolled so the word sits
+   above the sheet (restored on close). */
+function cbPlaceAvoiding(w,h){
+  const vw=window.innerWidth,vh=window.innerHeight;
+  let pos=CB.pos?cbClampPos(CB.pos.x,CB.pos.y,w,h)
+                :cbClampPos(cbDefaultPos(w,h).x,cbDefaultPos(w,h).y,w,h);
+  cbApplyPos(pos);
+  const el=cbSelectedEl();if(!el)return;
+  let r=el.getBoundingClientRect();
+  /* Zoomed boards scroll sideways too: bring the word fully into the
+     board's visible width (restored on close, like the page scroll). */
+  const bs=$("boardScroll");
+  if(bs&&bs.contains(el)){
+    const br=bs.getBoundingClientRect();let dx=0;
+    if(r.right>br.right-8)dx=r.right-(br.right-8);
+    else if(r.left<br.left+8)dx=r.left-(br.left+8);
+    if(dx){
+      if(!CB.savedScroll)CB.savedScroll={y:window.scrollY,adjustedY:window.scrollY};
+      if(CB.savedScroll.bsLeft===undefined)CB.savedScroll.bsLeft=bs.scrollLeft;
+      bs.scrollLeft+=dx;
+      CB.savedScroll.bsAdjusted=bs.scrollLeft;
+      r=el.getBoundingClientRect();
+    }
+  }
+  const bottomLimit=cbIsMobile()?pos.y-12:vh-16;
+  if(r.top<76)cbScrollWindowBy(r.top-84);
+  else if(r.bottom>bottomLimit)cbScrollWindowBy(r.bottom-bottomLimit);
+  r=el.getBoundingClientRect();
+  if(!cbOverlaps(pos.x,pos.y,w,h,r))return;
+  const midY=Math.min(Math.max(r.top,6),Math.max(6,vh-h-6));
+  const midX=Math.min(Math.max(r.left,6),Math.max(6,vw-w-6));
+  const candidates=[
+    {x:r.left-w-12,y:midY},                 /* left of the word */
+    {x:r.right+12,y:midY},                  /* right of the word */
+    {x:midX,y:r.bottom+12},                 /* below the word */
+    {x:midX,y:r.top-h-12},                  /* above the word */
+    cbIsMobile()?{x:8,y:76}:{x:14,y:84}     /* opposite dock */
+  ];
+  for(let pass=0;pass<2;pass++){
+    const rightBound=pass===0?vw-cbRailGutter():vw-4;
+    for(let i=0;i<candidates.length;i++){
+      const c=candidates[i];
+      if(c.x>=4&&c.y>=4&&c.x+w<=rightBound&&c.y+h<=vh-4&&
+         !cbOverlaps(c.x,c.y,w,h,r)){cbApplyPos(c);return;}
+    }
+  }
+  if(cbIsMobile()){
+    /* Keep the bottom sheet; bring the word above it. */
+    cbApplyPos(pos);
+    r=el.getBoundingClientRect();
+    if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
+  }else{
+    let x=Math.max(8,r.left-w-12);
+    if(cbOverlaps(x,pos.y,w,h,r)&&r.right+12+w<=vw-8)x=r.right+12;
+    cbApplyPos(cbClampPos(x,pos.y,w,h));
+  }
+}
+function sizeChhotaCanvas(){
+  const w=cbCanvasEl.clientWidth,h=cbCanvasEl.clientHeight;
+  if(!w||!h)return;
+  CB.cssW=w;CB.cssH=h;
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+  if(cbCanvasEl.width!==pw||cbCanvasEl.height!==ph){
+    cbCanvasEl.width=pw;cbCanvasEl.height=ph;
+  }
+}
+function drawChhota(){
+  $("cbUndo").disabled=!CB.strokes.length;
+  $("cbClear").disabled=!CB.strokes.length;
+  if(!CB.cssW||!CB.cssH)return;
+  const dpr=cbCanvasEl.width/CB.cssW;
+  cbCtx.setTransform(dpr,0,0,dpr,0,0);
+  cbCtx.clearRect(0,0,CB.cssW,CB.cssH);
+  CB.strokes.forEach(function(st){
+    cbCtx.save();cbCtx.lineCap="round";cbCtx.lineJoin="round";
+    cbCtx.lineWidth=Math.max(1,(st.sizeNorm||0.025)*CB.cssW);
+    if(st.tool==="eraser"){
+      cbCtx.globalCompositeOperation="destination-out";
+      cbCtx.strokeStyle="rgba(0,0,0,1)";
+    }else{
+      cbCtx.globalCompositeOperation="source-over";
+      cbCtx.strokeStyle=st.color;
+    }
+    const pts=st.points.map(function(p){return[p[0]*CB.cssW,p[1]*CB.cssH];});
+    cbCtx.beginPath();
+    if(pts.length===1){
+      cbCtx.moveTo(pts[0][0],pts[0][1]);
+      cbCtx.lineTo(pts[0][0]+0.1,pts[0][1]+0.1);
+    }else{
+      cbCtx.moveTo(pts[0][0],pts[0][1]);
+      for(let i=1;i<pts.length-1;i++){
+        const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;
+        cbCtx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my);
+      }
+      cbCtx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+    }
+    cbCtx.stroke();cbCtx.restore();
+  });
+}
+function syncChhotaButtons(){
+  ["chhotaBtn","chhotaBtnFoot"].forEach(function(id){
+    const b=$(id);if(!b)return;
+    b.setAttribute("aria-pressed",String(CB.open));
+    b.setAttribute("aria-expanded",String(CB.open));
+  });
+}
+function openChhotaBoard(opener){
+  const panel=$("chhotaBoard");
+  if(opener)CB.opener=opener;
+  syncChhotaWord();
+  panel.style.visibility="hidden";
+  panel.classList.remove("hidden");
+  CB.open=true;
+  sizeChhotaCanvas();drawChhota();
+  cbPlaceAvoiding(panel.offsetWidth,panel.offsetHeight);
+  panel.style.visibility="";
+  syncChhotaButtons();
+  $("cbClose").focus({preventScroll:true});
+}
+function closeChhotaBoard(){
+  if(!CB.open)return;
+  CB.open=false;
+  $("chhotaBoard").classList.add("hidden");
+  syncChhotaButtons();
+  if(CB.savedScroll){
+    if(Math.abs(window.scrollY-CB.savedScroll.adjustedY)<6)
+      window.scrollTo(0,CB.savedScroll.y);
+    const bs=$("boardScroll");
+    if(bs&&CB.savedScroll.bsLeft!==undefined&&
+       Math.abs(bs.scrollLeft-CB.savedScroll.bsAdjusted)<6)
+      bs.scrollLeft=CB.savedScroll.bsLeft;
+    CB.savedScroll=null;
+  }
+  if(cbIsTV()&&CB.opener)CB.opener.focus({preventScroll:true});
+}
+function toggleChhotaBoard(opener){
+  if(CB.open)closeChhotaBoard();else openChhotaBoard(opener);
+}
+function undoChhotaStroke(){
+  if(CB.strokes.pop())drawChhota();
+}
+function refreshChhotaBoard(){
+  if(!CB.open||$("teacherView").classList.contains("hidden"))return;
+  sizeChhotaCanvas();drawChhota();
+  const panel=$("chhotaBoard"),r=panel.getBoundingClientRect();
+  cbApplyPos(cbClampPos(r.left,r.top,panel.offsetWidth,panel.offsetHeight));
+}
+$("chhotaBtn").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
+$("chhotaBtnFoot").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
+$("cbClose").addEventListener("click",closeChhotaBoard);
+$("cbUndo").addEventListener("click",undoChhotaStroke);
+$("cbClear").addEventListener("click",function(){
+  CB.strokes.length=0;drawChhota();
+});
+function syncChhotaControls(){
+  document.querySelectorAll("[data-cb-tool]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.cbTool===CB.tool));});
+  document.querySelectorAll("[data-cb-color]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.cbColor===CB.color));});
+  document.querySelectorAll("[data-cb-size]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(+b.dataset.cbSize===CB.size));});
+}
+document.querySelectorAll("[data-cb-tool]").forEach(function(b){
+  b.addEventListener("click",function(){CB.tool=b.dataset.cbTool;syncChhotaControls();});});
+document.querySelectorAll("[data-cb-color]").forEach(function(b){
+  b.addEventListener("click",function(){
+    CB.color=b.dataset.cbColor;CB.tool="pen";syncChhotaControls();});});
+document.querySelectorAll("[data-cb-size]").forEach(function(b){
+  b.addEventListener("click",function(){CB.size=+b.dataset.cbSize;syncChhotaControls();});});
+syncChhotaControls();
+/* Freehand writing on the mini canvas (touch, mouse, pen). */
+function cbPoint(e){
+  const r=cbCanvasEl.getBoundingClientRect();
+  return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),
+         Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];
+}
+cbCanvasEl.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  e.preventDefault();
+  try{cbCanvasEl.setPointerCapture(e.pointerId);}catch(err){}
+  const sizePx=CB.tool==="eraser"?CB.size*3:CB.size;
+  CB.drawing={tool:CB.tool,color:CB.color,
+    sizeNorm:sizePx/(CB.cssW||cbCanvasEl.clientWidth||300),
+    points:[cbPoint(e)]};
+  CB.strokes.push(CB.drawing);drawChhota();
+});
+cbCanvasEl.addEventListener("pointermove",function(e){
+  if(!CB.drawing)return;
+  e.preventDefault();
+  const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():null;
+  const evs=(coalesced&&coalesced.length)?coalesced:[e];
+  evs.forEach(function(ev){
+    const q=cbPoint(ev),last=CB.drawing.points[CB.drawing.points.length-1];
+    if(Math.abs(q[0]-last[0])*(CB.cssW||300)>0.4||
+       Math.abs(q[1]-last[1])*(CB.cssH||200)>0.4)CB.drawing.points.push(q);
+  });
+  drawChhota();
+});
+["pointerup","pointercancel"].forEach(function(ev){
+  cbCanvasEl.addEventListener(ev,function(){CB.drawing=null;});});
+/* Drag the board by its top bar (close button excluded). */
+let cbDrag=null;
+$("cbHead").addEventListener("pointerdown",function(e){
+  if(e.target.closest&&e.target.closest("#cbClose"))return;
+  if(e.button!==undefined&&e.button>0)return;
+  const r=$("chhotaBoard").getBoundingClientRect();
+  cbDrag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};
+  try{$("cbHead").setPointerCapture(e.pointerId);}catch(err){}
+  e.preventDefault();
+});
+$("cbHead").addEventListener("pointermove",function(e){
+  if(!cbDrag||e.pointerId!==cbDrag.id)return;
+  const panel=$("chhotaBoard");
+  CB.pos=cbClampPos(e.clientX-cbDrag.dx,e.clientY-cbDrag.dy,
+    panel.offsetWidth,panel.offsetHeight);
+  cbApplyPos(CB.pos);
+});
+["pointerup","pointercancel"].forEach(function(ev){
+  $("cbHead").addEventListener(ev,function(){cbDrag=null;});});
+window.addEventListener("resize",refreshChhotaBoard);
 
 /* ---------- Init ---------- */
 renderSidebar();
