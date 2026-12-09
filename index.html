@@ -556,7 +556,7 @@ table.report th{background:#eef6f0;color:var(--emerald2)}
   opacity:0;transform:translateY(8px) scale(.985);pointer-events:none;
   transition:opacity .55s ease,transform .55s ease;
 }
-.namaz-photos img.show{opacity:1;transform:none}
+.namaz-photos img.show{opacity:1!important;visibility:visible;z-index:1;transform:none}
 @media (prefers-reduced-motion:reduce){.namaz-photos img{transition:none;transform:none}}
 .namaz-caption{
   text-align:center;font-weight:800;color:var(--emerald2);font-size:17px;
@@ -2051,25 +2051,39 @@ const NAMAZ_LESSON_STEP={N1:"qiyam",N2:"qiyam",N3:"qiyam",N4:"qiyam",N5:"qiyam",
   N14:"attahiyat",N15:"attahiyat",N16:"attahiyat",N17:"qiyam",N18:"salam"};
 const NA={step:"qiyam",img:"namaz-qiyam",cap:"",timer:0};
 function namazPanelHtml(suggest){
+  /* The current posture's picture, caption and active button are baked
+     into the HTML itself, so the boy is visible the moment the panel
+     renders — never a blank stage waiting on a later sync. Pictures
+     are JPG (shown by every phone/webview); if a JPG ever fails to
+     load, the same picture's WebP copy is tried instead. */
+  const cur=NAMAZ_STEPS.find(function(s){return s.id===NA.step;})||NAMAZ_STEPS[0];
   const steps=NAMAZ_STEPS.map(function(s,i){
     return '<button type="button" class="namaz-step'+(s.id===suggest?" suggested":"")+
-      '" data-namaz-step="'+s.id+'" aria-pressed="false" aria-label="'+
+      (s.id===cur.id?" active":"")+
+      '" data-namaz-step="'+s.id+'" aria-pressed="'+(s.id===cur.id)+'" aria-label="'+
       esc(s.label+" — "+s.desc)+'"><span class="n">'+(i+1)+'</span><span>'+
       '<span class="ar" dir="rtl" lang="ur">'+esc(s.urdu)+"</span></span></button>";
   }).join("");
   const imgs=NAMAZ_IMGS.map(function(im){
-    return '<img data-namaz-img="'+im.id+'" src="assets/'+im.id+'.webp" alt="'+
-      esc(im.alt)+'" decoding="async" draggable="false">';
+    const on=im.id===NA.img;
+    return '<img data-namaz-img="'+im.id+'"'+(on?' class="show"':"")+
+      ' src="assets/'+im.id+'.jpg" alt="'+esc(im.alt)+
+      '" width="560" height="560" loading="eager" decoding="async" draggable="false"'+
+      ' onerror="this.onerror=null;this.src=\'assets/'+im.id+'.webp\'">';
   }).join("");
   return '<section class="namaz-anim" aria-label="Namaz postures">'+
     '<div class="namaz-stage">'+
     '<div class="namaz-photos">'+imgs+'</div>'+
-    '<div class="namaz-caption" aria-live="polite"></div>'+
+    '<div class="namaz-caption" aria-live="polite"><span class="ar" dir="rtl" lang="ur">'+
+    esc(cur.urdu)+'</span></div>'+
     '</div>'+
     '<div><div class="namaz-anim-head"><h3><span class="ar" dir="rtl" lang="ur">نماز کی حالتیں</span></h3>'+
     '<p class="ar" dir="rtl" lang="ur" style="text-align:right;font-size:18px;line-height:2">ہر حالت کا اپنا بٹن ہے — بٹن دبائیں، بچہ اسی حالت میں چلا جائے گا۔</p></div>'+
     '<div class="namaz-steps">'+steps+'</div>'+
-    '<button type="button" class="btn gold namaz-next" data-namaz-next></button>'+
+    '<button type="button" class="btn gold namaz-next" data-namaz-next>'+
+    '<span class="ar" dir="rtl" lang="ur">اگلی حالت: '+
+    esc(NAMAZ_STEPS[(NAMAZ_STEPS.indexOf(cur)+1)%NAMAZ_STEPS.length].urdu)+
+    '</span> ←</button>'+
     '</div></section>';
 }
 function syncNamazPanels(){
