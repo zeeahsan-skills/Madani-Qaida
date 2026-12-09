@@ -537,6 +537,70 @@ table.report th{background:#eef6f0;color:var(--emerald2)}
 .extra-opt.wrong{background:#fde7e7;border-color:var(--red);color:#8e1414}
 .extra-quiz-fb{color:var(--emerald2);font-weight:700;min-height:26px}
 @media (max-width:640px){.extra-word{font-size:31px}.extra-arabic{padding:14px 8px}}
+/* ---------- Animated Namaz character (Namaz ke Sabaq only) ----------
+   One cartoon boy, drawn as an articulated vector figure: every posture
+   is a set of joint positions and the figure is interpolated between
+   them, so clicking a step visibly moves him into that posture (bows
+   into Ruku, goes down into Sajdah, sits up for Jalsa, turns his head
+   right then left for Salam). No audio. */
+.namaz-anim{
+  margin:0 0 16px;background:linear-gradient(180deg,#fffdf4,var(--paper2));
+  border:2px solid var(--gold);border-radius:18px;padding:16px;
+  display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);gap:16px;align-items:start;
+}
+.namaz-stage{
+  background:
+    radial-gradient(220px 150px at 50% 18%,rgba(231,198,90,.35),transparent 70%),
+    linear-gradient(180deg,#eaf5ee,#fdf6e3);
+  border:1.5px solid #cfe3d6;border-radius:16px;padding:6px 6px 0;overflow:hidden;
+}
+.namaz-stage svg{display:block;width:100%;height:auto}
+.namaz-caption{
+  text-align:center;font-weight:800;color:var(--emerald2);font-size:17px;
+  line-height:1.4;padding:2px 6px 10px;min-height:48px;
+}
+.namaz-caption .ar{color:var(--emerald2);font-size:27px;line-height:1.6}
+.namaz-caption small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.namaz-anim-head{text-align:right}
+.namaz-anim-head h3{color:var(--emerald2);font-size:clamp(18px,2.4vw,23px);line-height:1.3}
+.namaz-anim-head h3 .ar{color:var(--gold)}
+.namaz-anim-head p{color:var(--muted);line-height:1.55;margin:5px 0 12px;font-size:14.5px}
+.namaz-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:rtl}
+.namaz-step{
+  display:flex;align-items:center;gap:9px;text-align:left;min-height:52px;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:13px;
+  padding:8px 11px;color:var(--ink);font-weight:700;font-size:15px;line-height:1.25;
+}
+.namaz-step:hover{border-color:var(--gold)}
+.namaz-step .n{
+  flex:0 0 28px;height:28px;border-radius:50%;background:#efe3c2;color:var(--emerald2);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;
+}
+.namaz-step{justify-content:center}
+.namaz-step .ar{font-size:25px;line-height:1.5;color:var(--emerald2);font-weight:700}
+.namaz-step small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.namaz-step.suggested{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);background:#fdf3d3}
+.namaz-step.active{background:var(--emerald);border-color:var(--emerald2);color:#fff}
+.namaz-step.active .n{background:var(--gold);color:#3a2c00}
+.namaz-step.active .ar{color:var(--gold2)}
+.namaz-step.active small{color:#d7ecdf}
+.namaz-next{width:100%;margin-top:10px;font-size:16px;padding:12px 16px;border-radius:13px}
+@media (max-width:760px){
+  .namaz-anim{grid-template-columns:1fr;padding:12px;gap:12px}
+  .namaz-stage{max-width:350px;width:100%;margin:0 auto}
+  .namaz-step{min-height:50px;font-size:14px;padding:7px 9px}
+}
+@media (max-width:420px){.namaz-steps{grid-template-columns:1fr 1fr;gap:6px}
+  .namaz-step .n{flex-basis:24px;height:24px;font-size:12px}}
+/* TV: keep the whole panel compact inside the board's scroll area. */
+html[data-hatch-target="tv"] .namaz-anim{grid-template-columns:185px minmax(0,1fr);gap:10px;padding:10px;margin-bottom:10px}
+html[data-hatch-target="tv"] .namaz-anim-head h3{font-size:16px}
+html[data-hatch-target="tv"] .namaz-anim-head p{display:none}
+html[data-hatch-target="tv"] .namaz-caption{font-size:14px;min-height:38px;padding-bottom:6px}
+html[data-hatch-target="tv"] .namaz-steps{gap:6px;margin-top:8px}
+html[data-hatch-target="tv"] .namaz-step{min-height:38px;font-size:13px;padding:5px 8px}
+html[data-hatch-target="tv"] .namaz-step small{display:none}
+html[data-hatch-target="tv"] .namaz-next{margin-top:7px;padding:8px 12px;font-size:14px}
 /* ---------- Daal Jazm (applied throughout the app) ---------- */
 /* Scheherazade New is bundled locally so the Daal Jazm glyph renders
    identically on every screen, with no webfont dependency. */
@@ -1949,6 +2013,249 @@ const QA=QA_RAW.map(function(s,i){var p=s.split("|");return{n:i+1,lesson:+p[0],q
 "use strict";
 const $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ===== Animated Namaz character (Namaz ke Sabaq section only) =====
+   One original cartoon boy (kurta, shalwar, topi) drawn as a single
+   articulated vector figure. Each posture is a set of joint positions;
+   clicking a step button interpolates every joint from the current
+   posture to that step's posture, so he visibly bows into Ruku, goes
+   down into Sajdah, sits up for Jalsa/Attahiyat and turns his head
+   right then left for Salam. The same figure in every pose — no image
+   swaps, no copied pictures, and no audio. */
+const NAMAZ_STEPS=[
+  {id:"qiyam",    label:"Qiyam",     urdu:"قیام",       desc:"Standing — hands folded"},
+  {id:"ruku",     label:"Ruku",      urdu:"رکوع",       desc:"Bowing — hands on the knees"},
+  {id:"qawmah",   label:"Qawmah",    urdu:"قومہ",       desc:"Standing straight after Ruku"},
+  {id:"sajdah1",  label:"Sajdah",    urdu:"سجدہ",       desc:"First Sajdah — forehead on the ground"},
+  {id:"jalsa",    label:"Jalsa",     urdu:"جلسہ",       desc:"Sitting between the two Sajdahs"},
+  {id:"sajdah2",  label:"Sajdah 2",  urdu:"دوسرا سجدہ", desc:"Second Sajdah"},
+  {id:"attahiyat",label:"Attahiyat", urdu:"تحیات",    desc:"Sitting for Tashahhud — index finger raised"},
+  {id:"salam",    label:"Salam",     urdu:"سلام",       desc:"Turning the head right, then left"}
+];
+/* Joint positions per posture (side view, facing right, mat at y≈356).
+   hip/sh/head = body, el/ha = elbow/hand, kn/an/to = knee/ankle/toe,
+   N = near side, F = far side, turn = Salam head turn, finger = raised
+   index finger in Attahiyat. */
+const NAMAZ_POSES={
+  qiyam:{hip:[208,218],sh:[208,132],head:[208,90],
+    elN:[182,182],haN:[234,204],elF:[194,188],haF:[224,213],
+    knN:[215,286],anN:[215,344],toN:[243,348],knF:[194,286],anF:[194,344],toF:[220,348],turn:0,finger:0},
+  qawmah:{hip:[208,218],sh:[208,132],head:[208,90],
+    elN:[184,186],haN:[190,240],elF:[197,190],haF:[201,242],
+    knN:[215,286],anN:[215,344],toN:[243,348],knF:[194,286],anF:[194,344],toF:[220,348],turn:0,finger:0},
+  ruku:{hip:[158,202],sh:[252,200],head:[294,213],
+    elN:[238,252],haN:[197,288],elF:[227,257],haF:[183,290],
+    knN:[177,288],anN:[177,344],toN:[205,348],knF:[154,288],anF:[154,344],toF:[180,348],turn:0,finger:0},
+  sajdah:{hip:[146,252],sh:[232,296],head:[288,320],
+    elN:[252,338],haN:[309,346],elF:[235,340],haF:[290,338],
+    knN:[168,342],anN:[96,346],toN:[71,337],knF:[147,346],anF:[81,350],toF:[59,341],turn:0,finger:0},
+  jalsa:{hip:[176,298],sh:[186,204],head:[186,160],
+    elN:[162,254],haN:[228,306],elF:[175,258],haF:[213,314],
+    knN:[250,326],anN:[182,348],toN:[157,340],knF:[231,336],anF:[167,352],toF:[145,346],turn:0,finger:0},
+  attahiyat:{hip:[176,298],sh:[186,204],head:[186,160],
+    elN:[164,252],haN:[233,300],elF:[175,258],haF:[213,314],
+    knN:[250,326],anN:[182,348],toN:[157,340],knF:[231,336],anF:[167,352],toF:[145,346],turn:0,finger:1},
+  salam:{hip:[176,298],sh:[186,204],head:[186,160],
+    elN:[162,254],haN:[228,306],elF:[175,258],haF:[213,314],
+    knN:[250,326],anN:[182,348],toN:[157,340],knF:[231,336],anF:[167,352],toF:[145,346],turn:0,finger:0}
+};
+function namazPoseFor(stepId){
+  return NAMAZ_POSES[stepId==="sajdah1"||stepId==="sajdah2"?"sajdah":stepId];
+}
+/* Which posture belongs to each Namaz lesson, so the matching button is
+   outlined in gold when that lesson (e.g. Ruku ki Tasbeeh) is open. */
+const NAMAZ_LESSON_STEP={N1:"qiyam",N2:"qiyam",N3:"qiyam",N4:"qiyam",N5:"qiyam",N6:"qiyam",N7:"qiyam",
+  N8:"ruku",N9:"qawmah",N10:"qawmah",N11:"sajdah1",N12:"jalsa",N13:"sajdah2",
+  N14:"attahiyat",N15:"attahiyat",N16:"attahiyat",N17:"qiyam",N18:"salam"};
+function naClone(p){const o={turn:p.turn||0,finger:p.finger||0};
+  ["hip","sh","head","elN","haN","elF","haF","knN","anN","toN","knF","anF","toF"]
+  .forEach(function(k){o[k]=[p[k][0],p[k][1]];});return o;}
+const NA={step:"qiyam",pose:naClone(NAMAZ_POSES.qiyam),raf:0,timer:0,cap:""};
+function namazPanelHtml(suggest){
+  const steps=NAMAZ_STEPS.map(function(s,i){
+    return '<button type="button" class="namaz-step'+(s.id===suggest?" suggested":"")+
+      '" data-namaz-step="'+s.id+'" aria-pressed="false" aria-label="'+
+      esc(s.label+" — "+s.desc)+'"><span class="n">'+(i+1)+'</span><span>'+
+      '<span class="ar" dir="rtl" lang="ur">'+esc(s.urdu)+"</span></span></button>";
+  }).join("");
+  const limb=function(cls,w,color){return '<line class="'+cls+'" stroke="'+color+
+    '" stroke-width="'+w+'" stroke-linecap="round"/>';};
+  const out=function(cls,w){return limb(cls,w+7,"rgba(23,53,43,.30)");};
+  return '<section class="namaz-anim" aria-label="Animated Namaz character">'+
+    '<div class="namaz-stage">'+
+    '<svg viewBox="0 0 420 392" role="img" aria-label="Cartoon boy showing the postures of Namaz">'+
+      '<polygon points="58,354 362,354 394,382 26,382" fill="#0b5e4b"/>'+
+      '<polygon points="74,359 346,359 368,377 52,377" fill="#0e7a5a"/>'+
+      '<polygon points="92,363 328,363 342,373 78,373" fill="none" stroke="#e7c65a" stroke-width="2"/>'+
+      '<path d="M322,363 q14,5 0,10 M98,363 q-14,5 0,10" fill="none" stroke="#e7c65a" stroke-width="2"/>'+
+      '<ellipse class="na-shadow" cx="208" cy="358" rx="105" ry="9" fill="rgba(11,61,46,.18)"/>'+
+      /* far side limbs (behind the body) */
+      out("na-thighF",27)+out("na-shinF",22)+out("na-footF",12)+
+      limb("na-thighF",27,"#e9dcba")+limb("na-shinF",22,"#e9dcba")+limb("na-footF",12,"#eab887")+
+      out("na-upperF",22)+out("na-foreF",18)+
+      limb("na-upperF",22,"#0b5e4b")+limb("na-foreF",18,"#0b5e4b")+
+      '<circle class="na-handF" r="10" fill="#eab887"/>'+
+      /* kurta torso */
+      '<polygon class="na-kurta" fill="#0e7a5a" stroke="#0b3d2e" stroke-width="3" stroke-linejoin="round"/>'+
+      '<line class="na-trim" stroke="#e7c65a" stroke-width="4" stroke-linecap="round"/>'+
+      '<circle class="na-btn1" r="3.4" fill="#e7c65a"/><circle class="na-btn2" r="3.4" fill="#e7c65a"/>'+
+      '<circle class="na-btn3" r="3.4" fill="#e7c65a"/>'+
+      /* near side limbs */
+      out("na-thighN",29)+out("na-shinN",24)+out("na-footN",13)+
+      limb("na-thighN",29,"#fffaf0")+limb("na-shinN",24,"#fffaf0")+limb("na-footN",13,"#f2c79b")+
+      out("na-upperN",24)+out("na-foreN",20)+
+      limb("na-upperN",24,"#12805f")+limb("na-foreN",20,"#12805f")+
+      '<line class="na-finger" stroke="#f2c79b" stroke-width="7" stroke-linecap="round" opacity="0"/>'+
+      '<circle class="na-handN" r="11" fill="#f2c79b"/>'+
+      /* head: same boy in every posture */
+      '<g class="na-head">'+
+        '<circle cx="-25" cy="5" r="7.5" fill="#eab887"/>'+
+        '<circle r="33" fill="#f2c79b"/>'+
+        '<path d="M-33,-2 Q-34,-30 -8,-36 L-4,-14 Q-22,-16 -28,4 Z" fill="#4a2f1d"/>'+
+        '<g class="na-face">'+
+          '<ellipse cx="-9" cy="10" rx="6.5" ry="4.2" fill="#f0a08a" opacity=".65"/>'+
+          '<ellipse cx="26" cy="10" rx="6.5" ry="4.2" fill="#f0a08a" opacity=".65"/>'+
+          '<circle cx="3" cy="-1" r="3.6" fill="#26302b"/><circle cx="20" cy="-1" r="3.6" fill="#26302b"/>'+
+          '<path d="M-2,-9 Q3,-12 8,-9 M15,-9 Q20,-12 25,-9" fill="none" stroke="#4a2f1d" stroke-width="2.4" stroke-linecap="round"/>'+
+          '<path d="M12,3 Q16,7 12,10" fill="none" stroke="#d99a68" stroke-width="2.4" stroke-linecap="round"/>'+
+          '<path d="M4,14 Q12,20 21,13" fill="none" stroke="#8a4b2a" stroke-width="2.8" stroke-linecap="round"/>'+
+        '</g>'+
+        '<path d="M-34,-6 Q-33,-37 0,-38 Q33,-37 34,-6 Q17,-14 0,-14 Q-17,-14 -34,-6 Z" '+
+          'fill="#fffaf0" stroke="#c9a227" stroke-width="2.5" stroke-linejoin="round"/>'+
+        '<path d="M-34,-6 Q-17,-14 0,-14 Q17,-14 34,-6" fill="none" stroke="#c9a227" stroke-width="4"/>'+
+      '</g>'+
+    '</svg>'+
+    '<div class="namaz-caption" aria-live="polite"></div>'+
+    '</div>'+
+    '<div><div class="namaz-anim-head"><h3><span class="ar" dir="rtl" lang="ur">نماز کی حالتیں</span></h3>'+
+    '<p class="ar" dir="rtl" lang="ur" style="text-align:right;font-size:18px;line-height:2">ہر حالت کا اپنا بٹن ہے — بٹن دبائیں، بچہ اسی حالت میں چلا جائے گا۔</p></div>'+
+    '<div class="namaz-steps">'+steps+'</div>'+
+    '<button type="button" class="btn gold namaz-next" data-namaz-next></button>'+
+    '</div></section>';
+}
+function naSetLine(panel,cls,a,b){
+  panel.querySelectorAll("."+cls).forEach(function(el){
+    el.setAttribute("x1",a[0]);el.setAttribute("y1",a[1]);
+    el.setAttribute("x2",b[0]);el.setAttribute("y2",b[1]);});
+}
+function naRenderPanel(panel){
+  const p=NA.pose;
+  naSetLine(panel,"na-thighF",p.hip,p.knF);naSetLine(panel,"na-shinF",p.knF,p.anF);
+  naSetLine(panel,"na-footF",p.anF,p.toF);
+  naSetLine(panel,"na-upperF",p.sh,p.elF);naSetLine(panel,"na-foreF",p.elF,p.haF);
+  naSetLine(panel,"na-thighN",p.hip,p.knN);naSetLine(panel,"na-shinN",p.knN,p.anN);
+  naSetLine(panel,"na-footN",p.anN,p.toN);
+  naSetLine(panel,"na-upperN",p.sh,p.elN);naSetLine(panel,"na-foreN",p.elN,p.haN);
+  const handF=panel.querySelector(".na-handF"),handN=panel.querySelector(".na-handN");
+  handF.setAttribute("cx",p.haF[0]);handF.setAttribute("cy",p.haF[1]);
+  handN.setAttribute("cx",p.haN[0]);handN.setAttribute("cy",p.haN[1]);
+  const finger=panel.querySelector(".na-finger");
+  finger.setAttribute("x1",p.haN[0]+2);finger.setAttribute("y1",p.haN[1]-4);
+  finger.setAttribute("x2",p.haN[0]);finger.setAttribute("y2",p.haN[1]-4-24*(p.finger||0));
+  finger.setAttribute("opacity",p.finger||0);
+  /* kurta: a tapered shape along shoulder→hip, flared at the hem */
+  const ax=p.sh[0]-p.hip[0],ay=p.sh[1]-p.hip[1],len=Math.hypot(ax,ay)||1;
+  const ux=ax/len,uy=ay/len,px=-uy,py=ux; /* p = front side */
+  const pt=function(base,along,side){return (base[0]+ux*along+px*side).toFixed(1)+","+
+    (base[1]+uy*along+py*side).toFixed(1);};
+  panel.querySelector(".na-kurta").setAttribute("points",
+    [pt(p.sh,6,-27),pt(p.sh,6,27),pt(p.hip,-16,37),pt(p.hip,-22,0),pt(p.hip,-16,-37)].join(" "));
+  const trim=panel.querySelector(".na-trim");
+  const t1=pt(p.sh,2,14).split(","),t2=pt(p.hip,-12,20).split(",");
+  trim.setAttribute("x1",t1[0]);trim.setAttribute("y1",t1[1]);
+  trim.setAttribute("x2",t2[0]);trim.setAttribute("y2",t2[1]);
+  [0.22,0.48,0.74].forEach(function(f,i){
+    const b=panel.querySelector(".na-btn"+(i+1));
+    const c=pt(p.sh,-len*f,17).split(",");
+    b.setAttribute("cx",c[0]);b.setAttribute("cy",c[1]);});
+  const shadow=panel.querySelector(".na-shadow");
+  shadow.setAttribute("cx",(p.hip[0]+p.head[0])/2);
+  /* head follows the neck direction; Salam adds the sideways turn */
+  const hx=p.head[0]-p.sh[0],hy=p.head[1]-p.sh[1],hl=Math.hypot(hx,hy)||1;
+  const ang=Math.atan2(hx/hl,-hy/hl)*180/Math.PI+(p.turn||0)*10;
+  panel.querySelector(".na-head").setAttribute("transform",
+    "translate("+(p.head[0]+(p.turn||0)*6)+" "+p.head[1]+") rotate("+ang.toFixed(1)+")");
+  panel.querySelector(".na-face").setAttribute("transform",
+    "translate("+((p.turn||0)*17).toFixed(1)+" "+(Math.abs(p.turn||0)*2).toFixed(1)+")");
+}
+function syncNamazPanels(){
+  const step=NAMAZ_STEPS.find(function(s){return s.id===NA.step;})||NAMAZ_STEPS[0];
+  const idx=NAMAZ_STEPS.indexOf(step),next=NAMAZ_STEPS[(idx+1)%NAMAZ_STEPS.length];
+  const cap=NA.cap||('<span class="ar" dir="rtl" lang="ur">'+step.urdu+"</span>");
+  document.querySelectorAll(".namaz-anim").forEach(function(panel){
+    naRenderPanel(panel);
+    panel.querySelectorAll("[data-namaz-step]").forEach(function(b){
+      const on=b.dataset.namazStep===NA.step;
+      b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+    const capEl=panel.querySelector(".namaz-caption");
+    if(capEl&&capEl.dataset.cap!==cap){capEl.dataset.cap=cap;capEl.innerHTML=cap;}
+    const nb=panel.querySelector("[data-namaz-next]");
+    if(nb){nb.innerHTML=idx===NAMAZ_STEPS.length-1?
+      '<span class="ar" dir="rtl" lang="ur">دوبارہ شروع: '+next.urdu+"</span>":
+      '<span class="ar" dir="rtl" lang="ur">اگلی حالت: '+next.urdu+"</span> ←";}
+  });
+}
+function naLerp(a,b,t){
+  const o={turn:(a.turn||0)+((b.turn||0)-(a.turn||0))*t,
+           finger:(a.finger||0)+((b.finger||0)-(a.finger||0))*t};
+  ["hip","sh","head","elN","haN","elF","haF","knN","anN","toN","knF","anF","toF"]
+  .forEach(function(k){o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];});
+  return o;
+}
+function naPlay(frames){
+  cancelAnimationFrame(NA.raf);clearTimeout(NA.timer);
+  const reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i=0;
+  function run(){
+    if(i>=frames.length){NA.cap="";syncNamazPanels();return;}
+    const fr=frames[i++],from=naClone(NA.pose),to=naClone(fr.to);
+    if(fr.cap!==undefined)NA.cap=fr.cap;
+    let dist=0;
+    ["hip","sh","head","haN","knN"].forEach(function(k){
+      dist=Math.max(dist,Math.hypot(to[k][0]-from[k][0],to[k][1]-from[k][1]));});
+    const dur=reduced?0:(fr.dur||Math.max(650,Math.min(1350,520+dist*2.4)));
+    if(!dur){NA.pose=to;syncNamazPanels();
+      NA.timer=setTimeout(run,fr.hold||0);return;}
+    const t0=performance.now();
+    (function tick(now){
+      let t=Math.min(1,(now-t0)/dur);
+      t=t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; /* easeInOutCubic */
+      NA.pose=naLerp(from,to,t);syncNamazPanels();
+      if(t<1)NA.raf=requestAnimationFrame(tick);
+      else NA.timer=setTimeout(run,fr.hold||0);
+    })(t0);
+  }
+  run();
+}
+function goNamazStep(stepId){
+  const prev=NA.step;NA.step=stepId;NA.cap="";
+  const target=namazPoseFor(stepId);
+  let frames;
+  if(stepId==="salam"){
+    const base=naClone(target),right=naClone(target),left=naClone(target);
+    right.turn=1;left.turn=-1;
+    frames=[{to:base},
+      {to:right,dur:650,hold:600,cap:'<span class="ar" dir="rtl" lang="ur">سلام — دائیں طرف</span>'},
+      {to:left,dur:950,hold:600,cap:'<span class="ar" dir="rtl" lang="ur">سلام — بائیں طرف</span>'},
+      {to:base,dur:650}];
+  }else if((stepId==="sajdah2"&&prev==="sajdah1")||(stepId==="sajdah1"&&prev==="sajdah2")){
+    /* same posture twice: sit up through Jalsa, then go down again */
+    frames=[{to:NAMAZ_POSES.jalsa},{to:target}];
+  }else{
+    frames=[{to:target}];
+  }
+  syncNamazPanels();naPlay(frames);
+}
+document.addEventListener("click",function(e){
+  const b=e.target.closest?e.target.closest("[data-namaz-step]"):null;
+  if(b){goNamazStep(b.dataset.namazStep);return;}
+  const n=e.target.closest?e.target.closest("[data-namaz-next]"):null;
+  if(n){
+    const idx=NAMAZ_STEPS.findIndex(function(s){return s.id===NA.step;});
+    goNamazStep(NAMAZ_STEPS[(idx+1)%NAMAZ_STEPS.length].id);
+  }
+});
 /* Session state (kept in memory; export/import in Content Manager to carry it between sessions) */
 const S={
   mode:"modes", lessonIdx:1, pageIdx:0, zoom:1,
@@ -2169,7 +2476,7 @@ function renderTeacher(){
   else if(isExtra(les)){const d=document.createElement("div");d.innerHTML=buildExtraHtml(les,S.pageIdx);content.appendChild(d);}
   content.appendChild(tilesGrid(pg,false));
   if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.pageIdx);content.appendChild(d);}
-  applyZoom();drawStrokes();
+  applyZoom();drawStrokes();syncNamazPanels();
   if(typeof syncChhotaWord==="function")syncChhotaWord();
 }
 $("completeBtn").addEventListener("click",function(){
@@ -2706,7 +3013,7 @@ function renderStudentPractice(){
     $("activityHelp").textContent="⭐ Revision: tap each card to highlight it, read it aloud and check its name. Shuffle for a new mix from lessons you have opened.";
     startRevision(body,controls);
   }
-  renderStudentStats();
+  renderStudentStats();syncNamazPanels();
 }
 function startIdentify(body,controls){
   let pool=studentPage().items.filter(function(i){return i.label;});
@@ -3091,7 +3398,8 @@ function buildExtraHtml(les,pageIdx){
   }else{
     phrases=cfg.phrases;pron=cfg.pron;trans=cfg.trans;explain=cfg.explain;source=cfg.source;
   }
-  let html='<div class="extra-lesson">'+head;
+  let html=(les.section==="namaz"&&pageIdx===0?namazPanelHtml(NAMAZ_LESSON_STEP[les.code]):"")+
+    '<div class="extra-lesson">'+head;
   if(pageIdx===0||cfg.surahs){
     html+='<div class="extra-arabic" aria-label="Complete Arabic text">'+extraWordsHtml(phrases,les.code)+"</div>"+
       '<p class="extra-word-info" aria-live="polite">Tap any word above to highlight it and see its Urdu meaning.</p>'+
@@ -3172,12 +3480,17 @@ function renderExtraSections(containerId){
     wrap.innerHTML='<h3 class="extra-section-title">'+esc(sec.title)+
       ' <span class="ar" dir="rtl" lang="ur">'+esc(sec.urdu)+"</span></h3>"+
       '<p class="muted" style="margin:0 0 12px;line-height:1.6">'+esc(sec.desc)+"</p>";
+    if(sec.id==="namaz"){
+      const panel=document.createElement("div");
+      panel.innerHTML=namazPanelHtml(null);wrap.appendChild(panel.firstChild);
+    }
     const grid=document.createElement("div");grid.className="lesson-grid";
     EXTRA.forEach(function(les){
       if(les.section===sec.id)grid.appendChild(extraCard(les,extraIndex(les.code)));
     });
     wrap.appendChild(grid);box.appendChild(wrap);
   });
+  syncNamazPanels();
 }
 function openExtraReport(){
   let rows="";
