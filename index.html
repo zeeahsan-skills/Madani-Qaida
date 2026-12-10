@@ -615,26 +615,44 @@ table.report th{background:#eef6f0;color:var(--emerald2)}
    (picture + every button) stays in one view. */
 @media (max-height:1020px){.namaz-anim-head p{display:none}
   .namaz-anim-head{margin-bottom:8px}}
-/* Phones: still side by side — picture left, compact button column
-   right — so a button is never a scroll away from the boy. */
+/* Phones: the screen is small, so the panel stacks — the boy's picture
+   on TOP at the maximum size the panel allows, fully visible, and the
+   posture buttons BELOW it as one compact strip: four per row, two
+   rows in all (RTL order: قیام first at top-right), small but still
+   readable and tappable. Salam's دائیں / بائیں options and اگلی حالت
+   follow in the same below-picture strip. */
 @media (max-width:760px){
-  .namaz-anim{grid-template-columns:minmax(0,1fr) 138px;padding:10px;gap:10px}
-  .namaz-photos{width:100%}
-  .namaz-caption{min-height:38px;padding-bottom:6px}
+  .namaz-anim{grid-template-columns:minmax(0,1fr);padding:10px;gap:8px}
+  .namaz-photos{width:min(100%,520px)}
+  .namaz-caption{min-height:36px;padding-bottom:5px}
   .namaz-caption .ar{font-size:22px}
-  .namaz-anim-head h3{font-size:17px}
+  .namaz-anim-head{text-align:center}
+  .namaz-anim-head h3{font-size:16px}
   .namaz-anim-head p{display:none}
-  .namaz-anim-head{margin-bottom:8px}
-  .namaz-step{min-height:42px;font-size:14px;padding:5px 7px;gap:6px}
-  .namaz-step .ar{font-size:21px}
-  .namaz-step .n{flex-basis:23px;height:23px;font-size:12px}
-  .namaz-salam-opt{min-height:48px;padding:4px 4px}
-  .namaz-salam-opt .ar{font-size:19px;line-height:1.45}
-  .namaz-next{font-size:14.5px;padding:9px 8px}
+  .namaz-anim-head{margin-bottom:6px}
+  /* All nine buttons in two rows: the controls box becomes a 5-column
+     RTL grid, the step buttons flow into it directly (display:contents),
+     and اگلی حالت takes the last two columns of the second row.
+     Salam's options, when opened, sit in their own row underneath. */
+  .namaz-anim>div:last-child{display:grid;grid-template-columns:repeat(5,1fr);
+    gap:6px;direction:rtl}
+  .namaz-anim-head{grid-column:1/-1}
+  .namaz-steps{display:contents}
+  .namaz-step{min-height:48px;font-size:13px;padding:4px 2px;gap:0}
+  .namaz-step .ar{font-size:clamp(16px,4.6vw,20px);line-height:1.35}
+  .namaz-step .n{display:none}
+  .namaz-next{grid-column:span 2;order:1;min-height:48px;width:auto;
+    font-size:14px;padding:4px 4px;margin-top:0}
+  .namaz-salam-opts{grid-column:1/-1;order:2;gap:6px;margin-top:0}
+  .namaz-salam-opt{min-height:44px;padding:4px 4px}
+  .namaz-salam-opt .ar{font-size:19px;line-height:1.4}
 }
 @media (max-width:380px){
-  .namaz-anim{grid-template-columns:minmax(0,1fr) 122px;gap:8px;padding:8px}
-  .namaz-step .n{display:none}
+  .namaz-anim{gap:7px;padding:8px}
+  .namaz-anim>div:last-child{gap:5px}
+  .namaz-step{min-height:46px;padding:3px 1px}
+  .namaz-step .ar{font-size:16.5px}
+  .namaz-next{min-height:46px}
 }
 /* TV: keep the whole panel compact inside the board's scroll area. */
 html[data-hatch-target="tv"] .namaz-anim{grid-template-columns:minmax(0,420px) 205px;gap:10px;padding:10px;margin-bottom:10px}
