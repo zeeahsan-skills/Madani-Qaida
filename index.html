@@ -1036,6 +1036,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <div class="cb-row">
         <button type="button" class="btn small" data-cb-tool="pen" aria-pressed="true"><span aria-hidden="true">✏️</span> Pen</button>
         <button type="button" class="btn small" data-cb-tool="eraser" aria-pressed="false"><span aria-hidden="true">🧽</span> Eraser</button>
+        <button type="button" class="btn small" id="cbCleanToggle" aria-pressed="true" title="ON: rukne par select kiya hua word saaf Qaida writing mein aa jayega. OFF: tumhari apni handwriting waisi hi rahegi."><span aria-hidden="true">✨</span> Saaf Writing: ON</button>
         <span class="cb-sep" aria-hidden="true"></span>
         <button type="button" class="cb-swatch" data-cb-color="#212121" style="background:#212121" aria-label="Black pen" title="Black" aria-pressed="true"></button>
         <button type="button" class="cb-swatch" data-cb-color="#d32f2f" style="background:#d32f2f" aria-label="Red pen" title="Red" aria-pressed="false"></button>
@@ -3671,7 +3672,7 @@ $("sideTypoReport").addEventListener("click",openTypographyReport);
    main annotation layer: clearing this board never clears the lesson
    board, and vice versa. Writing is kept when the board is closed and
    reopened in the session, until erased or cleared. */
-const CB={open:false,tool:"pen",color:"#212121",size:10,
+const CB={open:false,tool:"pen",color:"#212121",size:10,clean:true,
   strokes:[],drawing:null,pos:null,opener:null,savedScroll:null,cssW:0,cssH:0};
 /* Split Word + Board state (implementation after the Chhota Board code
    below). SPLIT_ZOOM is the mobile zoom level at which zooming into a
@@ -3872,6 +3873,7 @@ function undoChhotaStroke(){
    selected in the lesson / shown in the board's word chip.) */
 let cbCleanTimer=null;
 function scheduleCleanWord(){
+  if(!CB.clean)return; /* OFF: handwriting stays as written */
   clearTimeout(cbCleanTimer);
   cbCleanTimer=setTimeout(function(){
     if(CB.drawing||!CB.open)return;
@@ -3894,6 +3896,13 @@ $("chhotaBtn").addEventListener("click",function(e){toggleChhotaBoard(e.currentT
 $("chhotaBtnFoot").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("chhotaBtnFloat").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("cbClose").addEventListener("click",closeChhotaBoard);
+$("cbCleanToggle").addEventListener("click",function(){
+  CB.clean=!CB.clean;
+  this.setAttribute("aria-pressed",String(CB.clean));
+  this.innerHTML="<span aria-hidden=\"true\">✨</span> Saaf Writing: "+(CB.clean?"ON":"OFF");
+  if(CB.clean)scheduleCleanWord(); /* clean up what is already written */
+  else clearTimeout(cbCleanTimer);
+});
 $("cbUndo").addEventListener("click",undoChhotaStroke);
 $("cbClear").addEventListener("click",function(){
   CB.strokes.length=0;drawChhota();
