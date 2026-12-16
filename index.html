@@ -3780,6 +3780,20 @@ function drawChhota(){
   cbCtx.setTransform(dpr,0,0,dpr,0,0);
   cbCtx.clearRect(0,0,CB.cssW,CB.cssH);
   CB.strokes.forEach(function(st){
+    if(st.type==="word"){
+      /* Clean printed Qaida word replacing the handwriting. */
+      cbCtx.save();
+      cbCtx.fillStyle=st.color||"#0b3d2e";
+      cbCtx.textAlign="center";cbCtx.textBaseline="middle";
+      cbCtx.direction="rtl";
+      let fs=Math.min(CB.cssH*0.62,190);
+      const fontOf=function(s){return s+"px \"Qaida IndoPak\",\"Qaida Naskh\",\"Amiri\",\"Traditional Arabic\",serif";};
+      cbCtx.font=fontOf(fs);
+      const tw=cbCtx.measureText(st.text).width;
+      if(tw>CB.cssW*0.92){fs=Math.max(28,fs*(CB.cssW*0.92)/tw);cbCtx.font=fontOf(fs);}
+      cbCtx.fillText(st.text,CB.cssW/2,CB.cssH/2);
+      cbCtx.restore();return;
+    }
     cbCtx.save();cbCtx.lineCap="round";cbCtx.lineJoin="round";
     cbCtx.lineWidth=Math.max(1,(st.sizeNorm||0.025)*CB.cssW);
     if(st.tool==="eraser"){
@@ -3848,7 +3862,26 @@ function toggleChhotaBoard(opener){
   if(CB.open)closeChhotaBoard();else openChhotaBoard(opener);
 }
 function undoChhotaStroke(){
-  if(CB.strokes.pop())drawChhota();
+  const top=CB.strokes.pop();
+  if(top&&top.type==="word"&&top.prev)CB.strokes=top.prev;
+  if(top)drawChhota();
+}
+/* After the teacher writes and pauses, replace the handwriting with the
+   selected lesson word in clean printed Qaida writing. (True handwriting
+   recognition is not possible offline; the word taken is the one
+   selected in the lesson / shown in the board's word chip.) */
+let cbCleanTimer=null;
+function scheduleCleanWord(){
+  clearTimeout(cbCleanTimer);
+  cbCleanTimer=setTimeout(function(){
+    if(CB.drawing||!CB.open)return;
+    const word=($("cbWord").textContent||"").trim();
+    if(!word)return;
+    const pen=CB.strokes.filter(function(s){return s.type!=="word"&&s.tool==="pen";});
+    if(!pen.length)return;
+    CB.strokes=[{type:"word",text:word,color:"#0b3d2e",prev:CB.strokes.slice()}];
+    drawChhota();
+  },1400);
 }
 function refreshChhotaBoard(){
   if(!CB.open||$("teacherView").classList.contains("hidden"))return;
@@ -3910,7 +3943,11 @@ cbCanvasEl.addEventListener("pointermove",function(e){
   drawChhota();
 });
 ["pointerup","pointercancel"].forEach(function(ev){
-  cbCanvasEl.addEventListener(ev,function(){CB.drawing=null;});});
+  cbCanvasEl.addEventListener(ev,function(){
+    const wasPen=CB.drawing&&CB.drawing.tool==="pen";
+    CB.drawing=null;
+    if(wasPen)scheduleCleanWord();
+  });});
 /* Drag the board by its top bar (close button excluded). */
 let cbDrag=null;
 $("cbHead").addEventListener("pointerdown",function(e){
