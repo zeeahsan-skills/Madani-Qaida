@@ -85,7 +85,7 @@ h1,h2,h3{margin:0}
 .mode-card .btn{font-size:17px;padding:13px 30px;border-radius:14px;width:100%}
 .mode-foot{text-align:center;color:var(--muted);font-size:13.5px;padding:14px 16px 30px;line-height:1.6}
 .mode-foot a{color:var(--emerald);font-weight:600}
-/* ---------- Student bookmarks (Aahil / Zehan / Bakr) ----------
+/* ---------- Student bookmarks (Aahil / Zohan / Abu Bakar) ----------
    Home page only (the rail lives inside #modeView): three small buttons
    fixed on the left edge, one per student. Tapping a name opens Teacher
    Mode straight at that student's bookmarked lesson page; the small line
@@ -103,7 +103,7 @@ h1,h2,h3{margin:0}
   color:var(--muted);text-align:center;line-height:1.2;
 }
 .bm-btn{
-  width:72px;min-height:64px;padding:6px 4px;border-radius:12px;
+  width:88px;min-height:64px;padding:6px 4px;border-radius:12px;
   border:1px solid var(--line);background:var(--paper);color:var(--emerald2);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   font-weight:700;
@@ -111,13 +111,13 @@ h1,h2,h3{margin:0}
 .bm-btn:hover{border-color:var(--gold)}
 .bm-btn:active{background:#fdf3d3}
 .bm-btn .bm-ico{font-size:19px;line-height:1.15}
-.bm-btn .bm-name{font-size:13.5px;line-height:1.15}
+.bm-btn .bm-name{font-size:13.5px;line-height:1.15;text-align:center;white-space:nowrap}
 .bm-btn .bm-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600;text-align:center}
 .bm-btn.has-bm{background:linear-gradient(180deg,#fdf3d3,#f7e7b8);border-color:var(--gold)}
 .bm-btn.has-bm .bm-sub{color:#7a5d00}
-@media (min-width:761px){#modeView .wrap{padding-left:104px}}
+@media (min-width:761px){#modeView .wrap{padding-left:120px}}
 html[data-hatch-target="tv"] .bookmark-rail{left:48px}
-html[data-hatch-target="tv"] #modeView .wrap{padding-left:156px}
+html[data-hatch-target="tv"] #modeView .wrap{padding-left:164px}
 @media (max-width:760px){
   .bookmark-rail{
     position:static;transform:none;flex-direction:row;flex-wrap:wrap;
@@ -940,8 +940,8 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
     <div class="bookmark-rail" role="group" aria-label="Student bookmarks — tap a name to open that student's saved lesson page">
       <div class="bm-head" aria-hidden="true">Bookmarks</div>
       <button type="button" class="bm-btn" data-bookmark-student="aahil"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Aahil</span><span class="bm-sub">abhi nahi</span></button>
-      <button type="button" class="bm-btn" data-bookmark-student="zehan"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Zehan</span><span class="bm-sub">abhi nahi</span></button>
-      <button type="button" class="bm-btn" data-bookmark-student="bakr"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Bakr</span><span class="bm-sub">abhi nahi</span></button>
+      <button type="button" class="bm-btn" data-bookmark-student="zohan"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Zohan</span><span class="bm-sub">abhi nahi</span></button>
+      <button type="button" class="bm-btn" data-bookmark-student="abu-bakar"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Abu Bakar</span><span class="bm-sub">abhi nahi</span></button>
     </div>
     <div class="mode-grid">
       <div class="card mode-card">
@@ -1022,7 +1022,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         </div>
         <span class="chip" id="bookPageChip"></span>
         <button class="btn small" id="completeBtn" aria-pressed="false">✓ Mark lesson complete</button>
-        <button class="btn small gold" id="bookmarkBtn" aria-pressed="false" title="Bookmark lagayein — poora page ya exact word, Aahil, Zehan ya Bakr ke liye">🔖 Bookmark</button>
+        <button class="btn small gold" id="bookmarkBtn" aria-pressed="false" title="Bookmark lagayein — poora page ya exact word, Aahil, Zohan ya Abu Bakar ke liye">🔖 Bookmark</button>
       </div>
       <div class="bm-banner hidden" id="bmBanner" role="status">
         <span class="bm-banner-txt">🔖 <b>Word par bookmark:</b> jis word par class chhori thi, <b>us word par tap karein</b> — phir bachay ka naam chunein.</span>
@@ -2398,7 +2398,7 @@ function toast(msg,ms){const t=$("toast");t.textContent=msg;t.classList.add("sho
 function curLesson(){return ALL[S.lessonIdx];}
 function curPage(){return curLesson().pages[S.pageIdx];}
 
-/* ---------- Student bookmarks (Aahil / Zehan / Bakr) ----------
+/* ---------- Student bookmarks (Aahil / Zohan / Abu Bakar) ----------
    One bookmark per student, of either kind:
    - PAGE bookmark: the whole lesson page where his class ended.
    - WORD bookmark: the exact word on that page where class stopped.
@@ -2417,11 +2417,13 @@ function curPage(){return curLesson().pages[S.pageIdx];}
    unavailable (private window, blocked), the bookmark still works
    for this session and the teacher is told plainly that it could
    not be saved. Page-only bookmarks saved before word bookmarks
-   existed keep working as page bookmarks. */
+   existed keep working as page bookmarks, and a bookmark saved
+   under a student's old id (before the name correction) is moved
+   to his new id on load, so it is never lost. */
 const BM_STUDENTS=[
   {id:"aahil",name:"Aahil"},
-  {id:"zehan",name:"Zehan"},
-  {id:"bakr",name:"Bakr"}
+  {id:"zohan",name:"Zohan",oldId:"zehan"},
+  {id:"abu-bakar",name:"Abu Bakar",oldId:"bakr"}
 ];
 const BM_KEY="madani-qaida-bookmarks-v1";
 let bmStore=null;    /* loaded once, then kept in memory and written through */
@@ -2435,6 +2437,19 @@ function bmLoad(){
     if(raw){const parsed=JSON.parse(raw);
       if(parsed&&typeof parsed==="object")bmStore=parsed;}
   }catch(e){/* storage blocked: session-only bookmarks */}
+  /* Name correction: move any bookmark saved under a student's old
+     id to his new id (the newer save wins if both somehow exist),
+     then write the cleaned store back so the old id is gone. */
+  let migrated=false;
+  BM_STUDENTS.forEach(function(st){
+    if(!st.oldId||!bmStore[st.oldId])return;
+    const oldBm=bmStore[st.oldId],newBm=bmStore[st.id];
+    if(!newBm||String(oldBm.savedAt||"")>String(newBm.savedAt||""))
+      bmStore[st.id]=oldBm;
+    delete bmStore[st.oldId];
+    migrated=true;
+  });
+  if(migrated)bmPersist();
   return bmStore;
 }
 function bmPersist(){
@@ -2476,7 +2491,7 @@ function bmDate(iso){
   if(isNaN(d))return "";
   return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 }
-function bmStudent(id){return BM_STUDENTS.find(function(x){return x.id===id;});}
+function bmStudent(id){return BM_STUDENTS.find(function(x){return x.id===id||x.oldId===id;});}
 /* The tappable words of one kind on the teacher board, in page order. */
 function bmWordEls(kind){
   const content=$("boardContent");if(!content)return[];
@@ -2607,7 +2622,7 @@ function syncBookmarkBtn(){
         return h.st.name+(h.r.word?" (word: "+h.r.word.text+")":" (poora page)");
       }).join(", ")+
       " ke liye bookmark hai. Tap karke page ya word par naya bookmark lagayein."
-    : "Bookmark lagayein — poora page ya exact word, Aahil, Zehan ya Bakr ke liye";
+    : "Bookmark lagayein — poora page ya exact word, Aahil, Zohan ya Abu Bakar ke liye";
 }
 /* Bookmark mode: banner hint + dashed outline on every word; the
    drawing canvas is switched off (Select tool) so words are tappable
