@@ -137,6 +137,66 @@ html[data-hatch-target="tv"] #modeView .wrap{padding-left:156px}
 .bm-pick-btn:hover{border-color:var(--gold);background:#fdf6e3}
 .bm-pick-name{font-size:18px;font-weight:800;color:var(--emerald2)}
 .bm-pick-sub{font-size:13.5px;color:var(--muted);line-height:1.45;font-weight:600}
+/* Word bookmark: the exact word a class stopped at. In bookmark mode
+   (teacher tapped 🔖 then "Word par bookmark") every tappable word on
+   the board gets a dashed gold outline and the banner below the board
+   head says what to tap. A saved word bookmark stays marked on its
+   tile / continuous-text word with a gold frame and a 🔖 name badge,
+   so opening the student's bookmark shows at once where class ended.
+   The badge is a ::after pill, never DOM text, so split-word reading
+   of the word itself is untouched. */
+.bm-banner{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:12px 20px 0;padding:12px 16px;border-radius:14px;
+  background:linear-gradient(180deg,#fdf3d3,#f7e7b8);
+  border:2px dashed var(--gold);color:#5c4700;
+  font-size:15.5px;font-weight:600;line-height:1.55;
+}
+.bm-banner .bm-banner-txt{flex:1;min-width:220px}
+.bm-banner .btn{background:var(--paper)}
+.board-card.bm-mode .tile{outline:2px dashed var(--gold);outline-offset:2px}
+.board-card.bm-mode .extra-word{outline:2px dashed var(--gold);outline-offset:1px}
+.tile.bm-word{
+  border-color:var(--gold);
+  background:linear-gradient(180deg,#fff3cd,#f7e7b8);
+  box-shadow:0 0 0 3px var(--gold2),0 8px 20px rgba(201,162,39,.35);
+}
+.extra-word.bm-word{
+  position:relative;background:#f7e7b8;border-radius:10px;
+  box-shadow:inset 0 -5px 0 var(--gold),0 0 0 2.5px var(--gold2);
+}
+.tile.bm-word::after,.extra-word.bm-word::after{
+  content:"🔖 " attr(data-bm-names);
+  position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
+  font-family:"Lexend",system-ui,sans-serif;font-size:11.5px;font-weight:800;
+  line-height:1.5;color:#3a2c00;background:var(--gold2);
+  border:1.5px solid var(--gold);border-radius:999px;padding:1px 9px;
+  box-shadow:0 3px 10px rgba(11,61,46,.25);
+}
+.tile.bm-word::after{top:6px;left:6px}
+.extra-word.bm-word::after{top:-15px;inset-inline-start:-4px;font-size:10.5px;padding:0 8px}
+@keyframes bmPulse{
+  0%,100%{box-shadow:0 0 0 3px var(--gold2),0 8px 20px rgba(201,162,39,.35)}
+  50%{box-shadow:0 0 0 11px rgba(231,198,90,.55),0 8px 24px rgba(201,162,39,.5)}
+}
+.bm-reveal{animation:bmPulse .8s ease-in-out 4}
+@keyframes bmPageFlash{
+  0%,100%{box-shadow:var(--shadow)}
+  30%,70%{box-shadow:0 0 0 5px var(--gold2),var(--shadow)}
+}
+.board-card.bm-page-flash{animation:bmPageFlash 1.6s ease-in-out 1}
+@media (prefers-reduced-motion:reduce){
+  .bm-reveal,.board-card.bm-page-flash{animation:none}
+}
+/* Picker: the chosen word, shown big before the student's name. */
+.bm-pick-word{
+  font-family:"Qaida IndoPak","Qaida Naskh","Amiri","Traditional Arabic",serif;
+  font-size:clamp(40px,7vw,58px);line-height:1.7;font-weight:700;
+  text-align:center;color:var(--emerald2);
+  background:linear-gradient(180deg,#fff3cd,#f7e7b8);
+  border:2px solid var(--gold);border-radius:16px;
+  padding:6px 14px;margin-top:14px;overflow-wrap:break-word;
+}
 /* ---------- Teacher layout ---------- */
 .topbar{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -962,7 +1022,11 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         </div>
         <span class="chip" id="bookPageChip"></span>
         <button class="btn small" id="completeBtn" aria-pressed="false">✓ Mark lesson complete</button>
-        <button class="btn small gold" id="bookmarkBtn" aria-pressed="false" title="Is page par bookmark lagayein — Aahil, Zehan ya Bakr, jis ki class chal rahi hai">🔖 Bookmark</button>
+        <button class="btn small gold" id="bookmarkBtn" aria-pressed="false" title="Bookmark lagayein — poora page ya exact word, Aahil, Zehan ya Bakr ke liye">🔖 Bookmark</button>
+      </div>
+      <div class="bm-banner hidden" id="bmBanner" role="status">
+        <span class="bm-banner-txt">🔖 <b>Word par bookmark:</b> jis word par class chhori thi, <b>us word par tap karein</b> — phir bachay ka naam chunein.</span>
+        <button type="button" class="btn small" id="bmCancelMode">Cancel</button>
       </div>
       <div class="rule" id="boardRule"></div>
       <div class="urdu-rule ar" id="boardUrdu" dir="rtl" lang="ur"></div>
@@ -988,7 +1052,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <button class="btn" id="nextPage">Next page →</button>
         <button class="btn" id="nextLesson">Next Lesson ⏭</button>
         <div class="spacer"></div>
-        <span class="muted" style="font-size:13.5px;font-weight:600">Tap a letter or word to highlight it · Double-click / double-tap a word for Split Word + Board</span>
+        <span class="muted" style="font-size:13.5px;font-weight:600">Tap a letter or word to highlight it · Double-click / double-tap a word for Split Word + Board · 🔖 Bookmark: poora page ya exact word</span>
         <button class="btn small" id="zoomOut" aria-label="Zoom out" title="Zoom out — for tiny Harakat, zoom in first, then highlight">−</button>
         <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
         <button class="btn small" id="zoomFit" title="Fit page to screen (100%)">Fit</button>
@@ -2335,22 +2399,34 @@ function curLesson(){return ALL[S.lessonIdx];}
 function curPage(){return curLesson().pages[S.pageIdx];}
 
 /* ---------- Student bookmarks (Aahil / Zehan / Bakr) ----------
-   One bookmark per student: the lesson page where his last class ended.
-   The 🔖 Bookmark button on the lesson page asks whose class it is and
-   saves the current page under that name, replacing his old bookmark.
-   The three small buttons on the side of the home page jump straight
-   back to the saved page. Bookmarks are kept in this browser's
-   localStorage, so they are still there when the Qaida is opened the
-   next day on the same browser/device. If storage is unavailable
-   (private window, blocked), the bookmark still works for this session
-   and the teacher is told plainly that it could not be saved. */
+   One bookmark per student, of either kind:
+   - PAGE bookmark: the whole lesson page where his class ended.
+   - WORD bookmark: the exact word on that page where class stopped.
+   The 🔖 Bookmark button on the lesson page asks which kind, then
+   whose class it is; the new bookmark replaces his old one either
+   way. For a word bookmark the teacher either taps the word first
+   (it highlights as usual) and then 🔖, or chooses "Word par
+   bookmark" and taps the word in bookmark mode (the banner and the
+   dashed gold outlines show what to tap). The three small buttons
+   on the side of the home page jump straight back to the saved
+   page; a word bookmark's word is framed in gold, badged with his
+   name, scrolled into view and pulsed, and a page bookmark flashes
+   the board frame. Bookmarks are kept in this browser's
+   localStorage, so they are still there when the Qaida is opened
+   the next day on the same browser/device. If storage is
+   unavailable (private window, blocked), the bookmark still works
+   for this session and the teacher is told plainly that it could
+   not be saved. Page-only bookmarks saved before word bookmarks
+   existed keep working as page bookmarks. */
 const BM_STUDENTS=[
   {id:"aahil",name:"Aahil"},
   {id:"zehan",name:"Zehan"},
   {id:"bakr",name:"Bakr"}
 ];
 const BM_KEY="madani-qaida-bookmarks-v1";
-let bmStore=null; /* loaded once, then kept in memory and written through */
+let bmStore=null;    /* loaded once, then kept in memory and written through */
+let bmMode=false;    /* bookmark mode: waiting for a tap on the word */
+let bmRevealId=null; /* student whose bookmark to reveal on next render */
 function bmLoad(){
   if(bmStore)return bmStore;
   bmStore={};
@@ -2367,8 +2443,12 @@ function bmPersist(){
 }
 /* A saved bookmark -> the lesson it points at today. Resolved by the
    lesson's stable key (lesson number, or the section code like "N8")
-   first, so it still lands right if lesson order ever changes; the page
-   is clamped to the lesson's real page count. */
+   first, so it still lands right if lesson order ever changes; the
+   page is clamped to the lesson's real page count. A word bookmark
+   also carries which word: its kind ("tile" for the word tiles,
+   "extra" for the continuous-text words in Namaz/Kalimah/Quranic
+   lessons), its position among that kind on the page, and its text
+   (so the word can still be found by text if positions ever shift). */
 function bmResolve(bm){
   if(!bm||typeof bm!=="object")return null;
   let idx=-1;
@@ -2376,14 +2456,20 @@ function bmResolve(bm){
   if(idx<0&&typeof bm.lessonIdx==="number"&&ALL[bm.lessonIdx])idx=bm.lessonIdx;
   if(idx<0)return null;
   const page=Math.max(0,Math.min(ALL[idx].pages.length-1,bm.pageIdx|0));
-  return {idx:idx,page:page,les:ALL[idx]};
+  const word=bm.wordText
+    ?{kind:bm.wordKind==="extra"?"extra":"tile",
+      idx:(typeof bm.wordIdx==="number"?bm.wordIdx:-1),
+      text:String(bm.wordText)}
+    :null;
+  return {idx:idx,page:page,les:ALL[idx],word:word};
 }
 function bmLessonShort(les){
   return les.n===0?"Introduction":isExtra(les)?les.label:"Sabaq "+les.n;
 }
-function bmPlaceLabel(idx,page){
+function bmPlaceLabel(idx,page,wordText){
   const les=ALL[idx];
-  return bmLessonShort(les)+" ("+les.title+"), page "+(page+1)+" of "+les.pages.length;
+  return bmLessonShort(les)+" ("+les.title+"), page "+(page+1)+" of "+les.pages.length+
+    (wordText?" — word: "+wordText:" — poora page");
 }
 function bmDate(iso){
   const d=new Date(iso);
@@ -2391,8 +2477,92 @@ function bmDate(iso){
   return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 }
 function bmStudent(id){return BM_STUDENTS.find(function(x){return x.id===id;});}
-/* Home-page side buttons: name + where his bookmark sits (or that he
-   has none yet). Gold-tinted once a bookmark exists. */
+/* The tappable words of one kind on the teacher board, in page order. */
+function bmWordEls(kind){
+  const content=$("boardContent");if(!content)return[];
+  return[].slice.call(content.querySelectorAll(
+    kind==="extra"?"[data-extra-word]":".tile"));
+}
+function bmElText(el,kind){
+  if(kind==="extra")return el.textContent.trim();
+  const g=el.querySelector(".glyph");
+  return (g?g.textContent:el.textContent).trim();
+}
+/* Saved word -> its element on the rendered page: by position when
+   the text there still matches, otherwise the first word with the
+   same text. Null when the word is no longer on the page. */
+function bmFindWordEl(word){
+  const els=bmWordEls(word.kind);
+  if(word.idx>=0&&els[word.idx]&&bmElText(els[word.idx],word.kind)===word.text)
+    return els[word.idx];
+  for(let i=0;i<els.length;i++)
+    if(bmElText(els[i],word.kind)===word.text)return els[i];
+  return null;
+}
+/* Mark every word bookmark that sits on the page being shown (gold
+   frame + 🔖 name badge). When a student's home-page button was just
+   tapped (bmRevealId), also select his word, scroll it into view and
+   pulse it; a page bookmark flashes the board frame instead. Runs on
+   every teacher render, so the marks survive zoom, tool and page
+   changes and reappear when the teacher returns to the page. */
+function bmMarkWords(){
+  const content=$("boardContent");if(!content)return;
+  content.querySelectorAll(".bm-word").forEach(function(el){
+    el.classList.remove("bm-word","bm-reveal");
+    el.removeAttribute("data-bm-names");
+  });
+  const byEl=new Map();let revealEl=null,revealWord=null;
+  BM_STUDENTS.forEach(function(st){
+    const r=bmResolve(bmLoad()[st.id]);
+    if(!r||r.idx!==S.lessonIdx||r.page!==S.pageIdx||!r.word)return;
+    const el=bmFindWordEl(r.word);if(!el)return;
+    if(!byEl.has(el))byEl.set(el,[]);
+    byEl.get(el).push(st.name);
+    if(st.id===bmRevealId){revealEl=el;revealWord=r.word;}
+  });
+  byEl.forEach(function(names,el){
+    el.classList.add("bm-word");
+    el.dataset.bmNames=names.join(", ");
+  });
+  if(!bmRevealId)return;
+  bmRevealId=null;
+  if(revealEl){
+    revealEl.classList.add("bm-reveal");
+    if(revealWord.kind==="tile"){
+      const item=curPage().items[bmWordEls("tile").indexOf(revealEl)];
+      if(item&&typeof selectItem==="function")selectItem(item,revealEl,false);
+    }else{
+      content.querySelectorAll(".extra-word.on").forEach(function(x){
+        x.classList.remove("on");});
+      revealEl.classList.add("on");
+      if(typeof syncChhotaWord==="function")syncChhotaWord();
+    }
+    setTimeout(function(){
+      revealEl.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});
+    },80);
+  }else{
+    const card=document.querySelector(".board-card");
+    if(card){
+      card.classList.remove("bm-page-flash");void card.offsetWidth;
+      card.classList.add("bm-page-flash");
+      setTimeout(function(){card.classList.remove("bm-page-flash");},1700);
+    }
+  }
+}
+/* The word the teacher has already tapped/highlighted on this page,
+   if any — 🔖 then offers a word bookmark on exactly that word. */
+function bmSelectedWord(){
+  const content=$("boardContent");if(!content)return null;
+  const tile=content.querySelector(".tile.selected");
+  if(tile)return{kind:"tile",idx:bmWordEls("tile").indexOf(tile),
+    text:bmElText(tile,"tile")};
+  const extra=content.querySelector(".extra-word.on");
+  if(extra)return{kind:"extra",idx:bmWordEls("extra").indexOf(extra),
+    text:bmElText(extra,"extra")};
+  return null;
+}
+/* Home-page side buttons: name + where his bookmark sits (🔤 marks a
+   word bookmark), or that he has none yet. Gold once one exists. */
 function renderBookmarkRail(){
   document.querySelectorAll("[data-bookmark-student]").forEach(function(btn){
     const st=bmStudent(btn.dataset.bookmarkStudent);
@@ -2401,95 +2571,205 @@ function renderBookmarkRail(){
     btn.classList.toggle("has-bm",!!r);
     btn.innerHTML='<span class="bm-ico" aria-hidden="true">🔖</span>'+
       '<span class="bm-name">'+st.name+"</span>"+
-      '<span class="bm-sub">'+(r?esc(bmLessonShort(r.les)+" · p."+(r.page+1)):"abhi nahi")+"</span>";
+      '<span class="bm-sub">'+(r?esc(bmLessonShort(r.les)+" · p."+(r.page+1))+
+        (r.word?" 🔤":""):"abhi nahi")+"</span>";
     btn.title=r
-      ? st.name+" ka bookmark: "+bmPlaceLabel(r.idx,r.page)+" — tap karein, seedha wahi page khulega"
+      ? st.name+" ka bookmark: "+
+        bmPlaceLabel(r.idx,r.page,r.word?r.word.text:null)+
+        " — tap karein, seedha wahi "+
+        (r.word?"word highlight hokar khulega":"page khulega")
       : st.name+" ka bookmark abhi nahi laga";
     btn.setAttribute("aria-label",btn.title);
   });
 }
-/* Lesson-page button: shows whose bookmark this very page already is. */
+/* Lesson-page button: bookmark mode, or whose bookmark this very page
+   already is (and on which word, for a word bookmark). */
 function syncBookmarkBtn(){
   const btn=$("bookmarkBtn");if(!btn)return;
-  const here=BM_STUDENTS.filter(function(st){
+  if(bmMode){
+    btn.textContent="🔖 Word tap karein…";
+    btn.setAttribute("aria-pressed","true");
+    btn.title="Bookmark mode on hai — jis word par class chhori, us par tap "+
+      "karein. Band karne ke liye ye button dobara dabayein.";
+    return;
+  }
+  const here=[];
+  BM_STUDENTS.forEach(function(st){
     const r=bmResolve(bmLoad()[st.id]);
-    return r&&r.idx===S.lessonIdx&&r.page===S.pageIdx;
+    if(r&&r.idx===S.lessonIdx&&r.page===S.pageIdx)here.push({st:st,r:r});
   });
   btn.textContent=here.length
-    ? "🔖 "+here.map(function(s){return s.name;}).join(", ")+" ✓"
+    ? "🔖 "+here.map(function(h){return h.st.name;}).join(", ")+" ✓"
     : "🔖 Bookmark";
   btn.setAttribute("aria-pressed",String(here.length>0));
   btn.title=here.length
-    ? "Ye page "+here.map(function(s){return s.name;}).join(", ")+" ke liye bookmark hai. Tap karke kisi aur bachay ke liye bhi yahin bookmark lagayein."
-    : "Is page par bookmark lagayein — Aahil, Zehan ya Bakr, jis ki class chal rahi hai";
+    ? "Ye page "+here.map(function(h){
+        return h.st.name+(h.r.word?" (word: "+h.r.word.text+")":" (poora page)");
+      }).join(", ")+
+      " ke liye bookmark hai. Tap karke page ya word par naya bookmark lagayein."
+    : "Bookmark lagayein — poora page ya exact word, Aahil, Zehan ya Bakr ke liye";
 }
-function bmSaveCurrent(student){
+/* Bookmark mode: banner hint + dashed outline on every word; the
+   drawing canvas is switched off (Select tool) so words are tappable
+   even if the pen was in use. Tapping a word opens the name picker. */
+function bmEnterWordMode(){
+  bmMode=true;
+  const banner=$("bmBanner");if(banner)banner.classList.remove("hidden");
+  const card=document.querySelector(".board-card");
+  if(card)card.classList.add("bm-mode");
+  if(typeof setTool==="function")setTool("select");
+  syncBookmarkBtn();
+  if(banner)banner.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function bmExitMode(){
+  if(!bmMode)return;
+  bmMode=false;
+  const banner=$("bmBanner");if(banner)banner.classList.add("hidden");
+  const card=document.querySelector(".board-card");
+  if(card)card.classList.remove("bm-mode");
+  syncBookmarkBtn();
+}
+function bmPickWord(el,kind){
+  const word={kind:kind,idx:bmWordEls(kind).indexOf(el),text:bmElText(el,kind)};
+  bmExitMode();
+  openBookmarkPicker({type:"word",word:word});
+}
+/* Save (word = the exact word, or null for a whole-page bookmark),
+   replacing the student's old bookmark of either kind. */
+function bmSave(student,word){
   const les=curLesson();
-  bmLoad()[student.id]={
+  const bm={
     key:String(les.code||les.n),
     lessonIdx:S.lessonIdx,
     pageIdx:S.pageIdx,
     savedAt:new Date().toISOString()
   };
+  if(word){bm.wordKind=word.kind;bm.wordIdx=word.idx;bm.wordText=word.text;}
+  bmLoad()[student.id]=bm;
   const saved=bmPersist();
-  renderBookmarkRail();syncBookmarkBtn();
+  renderBookmarkRail();syncBookmarkBtn();bmMarkWords();
   return saved;
 }
-/* 🔖 Bookmark on the lesson page -> choose whose class is running.
-   Each row shows that student's current bookmark, so it is clear the
-   new one replaces it. */
-function openBookmarkPicker(){
-  let html="<h2>🔖 Bookmark lagayein</h2>"+
-    '<p class="muted" style="line-height:1.6">Ye page save ho jayega: <b>'+
-    esc(bmPlaceLabel(S.lessonIdx,S.pageIdx))+"</b>.<br>"+
+/* 🔖 on the lesson page. With a word already tapped/highlighted it
+   goes straight to the name picker for that word; otherwise it asks
+   page-or-word first. The picker can switch kind either way, and
+   each student row shows the bookmark a new one would replace. */
+function openBookmarkPicker(state){
+  if(state.type==="choose"){
+    const les=curLesson();
+    const html="<h2>🔖 Bookmark lagayein</h2>"+
+      '<p class="muted" style="line-height:1.6">Kahan bookmark lagana hai? <b>'+
+      esc(bmLessonShort(les)+" ("+les.title+"), page "+(S.pageIdx+1)+
+        " of "+les.pages.length)+"</b></p>"+
+      '<div class="bm-pick">'+
+      '<button type="button" class="bm-pick-btn" id="bmOptWord">'+
+      '<span class="bm-pick-name">🔤 Word par bookmark</span>'+
+      '<span class="bm-pick-sub">Exact word jahan class chhori thi — '+
+      "phir us word par tap karein, phir bachay ka naam chunein.</span></button>"+
+      '<button type="button" class="bm-pick-btn" id="bmOptPage">'+
+      '<span class="bm-pick-name">📄 Page par bookmark</span>'+
+      '<span class="bm-pick-sub">Poora sabaq/page mark ho jayega — '+
+      "phir bachay ka naam chunein.</span></button>"+
+      "</div>"+
+      '<div class="row" style="margin-top:16px">'+
+      '<button class="btn" id="bmCancel">Cancel</button></div>';
+    openModal(html);
+    $("bmOptWord").addEventListener("click",function(){
+      closeModal();bmEnterWordMode();});
+    $("bmOptPage").addEventListener("click",function(){
+      openBookmarkPicker({type:"page"});});
+    $("bmCancel").addEventListener("click",closeModal);
+    return;
+  }
+  const isWord=state.type==="word";
+  const place=bmPlaceLabel(S.lessonIdx,S.pageIdx,isWord?state.word.text:null);
+  let html="<h2>"+(isWord?"🔖 Word par bookmark":"📄 Page par bookmark")+"</h2>";
+  if(isWord)
+    html+='<div class="bm-pick-word" dir="rtl" lang="ar">'+
+      esc(state.word.text)+"</div>";
+  html+='<p class="muted" style="line-height:1.6">'+
+    (isWord?"Ye word save ho jayega: <b>"+esc(place)+"</b>."
+           :"Ye poora page save ho jayega: <b>"+esc(place)+"</b>.")+"<br>"+
     "Kis bachay ki class chal rahi hai? Us ke naam par tap karein — "+
     "us ka purana bookmark hat kar ye naya lag jayega.</p>"+
     '<div class="bm-pick">';
   BM_STUDENTS.forEach(function(st){
     const r=bmResolve(bmLoad()[st.id]);
-    const here=r&&r.idx===S.lessonIdx&&r.page===S.pageIdx;
+    const here=r&&r.idx===S.lessonIdx&&r.page===S.pageIdx&&
+      (isWord
+        ?(r.word&&r.word.kind===state.word.kind&&r.word.idx===state.word.idx)
+        :!r.word);
     html+='<button type="button" class="bm-pick-btn" data-bm-pick="'+st.id+'">'+
       '<span class="bm-pick-name">🔖 '+st.name+"</span>"+
       '<span class="bm-pick-sub">'+
-      (here?"✓ Yehi page pehle se "+st.name+" ka bookmark hai"
-        :r?"Abhi ka bookmark: "+esc(bmPlaceLabel(r.idx,r.page))+" — naya lagne par ye hat jayega"
+      (here?"✓ Yehi "+(isWord?"word":"page")+" pehle se "+st.name+" ka bookmark hai"
+        :r?"Abhi ka bookmark: "+
+          esc(bmPlaceLabel(r.idx,r.page,r.word?r.word.text:null))+
+          " — naya lagne par ye hat jayega"
         :"Abhi koi bookmark nahi")+
       "</span></button>";
   });
-  html+='</div><div class="row" style="margin-top:16px">'+
+  html+='</div><div class="row" style="margin-top:16px;flex-wrap:wrap;gap:8px">'+
+    (isWord
+      ?'<button class="btn" id="bmOtherWord">↩ Doosra word chunein</button>'+
+       '<button class="btn" id="bmPageInstead">📄 Sirf page par lagayein</button>'
+      :'<button class="btn" id="bmWordInstead">🔤 Word par lagayein</button>')+
     '<button class="btn" id="bmCancel">Cancel</button></div>';
   openModal(html);
   document.querySelectorAll("[data-bm-pick]").forEach(function(b){
     b.addEventListener("click",function(){
       const st=bmStudent(b.dataset.bmPick);
-      const place=bmPlaceLabel(S.lessonIdx,S.pageIdx);
-      const saved=bmSaveCurrent(st);
+      const saved=bmSave(st,isWord?state.word:null);
       closeModal();
       if(saved)toast("🔖 "+st.name+" ka bookmark save ho gaya — "+place+
-        ". Agli class mein home page par "+st.name+
-        " ke button se seedha yehi page khulega.",5200);
+        ". Agli class mein home page par "+st.name+" ke button se seedha "+
+        (isWord?"yehi word highlight hokar khulega.":"yehi page khulega."),5200);
       else toast("🔖 "+st.name+" ka bookmark lag gaya, lekin is browser mein save nahi ho saka "+
         "(storage band lagti hai) — Qaida band karne par ye bookmark nahi milega.",6500);
     });
   });
+  if(isWord){
+    $("bmOtherWord").addEventListener("click",function(){
+      closeModal();bmEnterWordMode();});
+    $("bmPageInstead").addEventListener("click",function(){
+      openBookmarkPicker({type:"page"});});
+  }else{
+    $("bmWordInstead").addEventListener("click",function(){
+      closeModal();bmEnterWordMode();});
+  }
   $("bmCancel").addEventListener("click",closeModal);
 }
-/* Home-page name button -> straight to that student's saved page, or a
-   clear message if he has no bookmark yet. */
+function bmBookmarkBtnClick(){
+  if(bmMode){
+    bmExitMode();
+    toast("Bookmark mode band kar diya — koi bookmark nahi laga.");
+    return;
+  }
+  const word=bmSelectedWord();
+  if(word)openBookmarkPicker({type:"word",word:word});
+  else openBookmarkPicker({type:"choose"});
+}
+/* Home-page name button -> straight to that student's saved page
+   (word highlighted when it is a word bookmark), or a clear message
+   if he has no bookmark yet. */
 function bmOpen(student){
   const bm=bmLoad()[student.id];
   const r=bmResolve(bm);
   if(!r){
     toast(student.name+" ka bookmark abhi nahi laga. Uski class mein sabaq khol kar "+
-      "upar 🔖 Bookmark button dabayein aur "+student.name+
-      " ka naam chunein — us ke baad yahan se seedha wahi page khulega.",6500);
+      "upar 🔖 Bookmark dabayein — poora page ya exact word chunein, phir "+
+      student.name+" ka naam. Us ke baad yahan se seedha wahi khulega.",6500);
     return;
   }
   showMode("teacher");
+  bmRevealId=student.id;
   openLesson(r.idx,r.page);
   const when=bm&&bm.savedAt?bmDate(bm.savedAt):"";
-  toast("🔖 "+student.name+" — "+bmPlaceLabel(r.idx,r.page)+
-    (when?" (bookmark "+when+" ko laga tha)":""),4200);
+  toast("🔖 "+student.name+" — "+
+    bmPlaceLabel(r.idx,r.page,r.word?r.word.text:null)+
+    (when?" (bookmark "+when+" ko laga tha)":"")+
+    (r.word?". Yehi word highlight hai — yahin se shuru karein."
+           :". Yehi page hai jahan class chhori thi."),5200);
 }
 document.querySelectorAll("[data-bookmark-student]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -2497,7 +2777,11 @@ document.querySelectorAll("[data-bookmark-student]").forEach(function(btn){
     if(st)bmOpen(st);
   });
 });
-$("bookmarkBtn").addEventListener("click",openBookmarkPicker);
+$("bookmarkBtn").addEventListener("click",bmBookmarkBtnClick);
+$("bmCancelMode").addEventListener("click",function(){
+  bmExitMode();
+  toast("Bookmark mode band kar diya — koi bookmark nahi laga.");
+});
 renderBookmarkRail();
 
 /* ---------- Letter/word selection (visual highlight only) ---------- */
@@ -2520,6 +2804,8 @@ function tileEl(item,wide,countStudent){
   b.innerHTML='<span class="glyph'+(/\s/.test(item.text.trim())?" phrase-line":"")+'" dir="rtl" lang="ar">'+esc(item.text)+"</span>"+
     (item.label?'<span class="lbl">'+esc(item.label)+"</span>":"");
   b.addEventListener("click",function(){
+    /* Bookmark mode: tapping the word bookmarks that exact word. */
+    if(bmMode&&!countStudent){bmPickWord(b,"tile");return;}
     selectItem(item,b,countStudent);
     if(!countStudent&&typeof handleWordTap==="function")handleWordTap(b);
   });
@@ -2535,6 +2821,7 @@ function tilesGrid(pageObj,countStudent){
 
 /* ---------- Mode switching ---------- */
 function showMode(mode){
+  bmExitMode();
   if(typeof SP!=="undefined"&&SP.open)closeSplit(false);
   S.mode=mode;
   $("modeView").classList.toggle("hidden",mode!=="modes");
@@ -2658,6 +2945,7 @@ function renderSidebar(){
   });
 }
 function openLesson(idx,pageIdx){
+  bmExitMode();
   S.lessonIdx=idx;S.pageIdx=pageIdx||0;
   const les=curLesson();
   if(isExtra(les)){S.opened.add(les.code);S.student.lessonIdx=idx;}
@@ -2697,7 +2985,7 @@ function renderTeacher(){
   else if(isExtra(les)){const d=document.createElement("div");d.innerHTML=buildExtraHtml(les,S.pageIdx);content.appendChild(d);}
   content.appendChild(tilesGrid(pg,false));
   if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.pageIdx);content.appendChild(d);}
-  applyZoom();drawStrokes();syncNamazPanels();syncBookmarkBtn();
+  applyZoom();drawStrokes();syncNamazPanels();syncBookmarkBtn();bmMarkWords();
   if(typeof syncChhotaWord==="function")syncChhotaWord();
 }
 $("completeBtn").addEventListener("click",function(){
@@ -2708,6 +2996,7 @@ $("completeBtn").addEventListener("click",function(){
   renderTeacher();renderStudentStats();
 });
 function stepPage(dir){
+  bmExitMode();
   const les=curLesson();let p=S.pageIdx+dir;const b=groupBounds(S.lessonIdx);
   if(p<0){if(S.lessonIdx>b[0]){openLesson(S.lessonIdx-1,ALL[S.lessonIdx-1].pages.length-1);}
     else toast("This is the first lesson of this section.");return;}
@@ -2997,6 +3286,7 @@ function closeModal(){$("modalRoot").innerHTML="";}
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
     if($("modalRoot").innerHTML)closeModal();
+    else if(bmMode)bmExitMode();
     else if(typeof SP!=="undefined"&&SP.open)closeSplit(false);
     else if(typeof closeChhotaBoard==="function")closeChhotaBoard();
     return;}
@@ -3642,6 +3932,10 @@ function extraBottomHtml(les,pageIdx){
 }
 document.addEventListener("click",function(e){
   const w=e.target.closest?e.target.closest("[data-extra-word]"):null;
+  /* Bookmark mode: tapping the word bookmarks that exact word. */
+  if(w&&bmMode&&S.mode==="teacher"&&$("boardContent").contains(w)){
+    bmPickWord(w,"extra");return;
+  }
   if(w){
     const box=w.closest(".extra-lesson");
     if(box){box.querySelectorAll(".extra-word.on").forEach(function(x){x.classList.remove("on");});
@@ -4244,7 +4538,7 @@ function openSplitForEl(el){
   openSplit(items,idx,el);
 }
 $("boardContent").addEventListener("dblclick",function(e){
-  if(SP.open||S.mode!=="teacher")return;
+  if(SP.open||S.mode!=="teacher"||bmMode)return;
   const el=e.target.closest?e.target.closest(".tile,[data-extra-word]"):null;
   if(el)openSplitForEl(el);
 });
