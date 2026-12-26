@@ -85,6 +85,58 @@ h1,h2,h3{margin:0}
 .mode-card .btn{font-size:17px;padding:13px 30px;border-radius:14px;width:100%}
 .mode-foot{text-align:center;color:var(--muted);font-size:13.5px;padding:14px 16px 30px;line-height:1.6}
 .mode-foot a{color:var(--emerald);font-weight:600}
+/* ---------- Student bookmarks (Aahil / Zehan / Bakr) ----------
+   Home page only (the rail lives inside #modeView): three small buttons
+   fixed on the left edge, one per student. Tapping a name opens Teacher
+   Mode straight at that student's bookmarked lesson page; the small line
+   under each name shows where the bookmark sits. On phones the rail
+   becomes a row under the hero instead of covering the cards. */
+.bookmark-rail{
+  position:fixed;top:50%;left:calc(8px + env(safe-area-inset-left,0px));
+  transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;gap:8px;padding:8px 6px;
+  background:rgba(255,250,240,.96);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);
+}
+.bookmark-rail .bm-head{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-align:center;line-height:1.2;
+}
+.bm-btn{
+  width:72px;min-height:64px;padding:6px 4px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);color:var(--emerald2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-weight:700;
+}
+.bm-btn:hover{border-color:var(--gold)}
+.bm-btn:active{background:#fdf3d3}
+.bm-btn .bm-ico{font-size:19px;line-height:1.15}
+.bm-btn .bm-name{font-size:13.5px;line-height:1.15}
+.bm-btn .bm-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600;text-align:center}
+.bm-btn.has-bm{background:linear-gradient(180deg,#fdf3d3,#f7e7b8);border-color:var(--gold)}
+.bm-btn.has-bm .bm-sub{color:#7a5d00}
+@media (min-width:761px){#modeView .wrap{padding-left:104px}}
+html[data-hatch-target="tv"] .bookmark-rail{left:48px}
+html[data-hatch-target="tv"] #modeView .wrap{padding-left:156px}
+@media (max-width:760px){
+  .bookmark-rail{
+    position:static;transform:none;flex-direction:row;flex-wrap:wrap;
+    justify-content:center;margin:14px auto 2px;max-width:520px;
+  }
+  .bookmark-rail .bm-head{flex:1 1 100%}
+  .bm-btn{flex:1 1 0;width:auto;min-height:60px}
+}
+/* Bookmark picker (lesson page): one big row per student, showing the
+   bookmark that a new one would replace. */
+.bm-pick{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.bm-pick-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);color:var(--ink);
+}
+.bm-pick-btn:hover{border-color:var(--gold);background:#fdf6e3}
+.bm-pick-name{font-size:18px;font-weight:800;color:var(--emerald2)}
+.bm-pick-sub{font-size:13.5px;color:var(--muted);line-height:1.45;font-weight:600}
 /* ---------- Teacher layout ---------- */
 .topbar{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -233,7 +285,7 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
 .toolbar .cb-open-btn{flex-direction:row;font-size:14.5px;min-height:50px}
 .cb-open-btn .ico{font-size:19px;line-height:1}
 .chhota-board{
-  position:fixed;left:12px;top:84px;z-index:70;width:min(1100px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+  position:fixed;left:12px;top:84px;z-index:70;width:440px;max-width:calc(100vw - 24px);
   max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);
   background:var(--paper);border:2px solid var(--emerald);border-radius:18px;
   box-shadow:0 18px 44px rgba(11,61,46,.35);padding:12px;
@@ -251,13 +303,10 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
   font-size:19px;font-weight:800;line-height:1}
 .cb-close:hover{border-color:var(--gold);background:#fdf3d3}
 .cb-canvas-wrap{border:2px solid var(--line);border-radius:14px;overflow:hidden;
-  height:300px;flex:0 1 auto;min-height:140px;
+  height:320px;flex:0 1 auto;min-height:140px;
   background:
-    linear-gradient(to bottom,transparent calc(83.33% - 1px),rgba(201,162,39,.28) calc(83.33% - 1px),rgba(201,162,39,.28) calc(83.33% + 1px),transparent calc(83.33% + 1px)),
-    linear-gradient(to bottom,transparent calc(66.67% - 1px),rgba(14,122,90,.30) calc(66.67% - 1px),rgba(14,122,90,.30) calc(66.67% + 1px),transparent calc(66.67% + 1px)),
-    linear-gradient(to bottom,transparent calc(50% - 1px),rgba(14,122,90,.38) calc(50% - 1px),rgba(14,122,90,.38) calc(50% + 1px),transparent calc(50% + 1px)),
-    linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(14,122,90,.30) calc(33.33% - 1px),rgba(14,122,90,.30) calc(33.33% + 1px),transparent calc(33.33% + 1px)),
-    linear-gradient(to bottom,transparent calc(16.67% - 1px),rgba(201,162,39,.28) calc(16.67% - 1px),rgba(201,162,39,.28) calc(16.67% + 1px),transparent calc(16.67% + 1px)),
+    linear-gradient(to bottom,transparent calc(64% - 1px),rgba(14,122,90,.38) calc(64% - 1px),rgba(14,122,90,.38) calc(64% + 1px),transparent calc(64% + 1px)),
+    linear-gradient(to bottom,transparent calc(32% - 1px),rgba(201,162,39,.28) calc(32% - 1px),rgba(201,162,39,.28) calc(32% + 1px),transparent calc(32% + 1px)),
     #fffdf4}
 #cbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .cb-controls{display:flex;flex-direction:column;gap:8px}
@@ -283,27 +332,24 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
   /* Bottom sheet that leaves the floating Undo/Redo rail clear on the
      right and the zoomed word visible above it. Controls are compacted
      into two rows so the sheet stays short. */
-  .chhota-board{width:calc(100vw - 76px);max-width:calc(100vw - 76px);padding:8px;gap:6px}
-  /* Bigger writing board so large words fit the 6 lines easily;
-     colours/controls below it are smaller so lesson (top), board
-     and colours all stay on one mobile screen. */
-  .cb-canvas-wrap{height:260px}
+  .chhota-board{width:calc(100vw - 76px);max-width:calc(100vw - 76px);padding:8px;gap:8px}
+  .cb-canvas-wrap{height:180px}
   .cb-hint{display:none}
   .cb-word{font-size:27px;padding:0 10px}
-  .cb-controls{gap:5px}
-  .cb-row{gap:4px}
-  .cb-row .btn{padding:4px 7px;font-size:12.5px;min-height:34px}
+  .cb-row{gap:5px}
+  .cb-row .btn{padding:6px 8px;font-size:13px}
   .cb-sep,.cb-label{display:none}
-  .cb-swatch{flex-basis:26px;width:26px;height:26px;min-height:26px}
-  .cb-size{flex-basis:32px;width:32px;height:32px;min-height:32px}
+  .cb-swatch{flex-basis:32px;width:32px;height:32px;min-height:32px}
+  .cb-size{flex-basis:38px;width:38px;height:38px;min-height:38px}
 }
 @media (max-width:980px) and (max-height:720px){
-  /* Short phone screens: board still roomy, lesson visible above. */
-  .cb-canvas-wrap{height:205px}
+  /* Short phone screens: a shorter sheet leaves the zoomed word
+     visible above it instead of covering most of the screen. */
+  .cb-canvas-wrap{height:132px}
 }
 /* TV: generous panel so the whole class can read the writing, kept
    inside the overscan margin and clear of the floating rail. */
-html[data-hatch-target="tv"] .chhota-board{width:min(1100px,calc(100vw - 96px));max-width:calc(100vw - 96px);padding:10px;gap:8px}
+html[data-hatch-target="tv"] .chhota-board{width:380px;max-width:380px;padding:10px;gap:8px}
 html[data-hatch-target="tv"] .cb-canvas-wrap{height:200px}
 html[data-hatch-target="tv"] .cb-hint{display:none}
 /* ---------- Split Word + Board ----------
@@ -826,6 +872,17 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <p>Teach and learn the complete Madani Qaida — all 22 lessons, Makharij, and 82 revision questions — plus Namaz ke Sabaq, the Six Kalimahs and Quranic Learning, on a laptop, tablet, or a large TV screen.</p>
       <div class="ornament" aria-hidden="true">✦</div>
     </div>
+    <!-- Student bookmarks: one small button per student on the side of
+         the home page (a row under the hero on phones). Tap a name to
+         jump straight to the lesson page where that student's last
+         class ended. The line under each name is filled in by
+         renderBookmarkRail() from the saved bookmark. -->
+    <div class="bookmark-rail" role="group" aria-label="Student bookmarks — tap a name to open that student's saved lesson page">
+      <div class="bm-head" aria-hidden="true">Bookmarks</div>
+      <button type="button" class="bm-btn" data-bookmark-student="aahil"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Aahil</span><span class="bm-sub">abhi nahi</span></button>
+      <button type="button" class="bm-btn" data-bookmark-student="zehan"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Zehan</span><span class="bm-sub">abhi nahi</span></button>
+      <button type="button" class="bm-btn" data-bookmark-student="bakr"><span class="bm-ico" aria-hidden="true">🔖</span><span class="bm-name">Bakr</span><span class="bm-sub">abhi nahi</span></button>
+    </div>
     <div class="mode-grid">
       <div class="card mode-card">
         <div class="big-ar ar" aria-hidden="true">معلم</div>
@@ -905,6 +962,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         </div>
         <span class="chip" id="bookPageChip"></span>
         <button class="btn small" id="completeBtn" aria-pressed="false">✓ Mark lesson complete</button>
+        <button class="btn small gold" id="bookmarkBtn" aria-pressed="false" title="Is page par bookmark lagayein — Aahil, Zehan ya Bakr, jis ki class chal rahi hai">🔖 Bookmark</button>
       </div>
       <div class="rule" id="boardRule"></div>
       <div class="urdu-rule ar" id="boardUrdu" dir="rtl" lang="ur"></div>
@@ -1036,7 +1094,6 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <div class="cb-row">
         <button type="button" class="btn small" data-cb-tool="pen" aria-pressed="true"><span aria-hidden="true">✏️</span> Pen</button>
         <button type="button" class="btn small" data-cb-tool="eraser" aria-pressed="false"><span aria-hidden="true">🧽</span> Eraser</button>
-        <button type="button" class="btn small" id="cbCleanToggle" aria-pressed="true" title="ON: rukne par select kiya hua word saaf Qaida writing mein aa jayega. OFF: tumhari apni handwriting waisi hi rahegi."><span aria-hidden="true">✨</span> Saaf Writing: ON</button>
         <span class="cb-sep" aria-hidden="true"></span>
         <button type="button" class="cb-swatch" data-cb-color="#212121" style="background:#212121" aria-label="Black pen" title="Black" aria-pressed="true"></button>
         <button type="button" class="cb-swatch" data-cb-color="#d32f2f" style="background:#d32f2f" aria-label="Red pen" title="Red" aria-pressed="false"></button>
@@ -2272,10 +2329,176 @@ const S={
            activities:0,correct:0,wrong:0,identify:null,readingIdx:0,revision:[]}
 };
 let toastTimer=null;
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
+function toast(msg,ms){const t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},ms||3400);}
 function curLesson(){return ALL[S.lessonIdx];}
 function curPage(){return curLesson().pages[S.pageIdx];}
+
+/* ---------- Student bookmarks (Aahil / Zehan / Bakr) ----------
+   One bookmark per student: the lesson page where his last class ended.
+   The 🔖 Bookmark button on the lesson page asks whose class it is and
+   saves the current page under that name, replacing his old bookmark.
+   The three small buttons on the side of the home page jump straight
+   back to the saved page. Bookmarks are kept in this browser's
+   localStorage, so they are still there when the Qaida is opened the
+   next day on the same browser/device. If storage is unavailable
+   (private window, blocked), the bookmark still works for this session
+   and the teacher is told plainly that it could not be saved. */
+const BM_STUDENTS=[
+  {id:"aahil",name:"Aahil"},
+  {id:"zehan",name:"Zehan"},
+  {id:"bakr",name:"Bakr"}
+];
+const BM_KEY="madani-qaida-bookmarks-v1";
+let bmStore=null; /* loaded once, then kept in memory and written through */
+function bmLoad(){
+  if(bmStore)return bmStore;
+  bmStore={};
+  try{
+    const raw=localStorage.getItem(BM_KEY);
+    if(raw){const parsed=JSON.parse(raw);
+      if(parsed&&typeof parsed==="object")bmStore=parsed;}
+  }catch(e){/* storage blocked: session-only bookmarks */}
+  return bmStore;
+}
+function bmPersist(){
+  try{localStorage.setItem(BM_KEY,JSON.stringify(bmStore));return true;}
+  catch(e){return false;}
+}
+/* A saved bookmark -> the lesson it points at today. Resolved by the
+   lesson's stable key (lesson number, or the section code like "N8")
+   first, so it still lands right if lesson order ever changes; the page
+   is clamped to the lesson's real page count. */
+function bmResolve(bm){
+  if(!bm||typeof bm!=="object")return null;
+  let idx=-1;
+  if(bm.key!=null)idx=ALL.findIndex(function(l){return String(l.code||l.n)===String(bm.key);});
+  if(idx<0&&typeof bm.lessonIdx==="number"&&ALL[bm.lessonIdx])idx=bm.lessonIdx;
+  if(idx<0)return null;
+  const page=Math.max(0,Math.min(ALL[idx].pages.length-1,bm.pageIdx|0));
+  return {idx:idx,page:page,les:ALL[idx]};
+}
+function bmLessonShort(les){
+  return les.n===0?"Introduction":isExtra(les)?les.label:"Sabaq "+les.n;
+}
+function bmPlaceLabel(idx,page){
+  const les=ALL[idx];
+  return bmLessonShort(les)+" ("+les.title+"), page "+(page+1)+" of "+les.pages.length;
+}
+function bmDate(iso){
+  const d=new Date(iso);
+  if(isNaN(d))return "";
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+}
+function bmStudent(id){return BM_STUDENTS.find(function(x){return x.id===id;});}
+/* Home-page side buttons: name + where his bookmark sits (or that he
+   has none yet). Gold-tinted once a bookmark exists. */
+function renderBookmarkRail(){
+  document.querySelectorAll("[data-bookmark-student]").forEach(function(btn){
+    const st=bmStudent(btn.dataset.bookmarkStudent);
+    if(!st)return;
+    const r=bmResolve(bmLoad()[st.id]);
+    btn.classList.toggle("has-bm",!!r);
+    btn.innerHTML='<span class="bm-ico" aria-hidden="true">🔖</span>'+
+      '<span class="bm-name">'+st.name+"</span>"+
+      '<span class="bm-sub">'+(r?esc(bmLessonShort(r.les)+" · p."+(r.page+1)):"abhi nahi")+"</span>";
+    btn.title=r
+      ? st.name+" ka bookmark: "+bmPlaceLabel(r.idx,r.page)+" — tap karein, seedha wahi page khulega"
+      : st.name+" ka bookmark abhi nahi laga";
+    btn.setAttribute("aria-label",btn.title);
+  });
+}
+/* Lesson-page button: shows whose bookmark this very page already is. */
+function syncBookmarkBtn(){
+  const btn=$("bookmarkBtn");if(!btn)return;
+  const here=BM_STUDENTS.filter(function(st){
+    const r=bmResolve(bmLoad()[st.id]);
+    return r&&r.idx===S.lessonIdx&&r.page===S.pageIdx;
+  });
+  btn.textContent=here.length
+    ? "🔖 "+here.map(function(s){return s.name;}).join(", ")+" ✓"
+    : "🔖 Bookmark";
+  btn.setAttribute("aria-pressed",String(here.length>0));
+  btn.title=here.length
+    ? "Ye page "+here.map(function(s){return s.name;}).join(", ")+" ke liye bookmark hai. Tap karke kisi aur bachay ke liye bhi yahin bookmark lagayein."
+    : "Is page par bookmark lagayein — Aahil, Zehan ya Bakr, jis ki class chal rahi hai";
+}
+function bmSaveCurrent(student){
+  const les=curLesson();
+  bmLoad()[student.id]={
+    key:String(les.code||les.n),
+    lessonIdx:S.lessonIdx,
+    pageIdx:S.pageIdx,
+    savedAt:new Date().toISOString()
+  };
+  const saved=bmPersist();
+  renderBookmarkRail();syncBookmarkBtn();
+  return saved;
+}
+/* 🔖 Bookmark on the lesson page -> choose whose class is running.
+   Each row shows that student's current bookmark, so it is clear the
+   new one replaces it. */
+function openBookmarkPicker(){
+  let html="<h2>🔖 Bookmark lagayein</h2>"+
+    '<p class="muted" style="line-height:1.6">Ye page save ho jayega: <b>'+
+    esc(bmPlaceLabel(S.lessonIdx,S.pageIdx))+"</b>.<br>"+
+    "Kis bachay ki class chal rahi hai? Us ke naam par tap karein — "+
+    "us ka purana bookmark hat kar ye naya lag jayega.</p>"+
+    '<div class="bm-pick">';
+  BM_STUDENTS.forEach(function(st){
+    const r=bmResolve(bmLoad()[st.id]);
+    const here=r&&r.idx===S.lessonIdx&&r.page===S.pageIdx;
+    html+='<button type="button" class="bm-pick-btn" data-bm-pick="'+st.id+'">'+
+      '<span class="bm-pick-name">🔖 '+st.name+"</span>"+
+      '<span class="bm-pick-sub">'+
+      (here?"✓ Yehi page pehle se "+st.name+" ka bookmark hai"
+        :r?"Abhi ka bookmark: "+esc(bmPlaceLabel(r.idx,r.page))+" — naya lagne par ye hat jayega"
+        :"Abhi koi bookmark nahi")+
+      "</span></button>";
+  });
+  html+='</div><div class="row" style="margin-top:16px">'+
+    '<button class="btn" id="bmCancel">Cancel</button></div>';
+  openModal(html);
+  document.querySelectorAll("[data-bm-pick]").forEach(function(b){
+    b.addEventListener("click",function(){
+      const st=bmStudent(b.dataset.bmPick);
+      const place=bmPlaceLabel(S.lessonIdx,S.pageIdx);
+      const saved=bmSaveCurrent(st);
+      closeModal();
+      if(saved)toast("🔖 "+st.name+" ka bookmark save ho gaya — "+place+
+        ". Agli class mein home page par "+st.name+
+        " ke button se seedha yehi page khulega.",5200);
+      else toast("🔖 "+st.name+" ka bookmark lag gaya, lekin is browser mein save nahi ho saka "+
+        "(storage band lagti hai) — Qaida band karne par ye bookmark nahi milega.",6500);
+    });
+  });
+  $("bmCancel").addEventListener("click",closeModal);
+}
+/* Home-page name button -> straight to that student's saved page, or a
+   clear message if he has no bookmark yet. */
+function bmOpen(student){
+  const bm=bmLoad()[student.id];
+  const r=bmResolve(bm);
+  if(!r){
+    toast(student.name+" ka bookmark abhi nahi laga. Uski class mein sabaq khol kar "+
+      "upar 🔖 Bookmark button dabayein aur "+student.name+
+      " ka naam chunein — us ke baad yahan se seedha wahi page khulega.",6500);
+    return;
+  }
+  showMode("teacher");
+  openLesson(r.idx,r.page);
+  const when=bm&&bm.savedAt?bmDate(bm.savedAt):"";
+  toast("🔖 "+student.name+" — "+bmPlaceLabel(r.idx,r.page)+
+    (when?" (bookmark "+when+" ko laga tha)":""),4200);
+}
+document.querySelectorAll("[data-bookmark-student]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    const st=bmStudent(btn.dataset.bookmarkStudent);
+    if(st)bmOpen(st);
+  });
+});
+$("bookmarkBtn").addEventListener("click",openBookmarkPicker);
+renderBookmarkRail();
 
 /* ---------- Letter/word selection (visual highlight only) ---------- */
 function selectItem(item,el,countStudent){
@@ -2474,7 +2697,7 @@ function renderTeacher(){
   else if(isExtra(les)){const d=document.createElement("div");d.innerHTML=buildExtraHtml(les,S.pageIdx);content.appendChild(d);}
   content.appendChild(tilesGrid(pg,false));
   if(isExtra(les)){const d=document.createElement("div");d.innerHTML=extraBottomHtml(les,S.pageIdx);content.appendChild(d);}
-  applyZoom();drawStrokes();syncNamazPanels();
+  applyZoom();drawStrokes();syncNamazPanels();syncBookmarkBtn();
   if(typeof syncChhotaWord==="function")syncChhotaWord();
 }
 $("completeBtn").addEventListener("click",function(){
@@ -3672,7 +3895,7 @@ $("sideTypoReport").addEventListener("click",openTypographyReport);
    main annotation layer: clearing this board never clears the lesson
    board, and vice versa. Writing is kept when the board is closed and
    reopened in the session, until erased or cleared. */
-const CB={open:false,tool:"pen",color:"#212121",size:10,clean:true,
+const CB={open:false,tool:"pen",color:"#212121",size:10,
   strokes:[],drawing:null,pos:null,opener:null,savedScroll:null,cssW:0,cssH:0};
 /* Split Word + Board state (implementation after the Chhota Board code
    below). SPLIT_ZOOM is the mobile zoom level at which zooming into a
@@ -3718,8 +3941,8 @@ function cbDefaultPos(w,h){
       .getPropertyValue("--bottom-padding"))||0);
     return{x:8,y:vh-h-gap};
   }
-  /* Lesson on top, landscape board docked below it. */
-  return{x:Math.max(6,(vw-w)/2),y:vh-h-12};
+  if(cbIsTV())return{x:vw-120-w,y:(vh-h)/2};
+  return{x:vw-76-w,y:Math.min(84,Math.max(12,vh-h-12))};
 }
 function cbOverlaps(x,y,w,h,r){
   return x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6;
@@ -3737,7 +3960,8 @@ function cbScrollWindowBy(dy){
    above the sheet (restored on close). */
 function cbPlaceAvoiding(w,h){
   const vw=window.innerWidth,vh=window.innerHeight;
-  let pos=cbClampPos(cbDefaultPos(w,h).x,cbDefaultPos(w,h).y,w,h);
+  let pos=CB.pos?cbClampPos(CB.pos.x,CB.pos.y,w,h)
+                :cbClampPos(cbDefaultPos(w,h).x,cbDefaultPos(w,h).y,w,h);
   cbApplyPos(pos);
   const el=cbSelectedEl();if(!el)return;
   let r=el.getBoundingClientRect();
@@ -3756,12 +3980,38 @@ function cbPlaceAvoiding(w,h){
       r=el.getBoundingClientRect();
     }
   }
-  /* Layout: lesson on top, landscape board docked below it. Keep the
-     board at the bottom and scroll the selected word above it so both
-     stay visible together (scroll restored on close). */
-  cbApplyPos(pos);
+  const bottomLimit=cbIsMobile()?pos.y-12:vh-16;
   if(r.top<76)cbScrollWindowBy(r.top-84);
-  else if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
+  else if(r.bottom>bottomLimit)cbScrollWindowBy(r.bottom-bottomLimit);
+  r=el.getBoundingClientRect();
+  if(!cbOverlaps(pos.x,pos.y,w,h,r))return;
+  const midY=Math.min(Math.max(r.top,6),Math.max(6,vh-h-6));
+  const midX=Math.min(Math.max(r.left,6),Math.max(6,vw-w-6));
+  const candidates=[
+    {x:r.left-w-12,y:midY},                 /* left of the word */
+    {x:r.right+12,y:midY},                  /* right of the word */
+    {x:midX,y:r.bottom+12},                 /* below the word */
+    {x:midX,y:r.top-h-12},                  /* above the word */
+    cbIsMobile()?{x:8,y:76}:{x:14,y:84}     /* opposite dock */
+  ];
+  for(let pass=0;pass<2;pass++){
+    const rightBound=pass===0?vw-cbRailGutter():vw-4;
+    for(let i=0;i<candidates.length;i++){
+      const c=candidates[i];
+      if(c.x>=4&&c.y>=4&&c.x+w<=rightBound&&c.y+h<=vh-4&&
+         !cbOverlaps(c.x,c.y,w,h,r)){cbApplyPos(c);return;}
+    }
+  }
+  if(cbIsMobile()){
+    /* Keep the bottom sheet; bring the word above it. */
+    cbApplyPos(pos);
+    r=el.getBoundingClientRect();
+    if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
+  }else{
+    let x=Math.max(8,r.left-w-12);
+    if(cbOverlaps(x,pos.y,w,h,r)&&r.right+12+w<=vw-8)x=r.right+12;
+    cbApplyPos(cbClampPos(x,pos.y,w,h));
+  }
 }
 function sizeChhotaCanvas(){
   const w=cbCanvasEl.clientWidth,h=cbCanvasEl.clientHeight;
@@ -3781,20 +4031,6 @@ function drawChhota(){
   cbCtx.setTransform(dpr,0,0,dpr,0,0);
   cbCtx.clearRect(0,0,CB.cssW,CB.cssH);
   CB.strokes.forEach(function(st){
-    if(st.type==="word"){
-      /* Clean printed Qaida word replacing the handwriting. */
-      cbCtx.save();
-      cbCtx.fillStyle=st.color||"#0b3d2e";
-      cbCtx.textAlign="center";cbCtx.textBaseline="middle";
-      cbCtx.direction="rtl";
-      let fs=Math.min(CB.cssH*0.62,190);
-      const fontOf=function(s){return s+"px \"Qaida IndoPak\",\"Qaida Naskh\",\"Amiri\",\"Traditional Arabic\",serif";};
-      cbCtx.font=fontOf(fs);
-      const tw=cbCtx.measureText(st.text).width;
-      if(tw>CB.cssW*0.92){fs=Math.max(28,fs*(CB.cssW*0.92)/tw);cbCtx.font=fontOf(fs);}
-      cbCtx.fillText(st.text,CB.cssW/2,CB.cssH/2);
-      cbCtx.restore();return;
-    }
     cbCtx.save();cbCtx.lineCap="round";cbCtx.lineJoin="round";
     cbCtx.lineWidth=Math.max(1,(st.sizeNorm||0.025)*CB.cssW);
     if(st.tool==="eraser"){
@@ -3863,27 +4099,7 @@ function toggleChhotaBoard(opener){
   if(CB.open)closeChhotaBoard();else openChhotaBoard(opener);
 }
 function undoChhotaStroke(){
-  const top=CB.strokes.pop();
-  if(top&&top.type==="word"&&top.prev)CB.strokes=top.prev;
-  if(top)drawChhota();
-}
-/* After the teacher writes and pauses, replace the handwriting with the
-   selected lesson word in clean printed Qaida writing. (True handwriting
-   recognition is not possible offline; the word taken is the one
-   selected in the lesson / shown in the board's word chip.) */
-let cbCleanTimer=null;
-function scheduleCleanWord(){
-  if(!CB.clean)return; /* OFF: handwriting stays as written */
-  clearTimeout(cbCleanTimer);
-  cbCleanTimer=setTimeout(function(){
-    if(CB.drawing||!CB.open)return;
-    const word=($("cbWord").textContent||"").trim();
-    if(!word)return;
-    const pen=CB.strokes.filter(function(s){return s.type!=="word"&&s.tool==="pen";});
-    if(!pen.length)return;
-    CB.strokes=[{type:"word",text:word,color:"#0b3d2e",prev:CB.strokes.slice()}];
-    drawChhota();
-  },1400);
+  if(CB.strokes.pop())drawChhota();
 }
 function refreshChhotaBoard(){
   if(!CB.open||$("teacherView").classList.contains("hidden"))return;
@@ -3896,13 +4112,6 @@ $("chhotaBtn").addEventListener("click",function(e){toggleChhotaBoard(e.currentT
 $("chhotaBtnFoot").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("chhotaBtnFloat").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("cbClose").addEventListener("click",closeChhotaBoard);
-$("cbCleanToggle").addEventListener("click",function(){
-  CB.clean=!CB.clean;
-  this.setAttribute("aria-pressed",String(CB.clean));
-  this.innerHTML="<span aria-hidden=\"true\">✨</span> Saaf Writing: "+(CB.clean?"ON":"OFF");
-  if(CB.clean)scheduleCleanWord(); /* clean up what is already written */
-  else clearTimeout(cbCleanTimer);
-});
 $("cbUndo").addEventListener("click",undoChhotaStroke);
 $("cbClear").addEventListener("click",function(){
   CB.strokes.length=0;drawChhota();
@@ -3952,11 +4161,7 @@ cbCanvasEl.addEventListener("pointermove",function(e){
   drawChhota();
 });
 ["pointerup","pointercancel"].forEach(function(ev){
-  cbCanvasEl.addEventListener(ev,function(){
-    const wasPen=CB.drawing&&CB.drawing.tool==="pen";
-    CB.drawing=null;
-    if(wasPen)scheduleCleanWord();
-  });});
+  cbCanvasEl.addEventListener(ev,function(){CB.drawing=null;});});
 /* Drag the board by its top bar (close button excluded). */
 let cbDrag=null;
 $("cbHead").addEventListener("pointerdown",function(e){
