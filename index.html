@@ -141,10 +141,9 @@ html[data-hatch-target="tv"] #modeView .wrap{padding-left:164px}
    (teacher tapped 🔖 then "Word par bookmark") every tappable word on
    the board gets a dashed gold outline and the banner below the board
    head says what to tap. A saved word bookmark stays marked on its
-   tile / continuous-text word with a gold frame and a 🔖 name badge,
-   so opening the student's bookmark shows at once where class ended.
-   The badge is a ::after pill, never DOM text, so split-word reading
-   of the word itself is untouched. */
+   tile / continuous-text word with a gold highlight only — no name
+   written on the word — so opening the student's bookmark shows at
+   once where class ended. */
 .bm-banner{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   margin:12px 20px 0;padding:12px 16px;border-radius:14px;
@@ -165,16 +164,6 @@ html[data-hatch-target="tv"] #modeView .wrap{padding-left:164px}
   position:relative;background:#f7e7b8;border-radius:10px;
   box-shadow:inset 0 -5px 0 var(--gold),0 0 0 2.5px var(--gold2);
 }
-.tile.bm-word::after,.extra-word.bm-word::after{
-  content:"🔖 " attr(data-bm-names);
-  position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
-  font-family:"Lexend",system-ui,sans-serif;font-size:11.5px;font-weight:800;
-  line-height:1.5;color:#3a2c00;background:var(--gold2);
-  border:1.5px solid var(--gold);border-radius:999px;padding:1px 9px;
-  box-shadow:0 3px 10px rgba(11,61,46,.25);
-}
-.tile.bm-word::after{top:6px;left:6px}
-.extra-word.bm-word::after{top:-15px;inset-inline-start:-4px;font-size:10.5px;padding:0 8px}
 @keyframes bmPulse{
   0%,100%{box-shadow:0 0 0 3px var(--gold2),0 8px 20px rgba(201,162,39,.35)}
   50%{box-shadow:0 0 0 11px rgba(231,198,90,.55),0 8px 24px rgba(201,162,39,.5)}
@@ -345,7 +334,7 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
 .toolbar .cb-open-btn{flex-direction:row;font-size:14.5px;min-height:50px}
 .cb-open-btn .ico{font-size:19px;line-height:1}
 .chhota-board{
-  position:fixed;left:12px;top:84px;z-index:70;width:440px;max-width:calc(100vw - 24px);
+  position:fixed;left:12px;top:84px;z-index:70;width:min(1100px,calc(100vw - 24px));max-width:calc(100vw - 24px);
   max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);
   background:var(--paper);border:2px solid var(--emerald);border-radius:18px;
   box-shadow:0 18px 44px rgba(11,61,46,.35);padding:12px;
@@ -363,10 +352,13 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
   font-size:19px;font-weight:800;line-height:1}
 .cb-close:hover{border-color:var(--gold);background:#fdf3d3}
 .cb-canvas-wrap{border:2px solid var(--line);border-radius:14px;overflow:hidden;
-  height:320px;flex:0 1 auto;min-height:140px;
+  height:300px;flex:0 1 auto;min-height:140px;
   background:
-    linear-gradient(to bottom,transparent calc(64% - 1px),rgba(14,122,90,.38) calc(64% - 1px),rgba(14,122,90,.38) calc(64% + 1px),transparent calc(64% + 1px)),
-    linear-gradient(to bottom,transparent calc(32% - 1px),rgba(201,162,39,.28) calc(32% - 1px),rgba(201,162,39,.28) calc(32% + 1px),transparent calc(32% + 1px)),
+    linear-gradient(to bottom,transparent calc(83.33% - 1px),rgba(201,162,39,.28) calc(83.33% - 1px),rgba(201,162,39,.28) calc(83.33% + 1px),transparent calc(83.33% + 1px)),
+    linear-gradient(to bottom,transparent calc(66.67% - 1px),rgba(14,122,90,.30) calc(66.67% - 1px),rgba(14,122,90,.30) calc(66.67% + 1px),transparent calc(66.67% + 1px)),
+    linear-gradient(to bottom,transparent calc(50% - 1px),rgba(14,122,90,.38) calc(50% - 1px),rgba(14,122,90,.38) calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(14,122,90,.30) calc(33.33% - 1px),rgba(14,122,90,.30) calc(33.33% + 1px),transparent calc(33.33% + 1px)),
+    linear-gradient(to bottom,transparent calc(16.67% - 1px),rgba(201,162,39,.28) calc(16.67% - 1px),rgba(201,162,39,.28) calc(16.67% + 1px),transparent calc(16.67% + 1px)),
     #fffdf4}
 #cbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .cb-controls{display:flex;flex-direction:column;gap:8px}
@@ -392,24 +384,27 @@ details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
   /* Bottom sheet that leaves the floating Undo/Redo rail clear on the
      right and the zoomed word visible above it. Controls are compacted
      into two rows so the sheet stays short. */
-  .chhota-board{width:calc(100vw - 76px);max-width:calc(100vw - 76px);padding:8px;gap:8px}
-  .cb-canvas-wrap{height:180px}
+  .chhota-board{width:calc(100vw - 76px);max-width:calc(100vw - 76px);padding:8px;gap:6px}
+  /* Bigger writing board so large words fit the 6 lines easily;
+     colours/controls below it are smaller so lesson (top), board
+     and colours all stay on one mobile screen. */
+  .cb-canvas-wrap{height:260px}
   .cb-hint{display:none}
   .cb-word{font-size:27px;padding:0 10px}
-  .cb-row{gap:5px}
-  .cb-row .btn{padding:6px 8px;font-size:13px}
+  .cb-controls{gap:5px}
+  .cb-row{gap:4px}
+  .cb-row .btn{padding:4px 7px;font-size:12.5px;min-height:34px}
   .cb-sep,.cb-label{display:none}
-  .cb-swatch{flex-basis:32px;width:32px;height:32px;min-height:32px}
-  .cb-size{flex-basis:38px;width:38px;height:38px;min-height:38px}
+  .cb-swatch{flex-basis:26px;width:26px;height:26px;min-height:26px}
+  .cb-size{flex-basis:32px;width:32px;height:32px;min-height:32px}
 }
 @media (max-width:980px) and (max-height:720px){
-  /* Short phone screens: a shorter sheet leaves the zoomed word
-     visible above it instead of covering most of the screen. */
-  .cb-canvas-wrap{height:132px}
+  /* Short phone screens: board still roomy, lesson visible above. */
+  .cb-canvas-wrap{height:205px}
 }
 /* TV: generous panel so the whole class can read the writing, kept
    inside the overscan margin and clear of the floating rail. */
-html[data-hatch-target="tv"] .chhota-board{width:380px;max-width:380px;padding:10px;gap:8px}
+html[data-hatch-target="tv"] .chhota-board{width:min(1100px,calc(100vw - 96px));max-width:calc(100vw - 96px);padding:10px;gap:8px}
 html[data-hatch-target="tv"] .cb-canvas-wrap{height:200px}
 html[data-hatch-target="tv"] .cb-hint{display:none}
 /* ---------- Split Word + Board ----------
@@ -1158,6 +1153,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <div class="cb-row">
         <button type="button" class="btn small" data-cb-tool="pen" aria-pressed="true"><span aria-hidden="true">✏️</span> Pen</button>
         <button type="button" class="btn small" data-cb-tool="eraser" aria-pressed="false"><span aria-hidden="true">🧽</span> Eraser</button>
+        <button type="button" class="btn small" id="cbCleanToggle" aria-pressed="true" title="ON: rukne par select kiya hua word saaf Qaida writing mein aa jayega. OFF: tumhari apni handwriting waisi hi rahegi."><span aria-hidden="true">✨</span> Saaf Writing: ON</button>
         <span class="cb-sep" aria-hidden="true"></span>
         <button type="button" class="cb-swatch" data-cb-color="#212121" style="background:#212121" aria-label="Black pen" title="Black" aria-pressed="true"></button>
         <button type="button" class="cb-swatch" data-cb-color="#d32f2f" style="background:#d32f2f" aria-label="Red pen" title="Red" aria-pressed="false"></button>
@@ -2409,8 +2405,8 @@ function curPage(){return curLesson().pages[S.pageIdx];}
    bookmark" and taps the word in bookmark mode (the banner and the
    dashed gold outlines show what to tap). The three small buttons
    on the side of the home page jump straight back to the saved
-   page; a word bookmark's word is framed in gold, badged with his
-   name, scrolled into view and pulsed, and a page bookmark flashes
+   page; a word bookmark's word is highlighted in gold (no name
+   written on it), scrolled into view and pulsed, and a page bookmark flashes
    the board frame. Bookmarks are kept in this browser's
    localStorage, so they are still there when the Qaida is opened
    the next day on the same browser/device. If storage is
@@ -2515,29 +2511,24 @@ function bmFindWordEl(word){
   return null;
 }
 /* Mark every word bookmark that sits on the page being shown (gold
-   frame + 🔖 name badge). When a student's home-page button was just
-   tapped (bmRevealId), also select his word, scroll it into view and
-   pulse it; a page bookmark flashes the board frame instead. Runs on
-   every teacher render, so the marks survive zoom, tool and page
-   changes and reappear when the teacher returns to the page. */
+   highlight only — the student's name is never written on the word).
+   When a student's home-page button was just tapped (bmRevealId),
+   also select his word, scroll it into view and pulse it; a page
+   bookmark flashes the board frame instead. Runs on every teacher
+   render, so the marks survive zoom, tool and page changes and
+   reappear when the teacher returns to the page. */
 function bmMarkWords(){
   const content=$("boardContent");if(!content)return;
   content.querySelectorAll(".bm-word").forEach(function(el){
     el.classList.remove("bm-word","bm-reveal");
-    el.removeAttribute("data-bm-names");
   });
-  const byEl=new Map();let revealEl=null,revealWord=null;
+  let revealEl=null,revealWord=null;
   BM_STUDENTS.forEach(function(st){
     const r=bmResolve(bmLoad()[st.id]);
     if(!r||r.idx!==S.lessonIdx||r.page!==S.pageIdx||!r.word)return;
     const el=bmFindWordEl(r.word);if(!el)return;
-    if(!byEl.has(el))byEl.set(el,[]);
-    byEl.get(el).push(st.name);
-    if(st.id===bmRevealId){revealEl=el;revealWord=r.word;}
-  });
-  byEl.forEach(function(names,el){
     el.classList.add("bm-word");
-    el.dataset.bmNames=names.join(", ");
+    if(st.id===bmRevealId){revealEl=el;revealWord=r.word;}
   });
   if(!bmRevealId)return;
   bmRevealId=null;
@@ -4204,7 +4195,7 @@ $("sideTypoReport").addEventListener("click",openTypographyReport);
    main annotation layer: clearing this board never clears the lesson
    board, and vice versa. Writing is kept when the board is closed and
    reopened in the session, until erased or cleared. */
-const CB={open:false,tool:"pen",color:"#212121",size:10,
+const CB={open:false,tool:"pen",color:"#212121",size:10,clean:true,
   strokes:[],drawing:null,pos:null,opener:null,savedScroll:null,cssW:0,cssH:0};
 /* Split Word + Board state (implementation after the Chhota Board code
    below). SPLIT_ZOOM is the mobile zoom level at which zooming into a
@@ -4250,8 +4241,8 @@ function cbDefaultPos(w,h){
       .getPropertyValue("--bottom-padding"))||0);
     return{x:8,y:vh-h-gap};
   }
-  if(cbIsTV())return{x:vw-120-w,y:(vh-h)/2};
-  return{x:vw-76-w,y:Math.min(84,Math.max(12,vh-h-12))};
+  /* Lesson on top, landscape board docked below it. */
+  return{x:Math.max(6,(vw-w)/2),y:vh-h-12};
 }
 function cbOverlaps(x,y,w,h,r){
   return x<r.right+6&&x+w>r.left-6&&y<r.bottom+6&&y+h>r.top-6;
@@ -4269,8 +4260,7 @@ function cbScrollWindowBy(dy){
    above the sheet (restored on close). */
 function cbPlaceAvoiding(w,h){
   const vw=window.innerWidth,vh=window.innerHeight;
-  let pos=CB.pos?cbClampPos(CB.pos.x,CB.pos.y,w,h)
-                :cbClampPos(cbDefaultPos(w,h).x,cbDefaultPos(w,h).y,w,h);
+  let pos=cbClampPos(cbDefaultPos(w,h).x,cbDefaultPos(w,h).y,w,h);
   cbApplyPos(pos);
   const el=cbSelectedEl();if(!el)return;
   let r=el.getBoundingClientRect();
@@ -4289,38 +4279,12 @@ function cbPlaceAvoiding(w,h){
       r=el.getBoundingClientRect();
     }
   }
-  const bottomLimit=cbIsMobile()?pos.y-12:vh-16;
+  /* Layout: lesson on top, landscape board docked below it. Keep the
+     board at the bottom and scroll the selected word above it so both
+     stay visible together (scroll restored on close). */
+  cbApplyPos(pos);
   if(r.top<76)cbScrollWindowBy(r.top-84);
-  else if(r.bottom>bottomLimit)cbScrollWindowBy(r.bottom-bottomLimit);
-  r=el.getBoundingClientRect();
-  if(!cbOverlaps(pos.x,pos.y,w,h,r))return;
-  const midY=Math.min(Math.max(r.top,6),Math.max(6,vh-h-6));
-  const midX=Math.min(Math.max(r.left,6),Math.max(6,vw-w-6));
-  const candidates=[
-    {x:r.left-w-12,y:midY},                 /* left of the word */
-    {x:r.right+12,y:midY},                  /* right of the word */
-    {x:midX,y:r.bottom+12},                 /* below the word */
-    {x:midX,y:r.top-h-12},                  /* above the word */
-    cbIsMobile()?{x:8,y:76}:{x:14,y:84}     /* opposite dock */
-  ];
-  for(let pass=0;pass<2;pass++){
-    const rightBound=pass===0?vw-cbRailGutter():vw-4;
-    for(let i=0;i<candidates.length;i++){
-      const c=candidates[i];
-      if(c.x>=4&&c.y>=4&&c.x+w<=rightBound&&c.y+h<=vh-4&&
-         !cbOverlaps(c.x,c.y,w,h,r)){cbApplyPos(c);return;}
-    }
-  }
-  if(cbIsMobile()){
-    /* Keep the bottom sheet; bring the word above it. */
-    cbApplyPos(pos);
-    r=el.getBoundingClientRect();
-    if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
-  }else{
-    let x=Math.max(8,r.left-w-12);
-    if(cbOverlaps(x,pos.y,w,h,r)&&r.right+12+w<=vw-8)x=r.right+12;
-    cbApplyPos(cbClampPos(x,pos.y,w,h));
-  }
+  else if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
 }
 function sizeChhotaCanvas(){
   const w=cbCanvasEl.clientWidth,h=cbCanvasEl.clientHeight;
@@ -4340,6 +4304,20 @@ function drawChhota(){
   cbCtx.setTransform(dpr,0,0,dpr,0,0);
   cbCtx.clearRect(0,0,CB.cssW,CB.cssH);
   CB.strokes.forEach(function(st){
+    if(st.type==="word"){
+      /* Clean printed Qaida word replacing the handwriting. */
+      cbCtx.save();
+      cbCtx.fillStyle=st.color||"#0b3d2e";
+      cbCtx.textAlign="center";cbCtx.textBaseline="middle";
+      cbCtx.direction="rtl";
+      let fs=Math.min(CB.cssH*0.62,190);
+      const fontOf=function(s){return s+"px \"Qaida IndoPak\",\"Qaida Naskh\",\"Amiri\",\"Traditional Arabic\",serif";};
+      cbCtx.font=fontOf(fs);
+      const tw=cbCtx.measureText(st.text).width;
+      if(tw>CB.cssW*0.92){fs=Math.max(28,fs*(CB.cssW*0.92)/tw);cbCtx.font=fontOf(fs);}
+      cbCtx.fillText(st.text,CB.cssW/2,CB.cssH/2);
+      cbCtx.restore();return;
+    }
     cbCtx.save();cbCtx.lineCap="round";cbCtx.lineJoin="round";
     cbCtx.lineWidth=Math.max(1,(st.sizeNorm||0.025)*CB.cssW);
     if(st.tool==="eraser"){
@@ -4408,7 +4386,27 @@ function toggleChhotaBoard(opener){
   if(CB.open)closeChhotaBoard();else openChhotaBoard(opener);
 }
 function undoChhotaStroke(){
-  if(CB.strokes.pop())drawChhota();
+  const top=CB.strokes.pop();
+  if(top&&top.type==="word"&&top.prev)CB.strokes=top.prev;
+  if(top)drawChhota();
+}
+/* After the teacher writes and pauses, replace the handwriting with the
+   selected lesson word in clean printed Qaida writing. (True handwriting
+   recognition is not possible offline; the word taken is the one
+   selected in the lesson / shown in the board's word chip.) */
+let cbCleanTimer=null;
+function scheduleCleanWord(){
+  if(!CB.clean)return; /* OFF: handwriting stays as written */
+  clearTimeout(cbCleanTimer);
+  cbCleanTimer=setTimeout(function(){
+    if(CB.drawing||!CB.open)return;
+    const word=($("cbWord").textContent||"").trim();
+    if(!word)return;
+    const pen=CB.strokes.filter(function(s){return s.type!=="word"&&s.tool==="pen";});
+    if(!pen.length)return;
+    CB.strokes=[{type:"word",text:word,color:"#0b3d2e",prev:CB.strokes.slice()}];
+    drawChhota();
+  },1400);
 }
 function refreshChhotaBoard(){
   if(!CB.open||$("teacherView").classList.contains("hidden"))return;
@@ -4421,6 +4419,13 @@ $("chhotaBtn").addEventListener("click",function(e){toggleChhotaBoard(e.currentT
 $("chhotaBtnFoot").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("chhotaBtnFloat").addEventListener("click",function(e){toggleChhotaBoard(e.currentTarget);});
 $("cbClose").addEventListener("click",closeChhotaBoard);
+$("cbCleanToggle").addEventListener("click",function(){
+  CB.clean=!CB.clean;
+  this.setAttribute("aria-pressed",String(CB.clean));
+  this.innerHTML="<span aria-hidden=\"true\">✨</span> Saaf Writing: "+(CB.clean?"ON":"OFF");
+  if(CB.clean)scheduleCleanWord(); /* clean up what is already written */
+  else clearTimeout(cbCleanTimer);
+});
 $("cbUndo").addEventListener("click",undoChhotaStroke);
 $("cbClear").addEventListener("click",function(){
   CB.strokes.length=0;drawChhota();
@@ -4470,7 +4475,11 @@ cbCanvasEl.addEventListener("pointermove",function(e){
   drawChhota();
 });
 ["pointerup","pointercancel"].forEach(function(ev){
-  cbCanvasEl.addEventListener(ev,function(){CB.drawing=null;});});
+  cbCanvasEl.addEventListener(ev,function(){
+    const wasPen=CB.drawing&&CB.drawing.tool==="pen";
+    CB.drawing=null;
+    if(wasPen)scheduleCleanWord();
+  });});
 /* Drag the board by its top bar (close button excluded). */
 let cbDrag=null;
 $("cbHead").addEventListener("pointerdown",function(e){
