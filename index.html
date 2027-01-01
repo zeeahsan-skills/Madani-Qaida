@@ -187,20 +187,8 @@ html[data-hatch-target="tv"] #modeView .wrap{padding-left:164px}
   padding:6px 14px;margin-top:14px;overflow-wrap:break-word;
 }
 /* ---------- Teacher layout ---------- */
-.topbar{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  background:linear-gradient(180deg,var(--emerald2),#083326);color:#fff;
-  padding:10px 16px;border-radius:0 0 18px 18px;box-shadow:var(--shadow);
-  position:sticky;top:0;z-index:40;
-}
-.topbar .brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
-.topbar .brand .ar{font-size:26px;color:var(--gold2);line-height:1}
-.topbar .spacer{flex:1}
-.topbar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
-.topbar .btn[aria-pressed="true"]{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
-.topbar select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px;min-height:40px}
 .classroom{display:grid;grid-template-columns:248px 1fr 204px;gap:14px;padding:14px;padding-right:80px;align-items:start;max-width:1600px;margin:0 auto}
-.sidebar{padding:12px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
+.sidebar{padding:12px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
 .sidebar h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 4px 10px}
 .lesson-btn{
   width:100%;display:flex;align-items:center;gap:10px;text-align:left;
@@ -255,8 +243,8 @@ html[data-hatch-target="tv"] #modeView .wrap{padding-left:164px}
 details.notes{margin:0 20px 16px;background:#fff8e6;border:1px dashed var(--gold);border-radius:14px;padding:10px 16px}
 details.notes summary{cursor:pointer;font-weight:700;color:#7a5d00;min-height:32px;display:flex;align-items:center}
 details.notes p{line-height:1.65;margin:8px 0 4px;font-size:15px}
-.toolbar{padding:12px;position:sticky;top:78px;display:flex;flex-direction:column;gap:12px;align-items:stretch;
-  max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.toolbar{padding:12px;position:sticky;top:14px;display:flex;flex-direction:column;gap:12px;align-items:stretch;
+  max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .toolbar .btn{flex-direction:column;gap:2px;font-size:12.5px;padding:9px 4px;border-radius:12px}
 .toolbar .ico{font-size:19px;line-height:1}
@@ -510,13 +498,13 @@ html[data-hatch-target="tv"] .chhota-board.in-split .cb-canvas-wrap{height:auto}
 html:fullscreen{background:var(--cream);overflow-y:auto}
 html:fullscreen body{min-height:100%}
 html:fullscreen .classroom{max-width:none}
-html:fullscreen .toolbar{max-height:calc(100vh - 92px)}
-html:fullscreen .sidebar{max-height:calc(100vh - 92px)}
+html:fullscreen .toolbar{max-height:calc(100vh - 28px)}
+html:fullscreen .sidebar{max-height:calc(100vh - 28px)}
 html:-webkit-full-screen{background:var(--cream);overflow-y:auto}
 html:-webkit-full-screen body{min-height:100%}
 html:-webkit-full-screen .classroom{max-width:none}
-html:-webkit-full-screen .toolbar{max-height:calc(100vh - 92px)}
-html:-webkit-full-screen .sidebar{max-height:calc(100vh - 92px)}
+html:-webkit-full-screen .toolbar{max-height:calc(100vh - 28px)}
+html:-webkit-full-screen .sidebar{max-height:calc(100vh - 28px)}
 /* makharij table */
 table.makh{width:100%;border-collapse:collapse;font-size:15px}
 table.makh th,table.makh td{border:1px solid var(--line);padding:9px 12px;text-align:left;line-height:1.5}
@@ -910,8 +898,8 @@ html[data-hatch-target="tv"] .mode-card p{min-height:0;margin:6px 0 12px;font-si
 html[data-hatch-target="tv"] .mode-card .btn{padding:10px 20px;font-size:16px}
 html[data-hatch-target="tv"] .classroom{grid-template-columns:190px 1fr 172px;padding:10px 48px;padding-right:120px;gap:10px}
 html[data-hatch-target="tv"] .floating-undo{right:48px}
-html[data-hatch-target="tv"] .sidebar{max-height:400px;top:64px}
-html[data-hatch-target="tv"] .toolbar{top:64px;max-height:400px;padding:9px;gap:8px}
+html[data-hatch-target="tv"] .sidebar{max-height:400px;top:10px}
+html[data-hatch-target="tv"] .toolbar{top:10px;max-height:400px;padding:9px;gap:8px}
 html[data-hatch-target="tv"] .board-scroll{max-height:300px}
 html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 </style>
@@ -942,7 +930,7 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
       <div class="card mode-card">
         <div class="big-ar ar" aria-hidden="true">معلم</div>
         <h2>Teacher Mode</h2>
-        <p>Teach children using an interactive digital classroom — lesson board, digital pen, highlighter, zoom, and full-screen TV mode.</p>
+        <p>Teach children using an interactive digital classroom — lesson board, digital pen, highlighter, and zoom.</p>
         <button class="btn primary" id="startTeacher" autofocus>Start Teaching</button>
       </div>
       <div class="card mode-card">
@@ -987,23 +975,14 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
 
 <!-- ============ TEACHER MODE ============ -->
 <section id="teacherView" class="hidden">
-  <header class="topbar">
-    <div class="brand"><span class="ar" aria-hidden="true">ق</span> Madani Qaida Classroom</div>
-    <span class="chip" id="topLessonChip">Lesson 1</span>
-    <div class="spacer"></div>
-    <button class="btn small" id="qaBtn">82 Questions</button>
-    <button class="btn small" id="adminBtn">Content Manager</button>
-    <button class="btn small fullscreen-btn" id="fullscreenBtn" aria-pressed="false" title="Full screen teaching mode (Esc exits)">⛶ Full Screen</button>
-    <button class="btn small" id="teacherToModes">⇄ Switch Mode</button>
-  </header>
-
+  <!-- No top bar: the lesson board starts at the top of the screen.
+       (82 Questions / Content Manager / Full Screen / Switch Mode removed.) -->
   <div class="classroom">
     <nav class="card sidebar" aria-label="Lessons">
       <h3>Introduction &amp; Lessons</h3>
       <div class="lessons" id="lessonList"></div>
       <h3 style="margin-top:16px">Revision</h3>
       <button class="lesson-btn" id="sideQa"><span class="num">82</span><span><span class="t">Questions &amp; Answers</span><br><span class="s">Teacher-led oral revision</span></span></button>
-      <button class="lesson-btn" id="sideAdmin"><span class="num">✎</span><span><span class="t">Content Manager</span><br><span class="s">Pages and notes</span></span></button>
       <button class="lesson-btn" id="sideExtraReport"><span class="num">☰</span><span><span class="t">New Sections Report</span><br><span class="s">Namaz · Kalimahs · Quranic sources</span></span></button>
       <button class="lesson-btn" id="sideJazmSample"><span class="num ar">ۡ</span><span><span class="t">Daal Jazm — Applied Throughout the App</span><br><span class="s">PDF / previous / applied writing</span></span></button>
       <button class="lesson-btn" id="sideTypoReport"><span class="num ar">خط</span><span><span class="t">Typography Match Report</span><br><span class="s">PDF writing · phrase lines</span></span></button>
@@ -1208,8 +1187,6 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid var(--gold);
         <h2>Assalamu Alaikum! <span class="ar" dir="rtl" lang="ar" style="color:var(--gold)">السَّلَامُ عَلَيۡكُمۡ</span></h2>
         <div class="muted" style="margin-top:4px">Tap a letter, read it aloud, and practice with your teacher.</div>
       </div>
-      <button class="btn fullscreen-btn" id="studentFullscreenBtn" aria-pressed="false" title="Full screen practice mode (Esc exits)">⛶ Full Screen</button>
-      <button class="btn" id="studentToModes">⇄ Switch Mode</button>
     </div>
 
     <div id="studentHome">
@@ -2841,8 +2818,6 @@ function showMode(mode){
 }
 $("startTeacher").addEventListener("click",function(){showMode("teacher");});
 $("startStudent").addEventListener("click",function(){showMode("student");});
-$("teacherToModes").addEventListener("click",function(){showMode("modes");});
-$("studentToModes").addEventListener("click",function(){showMode("modes");});
 
 /* ---------- Fullscreen (Fullscreen API) ----------
    The whole application (documentElement) enters fullscreen, so Teacher Mode
@@ -2963,7 +2938,6 @@ function renderTeacher(){
   bindAnnotations();
   renderSidebar();
   const les=curLesson(),pg=curPage();
-  $("topLessonChip").textContent=les.n===0?"Introduction":isExtra(les)?les.label+" · "+EXTRA_SECTIONS.find(function(x){return x.id===les.section;}).title:"Lesson "+les.n+" of 22";
   $("boardTitle").textContent=(les.n===0?"":isExtra(les)?(les.label+": "):("Lesson "+les.n+": "))+les.title+" — "+pg.h;
   $("boardGoal").textContent=les.goal+" "+pg.inst;
   $("bookPageChip").textContent=les.book+" · Page "+(S.pageIdx+1)+" of "+les.pages.length;
@@ -3366,7 +3340,6 @@ function openQA(){
   $("qaNext").addEventListener("click",function(){S.qaIdx=(S.qaIdx+1)%list.length;S.qaShow=false;openQA();});
   $("qaReveal").addEventListener("click",function(){S.qaShow=!S.qaShow;openQA();});
 }
-$("qaBtn").addEventListener("click",openQA);
 $("sideQa").addEventListener("click",openQA);
 
 /* ---------- Content Manager / Admin ---------- */
@@ -3454,8 +3427,6 @@ function openAdmin(){
     });
   });
 }
-$("adminBtn").addEventListener("click",openAdmin);
-$("sideAdmin").addEventListener("click",openAdmin);
 
 /* ---------- Student mode ---------- */
 function renderStudentStats(){
@@ -4283,7 +4254,7 @@ function cbPlaceAvoiding(w,h){
      board at the bottom and scroll the selected word above it so both
      stay visible together (scroll restored on close). */
   cbApplyPos(pos);
-  if(r.top<76)cbScrollWindowBy(r.top-84);
+  if(r.top<12)cbScrollWindowBy(r.top-16);
   else if(r.bottom>pos.y-12)cbScrollWindowBy(r.bottom-(pos.y-12));
 }
 function sizeChhotaCanvas(){
